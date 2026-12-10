@@ -7,10 +7,10 @@ if [ -d "$BREW/opt/openjdk/libexec/openjdk.jdk/Contents/Home" ]; then
   export JAVA_HOME="$BREW/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
   export PATH="$JAVA_HOME/bin:$PATH"
 fi
-SRC="src/org/abueloos/os"
+SRC="src/org/avotuga/os"
 OUT="build/ask-selftest"
 rm -rf "$OUT" && mkdir -p "$OUT"
 javac -encoding UTF-8 --release 11 -d "$OUT" \
   "$SRC/AskSafetyRules.java" "$SRC/AskIntents.java" "$SRC/AskSayings.java" "$SRC/AskRss.java" \
   "$SRC/AskForecast.java" tools/AskSelfTest.java
-java -cp "$OUT" org.abueloos.os.AskSelfTest
+java -cp "$OUT" pt.avotuga.os.AskSelfTest

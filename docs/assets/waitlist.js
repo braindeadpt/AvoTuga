@@ -1,8 +1,8 @@
-// AbueloOS · formulario de la lista de espera. Sin librerías: solo fetch() a Supabase.
+// AvôTuga · formulario de la lista de espera. Sin librerías: solo fetch() a Supabase.
 (function () {
   'use strict';
 
-  var CFG = window.ABUELOOS_WAITLIST || {};
+  var CFG = window.AVOTUGA_WAITLIST || {};
   var URL_ = String(CFG.supabaseUrl || '').replace(/\/+$/, '');
   var KEY = String(CFG.supabaseKey || '');
   var CONTACT = String(CFG.contactEmail || '');

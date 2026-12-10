@@ -115,7 +115,7 @@ struct SyncStatusLine: View {
     }
 }
 
-// MARK: - Phone preview (mirrors Tile.homeTiles in AbueloOS)
+// MARK: - Phone preview (mirrors Tile.homeTiles in AvôTuga)
 
 struct PhonePreview: View {
     @EnvironmentObject var store: FamilyStore

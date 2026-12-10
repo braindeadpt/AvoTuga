@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Colours shared with AbueloOS on the phone (abueloos/res/values/colors.xml),
+/// Colours shared with AvôTuga on the phone (avotuga/res/values/colors.xml),
 /// so the preview in this app looks like what the grandparent really sees.
 enum Brand {
     static let night = Color(hex: 0x0F172A)
@@ -35,8 +35,8 @@ enum Brand {
     }
 }
 
-/// Illustrations copied from AbueloOS (abueloos/build/res-gen/drawable-nodpi, made by
-/// abueloos/tools/make_assets.py) so the previews show exactly what the grandparent sees.
+/// Illustrations copied from AvôTuga (avotuga/build/res-gen/drawable-nodpi, made by
+/// avotuga/tools/make_assets.py) so the previews show exactly what the grandparent sees.
 enum AbueloArt {
     private static var cache: [String: UIImage] = [:]
 

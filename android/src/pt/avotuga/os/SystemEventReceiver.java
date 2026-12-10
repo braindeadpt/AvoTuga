@@ -1,0 +1,62 @@
+package pt.avotuga.os;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+
+/**
+ * Starts AbueloCoreService on boot and after an update, and triggers exact medication alarms.
+ * The charger photo frame is started by AbueloCoreService (PowerWatcher): since Android 8 a
+ * manifest receiver no longer gets ACTION_POWER_CONNECTED.
+ */
+public final class SystemEventReceiver extends BroadcastReceiver {
+    public static final String ACTION_MEDICATION_ALARM = "pt.avotuga.os.ACTION_MEDICATION_ALARM";
+    public static final String EXTRA_REMINDER_ID = "reminder_id";
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (intent == null || intent.getAction() == null) return;
+        String action = intent.getAction();
+
+        if (Intent.ACTION_BOOT_COMPLETED.equals(action)
+                || Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(action)
+                || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
+            AbueloCoreService.start(context);
+            ReminderScheduler.rescheduleAll(context);
+            if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) backHome(context);
+        } else if (ACTION_MEDICATION_ALARM.equals(action)) {
+            String id = intent.getStringExtra(EXTRA_REMINDER_ID);
+            AbueloStore.ReminderItem r = AbueloStore.findReminder(context, id);
+            if (r == null) {
+                // Deleted in AvôTuga Familia (or armed by an older build): never ring for it again.
+                if (id != null) ReminderScheduler.cancel(context, id);
+                return;
+            }
+            ReminderScheduler.onAlarmFired(context, r);
+            if (StatusCenter.isInCall(context)) {
+                // Never over a call, not even for a moment: it rings once the call screen is done.
+                ReminderScheduler.deferForCall(context, r, true);
+                return;
+            }
+            Intent ui = new Intent(context, ReminderActivity.class)
+                    .putExtra(EXTRA_REMINDER_ID, id)
+                    .putExtra(ReminderActivity.EXTRA_LOUD_ALARM, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            context.startActivity(ui);
+        }
+    }
+
+    /**
+     * An update kills the app, which ends the kiosk, so the PIN screen would come back. Bring
+     * her home screen (showWhenLocked, it re-enters the kiosk) back at once. Allowed from the
+     * background because the app is the Device Owner.
+     */
+    private static void backHome(Context context) {
+        try {
+            context.startActivity(new Intent(context, HomeActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+        } catch (RuntimeException ignored) {
+            // not Device Owner (a test phone): the HOME key still brings it back
+        }
+    }
+}

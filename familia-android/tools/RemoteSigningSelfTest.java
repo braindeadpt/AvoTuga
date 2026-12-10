@@ -1,4 +1,4 @@
-package org.abueloos.familia;
+package pt.avotuga.familia;
 
 /**
  * JVM self-test of RemoteSigning against the two test vectors of docs/REMOTE_ORDERS.md §2

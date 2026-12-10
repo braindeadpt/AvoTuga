@@ -5,7 +5,7 @@ import Security
 /// per elder, readable only on this iPhone after the first unlock. Never in UserDefaults or logs.
 enum RemotePairing {
     /// Stored name: changing it would unpair the iPhones already in use.
-    private static let service = "org.abueloos.familia.pairing"
+    private static let service = "pt.avotuga.familia.pairing"
 
     static func code(for elderId: String) -> String? {
         var query = baseQuery(elderId)

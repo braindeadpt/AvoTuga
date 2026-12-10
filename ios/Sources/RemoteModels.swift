@@ -124,7 +124,7 @@ struct RemoteCommand: Identifiable, Equatable {
 enum RemoteRules {
     /// Her home pill fits 10 characters (spec §5.4, graft A5).
     static let maxButtonLabel = FamilyLabels.max
-    static let createdBy = "AbueloOS Familia (iPhone)"
+    static let createdBy = "AvôTuga Familia (iPhone)"
 
     struct QuickPick: Identifiable {
         var id: String { package }
@@ -149,7 +149,7 @@ enum RemoteRules {
     }
 
     private static let protectedExact: Set<String> = [
-        "org.abueloos.os", "com.android.vending", "com.google.android.gms", "com.google.android.gsf",
+        "pt.avotuga.os", "com.android.vending", "com.google.android.gms", "com.google.android.gsf",
         "com.android.phone", "com.android.server.telecom", "com.google.android.dialer", "com.android.dialer",
         "com.android.settings", "com.android.systemui", "com.google.android.permissioncontroller",
         "com.android.permissioncontroller", "com.google.android.tts",

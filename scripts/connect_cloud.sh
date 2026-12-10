@@ -1,27 +1,27 @@
 #!/usr/bin/env bash
-# Connects AbueloOS on the USB-connected phone to the family's Supabase project.
+# Connects AvôTuga on the USB-connected phone to the family's Supabase project.
 #
 # Reads from .env at the repo root (git-ignored, never committed):
-#   ABUELOOS_SUPABASE_URL=https://xxxx.supabase.co
-#   ABUELOOS_SUPABASE_ANON_KEY=eyJ...            (Project Settings > API Keys > anon / public)
-#   ABUELOOS_ELDER_ID=carmen                    (id of her row in public.elders)
+#   AVOTUGA_SUPABASE_URL=https://xxxx.supabase.co
+#   AVOTUGA_SUPABASE_ANON_KEY=eyJ...            (Project Settings > API Keys > anon / public)
+#   AVOTUGA_ELDER_ID=carmen                    (id of her row in public.elders)
 #
 # Usage:
 #   scripts/connect_cloud.sh            save the three values on the phone and sync once
 #   scripts/connect_cloud.sh --clear    remove them (the phone goes back to offline only)
 #
-# It only sends a broadcast to AbueloOS (already installed): it installs nothing and never
+# It only sends a broadcast to AvôTuga (already installed): it installs nothing and never
 # touches the lock screen PIN. The key is not printed.
 set -euo pipefail
 export PATH="$(brew --prefix 2>/dev/null || echo /opt/homebrew)/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ENV_FILE="$ROOT/.env"
-PKG="org.abueloos.os"
+PKG="pt.avotuga.os"
 RECEIVER="$PKG/.CloudConfigReceiver"
 
 adb get-state >/dev/null 2>&1 || { echo "No phone over USB (adb devices -l)."; exit 1; }
-adb shell pm path "$PKG" >/dev/null 2>&1 || { echo "AbueloOS is not installed on this phone."; exit 1; }
+adb shell pm path "$PKG" >/dev/null 2>&1 || { echo "AvôTuga is not installed on this phone."; exit 1; }
 
 if [ "${1:-}" = "--clear" ]; then
   adb shell am broadcast -f 0x20 -n "$RECEIVER" -a "$PKG.CLEAR_CLOUD" | tail -1
@@ -34,24 +34,24 @@ env_value() {
   { grep -E "^$1=." "$ENV_FILE" || true; } | tail -1 | cut -d= -f2- | sed -e 's/^["'\'']//' -e 's/["'\'']$//' | tr -d '\r'
 }
 
-URL="$(env_value ABUELOOS_SUPABASE_URL)"
-KEY="$(env_value ABUELOOS_SUPABASE_ANON_KEY)"
-ELDER="$(env_value ABUELOOS_ELDER_ID)"
+URL="$(env_value AVOTUGA_SUPABASE_URL)"
+KEY="$(env_value AVOTUGA_SUPABASE_ANON_KEY)"
+ELDER="$(env_value AVOTUGA_ELDER_ID)"
 URL="${URL%/}"
 
 missing=()
-[ -n "$URL" ] || missing+=(ABUELOOS_SUPABASE_URL)
-[ -n "$KEY" ] || missing+=(ABUELOOS_SUPABASE_ANON_KEY)
-[ -n "$ELDER" ] || missing+=(ABUELOOS_ELDER_ID)
+[ -n "$URL" ] || missing+=(AVOTUGA_SUPABASE_URL)
+[ -n "$KEY" ] || missing+=(AVOTUGA_SUPABASE_ANON_KEY)
+[ -n "$ELDER" ] || missing+=(AVOTUGA_ELDER_ID)
 if [ ${#missing[@]} -gt 0 ]; then
   echo "Missing in $ENV_FILE: ${missing[*]} (see README.md, 'Conectar la nube')."
   exit 1
 fi
 
 # These go through the phone's shell, so only allow characters that need no quoting there.
-[[ "$URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?$ ]] || { echo "ABUELOOS_SUPABASE_URL must look like https://xxxx.supabase.co"; exit 1; }
-[[ "$KEY" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "ABUELOOS_SUPABASE_ANON_KEY has unexpected characters"; exit 1; }
-[[ "$ELDER" =~ ^[a-z0-9_-]{1,40}$ ]] || { echo "ABUELOOS_ELDER_ID must be lowercase letters/digits (e.g. carmen)"; exit 1; }
+[[ "$URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?$ ]] || { echo "AVOTUGA_SUPABASE_URL must look like https://xxxx.supabase.co"; exit 1; }
+[[ "$KEY" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "AVOTUGA_SUPABASE_ANON_KEY has unexpected characters"; exit 1; }
+[[ "$ELDER" =~ ^[a-z0-9_-]{1,40}$ ]] || { echo "AVOTUGA_ELDER_ID must be lowercase letters/digits (e.g. carmen)"; exit 1; }
 
 echo "==> Checking the cloud answers for '$ELDER' with this key..."
 AUTH=(-H "apikey: $KEY")

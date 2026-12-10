@@ -338,7 +338,7 @@ final class VoiceRecorder: ObservableObject {
         if isRecording { stop(); return }
         let allowed = await AVAudioApplication.requestRecordPermission()
         guard allowed else {
-            problem = "Sin permiso para el micrófono. Actívalo en Ajustes › AbueloOS Familia."
+            problem = "Sin permiso para el micrófono. Actívalo en Ajustes › AvôTuga Familia."
             return
         }
         do {

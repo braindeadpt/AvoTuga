@@ -12,7 +12,7 @@ fi
 
 # Only the outbox code may name the cloud photo columns; the model keeps "photo_object" and never
 # sends a photo column in payload() (a rebuild would wipe a photo set from another device).
-if grep -nE 'photo_url|pillbox_photo_url' src/org/abueloos/familia/Models.java; then
+if grep -nE 'photo_url|pillbox_photo_url' src/org/avotuga/familia/Models.java; then
   echo "FAILED: Models.java names a cloud photo column" >&2
   exit 1
 fi
@@ -21,6 +21,6 @@ echo "grep ok: Models.java names no cloud photo column"
 OUT="build/photo-selftest"
 rm -rf "$OUT" && mkdir -p "$OUT"
 javac -encoding UTF-8 -Xlint:all --release 11 -d "$OUT" \
-  src/org/abueloos/familia/PhotoRules.java src/org/abueloos/familia/PhotoJob.java \
-  src/org/abueloos/familia/PhotoHttp.java src/org/abueloos/familia/PhotoCopy.java tools/PhotoRulesSelfTest.java
-java -ea -cp "$OUT" org.abueloos.familia.PhotoRulesSelfTest
+  src/org/avotuga/familia/PhotoRules.java src/org/avotuga/familia/PhotoJob.java \
+  src/org/avotuga/familia/PhotoHttp.java src/org/avotuga/familia/PhotoCopy.java tools/PhotoRulesSelfTest.java
+java -ea -cp "$OUT" pt.avotuga.familia.PhotoRulesSelfTest

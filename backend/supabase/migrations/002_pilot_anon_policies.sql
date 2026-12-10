@@ -3,7 +3,7 @@
 --
 -- 001 turned on Row-Level Security but added no policies, so with the anon key
 -- every read came back empty and every write was refused. For the pilot, the
--- iOS app "AbueloOS Familia" and the grandparent's phone (AbueloOS) both talk to
+-- iOS app "AvôTuga Familia" and the grandparent's phone (AvôTuga) both talk to
 -- PostgREST with the project's anon key. These policies let that key reach ONLY
 -- the rows of the pilot family (00000000-0000-0000-0000-000000000001).
 --

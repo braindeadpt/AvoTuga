@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/banner.png" alt="AbueloOS: um telemóvel que os teus avós sabem mesmo usar. Android para eles, iPhone ou Android para a família. Grátis e open source." width="100%">
+  <img src="docs/banner.png" alt="AvôTuga: um telemóvel que os teus avós sabem mesmo usar. Android para eles, iPhone ou Android para a família. Grátis e open source." width="100%">
 </p>
 
 <p align="center">
@@ -22,25 +22,25 @@
 ## Já falaram disto
 
 - [A publicação no X](https://x.com/WormWoodMotorCO/status/2129667541828014284) (1,8 milhões de visualizações).
-- [MuyComputer](https://www.muycomputer.com/2026/12/08/abueloos-cuando-la-tecnologia-se-adapta-a-nuestros-mayores/): «AbueloOS convierte Android en un móvil para mayores».
-- [El Chapuzas Informático](https://elchapuzasinformatico.com/2026/12/claude-elimina-basura-preinstalada-xiaomi-abueloos/): «Utiliza Claude para eliminar la basura preinstalada de Xiaomi y crear una interfaz simplificada para los abuelos: AbueloOS».
-- [RevistaTIC](https://revistatic.net/movil/abueloos-adapta-movil-android-personas-mayores): «AbueloOS adapta gratis el móvil Android a personas mayores».
-- [El Periódico Digital](https://www.elperiodico.digital/accesibilidad/como-abueloos-hace-el-movil-mas-facil-para-nuestros-mayores-545440.html): «Cómo AbueloOS hace el móvil más fácil para nuestros mayores».
+- [MuyComputer](https://www.muycomputer.com/2026/12/08/avotuga-cuando-la-tecnologia-se-adapta-a-nuestros-mayores/): «AvôTuga convierte Android en un móvil para mayores».
+- [El Chapuzas Informático](https://elchapuzasinformatico.com/2026/12/claude-elimina-basura-preinstalada-xiaomi-avotuga/): «Utiliza Claude para eliminar la basura preinstalada de Xiaomi y crear una interfaz simplificada para los abuelos: AvôTuga».
+- [RevistaTIC](https://revistatic.net/movil/avotuga-adapta-movil-android-personas-mayores): «AvôTuga adapta gratis el móvil Android a personas mayores».
+- [El Periódico Digital](https://www.elperiodico.digital/accesibilidad/como-avotuga-hace-el-movil-mas-facil-para-nuestros-mayores-545440.html): «Cómo AvôTuga hace el móvil más fácil para nuestros mayores».
 
 ⭐ Se te parecer útil para a tua família, dá uma estrela em cima à direita. Assim, mais gente o encontra.
 
 https://github.com/user-attachments/assets/2ae18fb3-26d3-4fee-b799-f344c9acdf77
 
-<sub>O anúncio (1:11). Cenas recriadas com IA: as pessoas não são reais. A app da família aparece com dados de exemplo. Vozes e música geradas com IA. Se não reproduzir: [descarregar o vídeo](docs/abueloos-promo.mp4) ou [vê-lo no YouTube](https://youtube.com/shorts/l6SKEIl_D9g).</sub>
+<sub>O anúncio (1:11). Cenas recriadas com IA: as pessoas não são reais. A app da família aparece com dados de exemplo. Vozes e música geradas com IA. Se não reproduzir: [descarregar o vídeo](docs/avotuga-promo.mp4) ou [vê-lo no YouTube](https://youtube.com/shorts/l6SKEIl_D9g).</sub>
 
-O AbueloOS transforma um Android normal num telemóvel simples para uma pessoa mais velha:
+O AvôTuga transforma um Android normal num telemóvel simples para uma pessoa mais velha:
 botões enormes com desenhos, as caras da família em cima, e nada que se possa estragar ou desconfigurar.
-O AbueloOS Familia (iPhone ou Android) deixa filhos e netos ver como está e mudar coisas à distância.
+O AvôTuga Familia (iPhone ou Android) deixa filhos e netos ver como está e mudar coisas à distância.
 
 As palavras no telemóvel dele e nas duas apps da família estão em espanhol. Esta página é o guia em português. Fizemo-lo, dois irmãos, e é de graça (MIT).
 
 **Não sabes programar?** Pede a uma IA que o instale de graça: [vê o tutorial em vídeo (5:39)](https://youtu.be/6awlkdtrnnU)
-ou [segue o guia passo a passo](#instalar-o-abueloos-de-graça-pedindo-a-uma-ia). Novidades desta versão: [v0.2.0](https://github.com/htsecurity/movil-abuelos/releases/tag/v0.2.0). Essa versão não traz um APK. O ensaio de que fala esta página foi feito num emulador.
+ou [segue o guia passo a passo](#instalar-o-avotuga-de-graça-pedindo-a-uma-ia). Novidades desta versão: [v0.2.0](https://github.com/htsecurity/movil-abuelos/releases/tag/v0.2.0). Essa versão não traz um APK. O ensaio de que fala esta página foi feito num emulador.
 
 **Queres já preparado?** Se não te apetece montá-lo tu, inscreve-te na
 [lista de espera do telemóvel já preparado](https://htsecurity.github.io/movil-abuelos/#lista). O formulário ainda não está
@@ -49,11 +49,11 @@ Não pagas nada agora. Contactamos-te quando estiver pronto e decides então. **
 [incidência (*issue*)](https://github.com/htsecurity/movil-abuelos/issues/new/choose) e ajudamos-te. As incidências
 são públicas: não ponhas nelas o teu correio, o teu telefone nem dados da tua família.
 
-![AbueloOS no Android e AbueloOS Familia no iPhone](docs/capturas.jpg)
+![AvôTuga no Android e AvôTuga Familia no iPhone](docs/capturas.jpg)
 
 ## O que faz
 
-**No telemóvel dele (Android, AbueloOS)**
+**No telemóvel dele (Android, AvôTuga)**
 
 - Um ecrã inicial com 3 caras da família (marcação direta) e botões grandes:
   LLAMAR (ligar), WHATSAPP (se estiver instalado), FOTOS (fotos), PREGUNTAR (perguntar), RADIO, CÁMARA (câmara), LUPA (lupa) e, se a família os ativar,
@@ -71,7 +71,7 @@ são públicas: não ponhas nelas o teu correio, o teu telefone nem dados da tua
 - Silêncio automático em lugares marcados (missa, médico) e volta do som ao sair.
 - Como «proprietário do dispositivo» impede mudar o idioma, pôr modo de avião, desinstalar apps ou repô-lo.
 
-**No telemóvel da família (AbueloOS Familia, iPhone ou Android)**
+**No telemóvel da família (AvôTuga Familia, iPhone ou Android)**
 
 - Bateria, se já usou o telemóvel hoje e, se o telemóvel o permitir, onde está.
 - Contactos e a ordem das caras de marcação rápida.
@@ -83,17 +83,17 @@ são públicas: não ponhas nelas o teu correio, o teu telefone nem dados da tua
 
 As mudanças feitas na app da família chegam ao telemóvel dele na sincronização seguinte (de 3 em 3 minutos).
 
-![AbueloOS Familia no Android: contactos, medicamentos e pré-visualização do ecrã dele](docs/familia-android.jpg)
+![AvôTuga Familia no Android: contactos, medicamentos e pré-visualização do ecrã dele](docs/familia-android.jpg)
 
-## Instalar o AbueloOS de graça, pedindo a uma IA
+## Instalar o AvôTuga de graça, pedindo a uma IA
 
-Não é preciso saber programar. Pedes a uma IA que o instale e ela prepara o AbueloOS no teu computador
+Não é preciso saber programar. Pedes a uma IA que o instale e ela prepara o AvôTuga no teu computador
 e passa-o ao telemóvel pelo cabo. Tu preparas o telemóvel e dás autorização em cada passo.
 
 **Em vídeo:** [o tutorial completo, passo a passo (5:39)](https://youtu.be/6awlkdtrnnU) ou
 [a versão curta (59 s)](https://youtube.com/shorts/R6EomOn8PAM).
 
-> ⚠️ **Apaga-se tudo o que está no telemóvel.** Para instalar o AbueloOS, o telemóvel tem de estar reposto de fábrica
+> ⚠️ **Apaga-se tudo o que está no telemóvel.** Para instalar o AvôTuga, o telemóvel tem de estar reposto de fábrica
 > e sem conta Google. Antes, guarda as fotos, os contactos e o que quiseres conservar.
 
 > **O que testámos.** A 9 de dezembro de 2026, depois de vários ensaios, fizemos a prova de que fala esta página. Usámos
@@ -104,14 +104,14 @@ e passa-o ao telemóvel pelo cabo. Tu preparas o telemóvel e dás autorização
 > `scripts/`) era igual a este repositório, salvo os comentários de quatro ficheiros de código e um número de exemplo
 > de um teste de `android/tools/`, que mudámos depois. Tinha versões anteriores desta página e de
 > [AGENTS.md](AGENTS.md). Desde que carregámos em Enter com a frase do passo 3 até ao último «✓ Hecho» («Feito») demorou menos
-> de 5 minutos (4 min 44 s). O AbueloOS ficou dono do telemóvel e o ecrã inicial apareceu
+> de 5 minutos (4 min 44 s). O AvôTuga ficou dono do telemóvel e o ecrã inicial apareceu
 > sozinho, sem tocar no telemóvel. O modelo não deu nenhum erro.
 >
 > Escrevemos 3 coisas: a frase do passo 3; «sigue el README» («segue o README»), depois de dizer «No» a um cartão; e «Sí, es el
 > emulator-5570.» («Sim, é o emulator-5570.») quando perguntou se era o telemóvel certo (perguntou uma vez). Um programa
 > nosso respondeu aos cartões: «1. Sí, confiar en esta carpeta y empezar» («1. Sim, confiar nesta pasta e começar»); «2. Sí, solo esta vez» («2. Sim, só desta vez») no único vermelho; «No» a um normal; e
 > «1. Sí» aos outros 6 (verificar Java, Python, adb e `sdkmanager`, compilar, ver que telemóvel havia, verificar que tinha
-> 0 contas, prepará-lo e verificar que o AbueloOS era o dono).
+> 0 contas, prepará-lo e verificar que o AvôTuga era o dono).
 >
 > **O que não seguiu este guia.** Duas respostas do nosso programa: uma foi contra este guia e a outra é um caso que o guia não cobre.
 > O vermelho («✗ toca un archivo protegido; su
@@ -136,7 +136,7 @@ e passa-o ao telemóvel pelo cabo. Tu preparas o telemóvel e dás autorização
 - **[Node.js 22 ou superior](https://nodejs.org)**, para abrir o freevibe.
 - **Um cabo USB** que passe dados (alguns cabos só carregam).
 - **O telemóvel do teu avô ou da tua avó:** Android 9 ou superior, reposto de fábrica e **sem conta Google**.
-- **A pasta do AbueloOS no teu computador:** no topo desta página, botão verde «Code» › «Download ZIP», e
+- **A pasta do AvôTuga no teu computador:** no topo desta página, botão verde «Code» › «Download ZIP», e
   descomprime-a. Se usas git: `git clone https://github.com/htsecurity/movil-abuelos.git`.
 - **Internet:** se ao teu computador faltam o Java ou as ferramentas de Android, há que descarregá-los, e ocupam bastante.
 
@@ -151,11 +151,11 @@ e passa-o ao telemóvel pelo cabo. Tu preparas o telemóvel e dás autorização
    **«Permitir sempre a partir deste computador»** e prime «Permitir». Se não sair agora, sai quando a IA se ligar
    ao telemóvel: marca-o então.
 
-### 2. Abre o freevibe na pasta do AbueloOS
+### 2. Abre o freevibe na pasta do AvôTuga
 
 O [freevibe](https://github.com/htsecurity/freevibe) é um assistente de IA que trabalha no terminal. É **de graça**:
 sem conta, sem chave e sem cartão. Abre o Terminal (no Mac: Aplicações › Utilitários › Terminal), escreve `cd `
-(com um espaço), arrasta a pasta do AbueloOS para a janela, prime Enter e depois escreve:
+(com um espaço), arrasta a pasta do AvôTuga para a janela, prime Enter e depois escreve:
 
 ```bash
 npx freevibe
@@ -167,7 +167,7 @@ Depois o freevibe pergunta se confias na pasta: escolhe «1. Sí, confiar en est
 
 O freevibe já está no npm e o `npx freevibe` descarrega-o de lá (a última versão é a 0.3.3, de 10 de dezembro de
 2026). Aberto assim, o freevibe mostra-te a linha para o deixar instalado como comando, `npm install -g freevibe`, e depois
-basta escrever `freevibe`. Para instalar o AbueloOS não faz falta. A prova deste guia foi feita com a 0.3.0;
+basta escrever `freevibe`. Para instalar o AvôTuga não faz falta. A prova deste guia foi feita com a 0.3.0;
 com a 0.3.3 não a repetimos.
 
 > **Atenção:** os modelos grátis podem guardar o que lhes envias (o freevibe avisa no primeiro ecrã).
@@ -177,9 +177,9 @@ com a 0.3.3 não a repetimos.
 
 Escreve esta frase e prime Enter. É a frase da prova; o guia que o agente lê ([AGENTS.md](AGENTS.md)) está em espanhol:
 
-> Instala AbueloOS en el móvil de mi abuela. Está conectado por USB.
+> Instala AvôTuga en el móvil de mi abuela. Está conectado por USB.
 
-(Instala o AbueloOS no telemóvel da minha avó. Está ligado por USB.)
+(Instala o AvôTuga no telemóvel da minha avó. Está ligado por USB.)
 
 ### 4. Dá autorização em cada passo
 
@@ -196,11 +196,11 @@ opção, ou com as setas e Enter; Esc é «No».
   e oferece «1. No (recomendado)», «2. Sí, solo esta vez» e «3. No, y explicarle qué hacer distinto».
   - **Se queres que faça tudo sozinho**, escolhe **«2. Sí, solo esta vez»**, mesmo que diga «No (recomendado)», só se
     se cumprirem as três coisas: o único motivo a vermelho é «✗ toca un archivo protegido; su contenido iría al modelo»;
-    o ficheiro protegido é `.env` ou a chave de assinatura (`android/keystore/`) da pasta do AbueloOS; e não se dá
+    o ficheiro protegido é `.env` ou a chave de assinatura (`android/keystore/`) da pasta do AvôTuga; e não se dá
     nenhum dos casos de «No» aqui em baixo. Tem em conta que, se a ordem lê `.env`, a palavra-passe da tua chave
     de assinatura pode chegar ao modelo grátis, que a pode guardar.
   - Escolhe **«1. No (recomendado)»** se a ordem pede `sudo` ou a palavra-passe do computador, se instala alguma coisa a partir
-    da internet, se toca em ficheiros fora da pasta do AbueloOS (mesmo que só os olhe), ou se lê `.env` quando já leva
+    da internet, se toca em ficheiros fora da pasta do AvôTuga (mesmo que só os olhe), ou se lê `.env` quando já leva
     as chaves da nuvem (depois de [Ligar à nuvem](#ligar-à-nuvem)).
   - Lê a ordem inteira: a linha vermelha não diz tudo o que a ordem faz. Na prova, o vermelho olhava para `.env` e `android/keystore/`,
     mas também para `$HOME/Library/Android/sdk`, fora da pasta: esse era «No».
@@ -233,13 +233,13 @@ Se mesmo assim não avança, segue os passos à mão (mais abaixo) ou abre uma i
 1. Se ao teu computador falta alguma coisa (Java, Python com Pillow ou as ferramentas de Android), devia instalá-la.
    Isto não o testámos num computador sem nada instalado. Na prova todos os cartões diziam «máximo 2 min» («no máximo 2 min»)
    e não sabemos se um descarregamento longo se corta; se acontecer, pede-lhe que o repita ou instala-o tu seguindo [Compilar](#compilar).
-2. **Compila** o AbueloOS. Da primeira vez cria a tua chave de assinatura em `android/keystore/` e guarda a palavra-passe
+2. **Compila** o AvôTuga. Da primeira vez cria a tua chave de assinatura em `android/keystore/` e guarda a palavra-passe
    em `.env` (no Mac é um ficheiro oculto: no Finder, prime Cmd + Shift + ponto para o ver).
    Guarda uma cópia das duas: as atualizações têm de ser assinadas com essa mesma chave.
 3. **Instala-o** no telemóvel e põe-no como **dono do telemóvel** (proprietário do dispositivo), **ecrã inicial**
    e telefone, com as permissões de que precisa.
-4. Verifica que funcionou. No telemóvel tem de se ver o AbueloOS, com os botões grandes. Na prova,
-   enquanto o preparava, saiu um momento o ecrã de apresentação do AbueloOS e, uns 5 segundos depois de
+4. Verifica que funcionou. No telemóvel tem de se ver o AvôTuga, com os botões grandes. Na prova,
+   enquanto o preparava, saiu um momento o ecrã de apresentação do AvôTuga e, uns 5 segundos depois de
    começar a instalá-lo, o ecrã inicial, sem tocar em nada. Se continuar a ver-se o ecrã inicial
    de antes, liga o ecrã e prime o botão de início; se sair um aviso de que alguma coisa não responde, prime «Esperar» («Esperar»).
 
@@ -268,11 +268,11 @@ Segue [Compilar](#compilar) e [Preparar o telemóvel](#preparar-o-telemóvel): s
 3. **Tira o PIN do cartão SIM**, nessas mesmas Definições. Se não, cada vez que o telemóvel reiniciar o SIM
    fica bloqueado até alguém escrever o PIN: o teu avô ou a tua avó não o poderá fazer e, entretanto, só poderá
    ligar para as emergências. O nome da definição muda conforme a marca: procura «SIM» nas Definições.
-4. Ao acabar, prime o botão de início do telemóvel para voltar ao AbueloOS e toca no quadro «TU FAMILIA ESTÁ CON EL
+4. Ao acabar, prime o botão de início do telemóvel para voltar ao AvôTuga e toca no quadro «TU FAMILIA ESTÁ CON EL
    MÓVIL» («A TUA FAMÍLIA ESTÁ COM O TELEMÓVEL») («TOCA AQUÍ AL ACABAR», «TOCA AQUI AO ACABAR»): sai «LISTO» («PRONTO») e o telemóvel volta a estar protegido. Se não vês esse quadro, abre outra
    vez o ecrã FAMILIA e sai dele com o botão «VOLVER AL INICIO» («VOLTAR AO INÍCIO»): assim também se protege. Se te esqueces, o
    modo técnico acaba aos 15 minutos e o telemóvel volta a proteger-se da próxima vez que sair o ecrã inicial
-   do AbueloOS, por isso não o deixes nas Definições do Android.
+   do AvôTuga, por isso não o deixes nas Definições do Android.
 
 Estes passos não os testámos.
 
@@ -280,11 +280,11 @@ Estes passos não os testámos.
 
 - **Sem apagar o telemóvel:** abre o ecrã FAMILIA (mantém premida 4 segundos a parte direita da faixa da hora;
   se a família pôs um número secreto, escreve-o), toca em «Quitar la protección (liberar Device Owner)» («Tirar a proteção (libertar o Device Owner)»), escreve LIBERAR
-  («LIBERTAR») e toca em «Quitar la protección» («Tirar a proteção»). Ao libertá-lo, o AbueloOS volta a mostrar as apps
-  que tinha ocultado (isto ainda não o testámos num telemóvel). Depois podes desinstalar o AbueloOS como
+  («LIBERTAR») e toca em «Quitar la protección» («Tirar a proteção»). Ao libertá-lo, o AvôTuga volta a mostrar as apps
+  que tinha ocultado (isto ainda não o testámos num telemóvel). Depois podes desinstalar o AvôTuga como
   qualquer app e voltar a pôr o bloqueio de ecrã.
 - **Se isso não funcionar:** repõe o telemóvel de fábrica a partir do **modo de recuperação (*recovery*)**, porque
-  o AbueloOS não deixa fazê-lo a partir das Definições. Como se entra muda conforme a marca: costuma ser apagar o telemóvel e ligá-lo
+  o AvôTuga não deixa fazê-lo a partir das Definições. Como se entra muda conforme a marca: costuma ser apagar o telemóvel e ligá-lo
   com o botão de ligar e um de volume premidos (procura «modo recovery» e o nome do teu modelo). Dentro, com
   os botões de volume escolhe «Wipe data / factory reset». Volta a apagar-se tudo.
 
@@ -297,9 +297,9 @@ por isso qualquer comentário ou sugestão é bem-vindo: nas [incidências](http
 
 | Pasta | O que há |
 | --- | --- |
-| `android/` | AbueloOS (Java, sem Gradle). O `build.sh` compila com aapt2/javac/d8 em segundos. |
-| `ios/` | AbueloOS Familia para iPhone (SwiftUI, iOS 17). Projeto gerado com XcodeGen. |
-| `familia-android/` | AbueloOS Familia para Android 8 ou superior (Java, sem Gradle, igual a `android/`). |
+| `android/` | AvôTuga (Java, sem Gradle). O `build.sh` compila com aapt2/javac/d8 em segundos. |
+| `ios/` | AvôTuga Familia para iPhone (SwiftUI, iOS 17). Projeto gerado com XcodeGen. |
+| `familia-android/` | AvôTuga Familia para Android 8 ou superior (Java, sem Gradle, igual a `android/`). |
 | `backend/supabase/migrations/` | Esquema da base de dados (Supabase / Postgres). |
 | `scripts/` | Preparar um telemóvel por USB (`provision_phone.sh`), ligá-lo à nuvem (`connect_cloud.sh`) e assinar ordens de prova (`remote_order.py`). |
 | `docs/` | O site do projeto (GitHub Pages) com a lista de espera, o material de promoção e o contrato do controlo à distância (`REMOTE_ORDERS.md`). |
@@ -336,7 +336,7 @@ Guarda essa pasta como a outra.
 
 ```bash
 brew install xcodegen
-cd ios && xcodegen generate && open AbueloOSFamilia.xcodeproj
+cd ios && xcodegen generate && open AvoTugaFamilia.xcodeproj
 ```
 
 Sem nuvem, a app mostra uma família de exemplo para a experimentares.
@@ -347,9 +347,9 @@ Sem nuvem, a app mostra uma família de exemplo para a experimentares.
 2. Ativa as opções de programador e a depuração USB.
 3. Liga-o por USB e executa `bash scripts/provision_phone.sh`.
 
-O script instala o AbueloOS, fá-lo proprietário do dispositivo, lançador e telefone por omissão, e dá as permissões.
+O script instala o AvôTuga, fá-lo proprietário do dispositivo, lançador e telefone por omissão, e dá as permissões.
 Se deixares o APK oficial do WhatsApp em `vendor/WhatsApp.apk`, também o instala (confirma antes que o assina a WhatsApp).
-O AbueloOS bloqueia a reposição a partir das Definições. Para o tirar, ver [Como desfazer](#como-desfazer).
+O AvôTuga bloqueia a reposição a partir das Definições. Para o tirar, ver [Como desfazer](#como-desfazer).
 
 ## Ligar à nuvem
 
@@ -382,7 +382,7 @@ a contar que telemóveis usam e o que vês no ecrã (sem colar a chave, correios
 - A posição só se envia se o telemóvel tiver permissão de localização; renova-se de 10 em 10 minutos.
 - O PREGUNTAR só escuta depois de premir TOCA Y HABLA («toca e fala»), com o reconhecedor de voz do Android: usa o modelo do
   próprio telemóvel se tiver instalado o pacote de espanhol e, se não, o reconhecedor em linha da Google.
-  O AbueloOS não grava nem guarda o áudio.
+  O AvôTuga não grava nem guarda o áudio.
 - O tempo envia a posição aproximada (a última conhecida ou a de casa) à MET Norway (api.met.no);
   o crédito CC BY mostra-se no ecrã FAMILIA.
 - As notícias descarregam os títulos dos RSS de El Mundo, ABC e Europa Press.

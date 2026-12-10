@@ -1,5 +1,5 @@
 -- ============================================================================
--- AbueloOS: lista de espera de AbueloOS Plus y del teléfono ya preparado
+-- AvôTuga: lista de espera de AvôTuga Plus y del teléfono ya preparado
 --
 -- Pega este script entero en el SQL Editor de un proyecto NUEVO de Supabase y
 -- pulsa "Run". Se puede ejecutar varias veces sin romper nada (idempotente).
@@ -70,7 +70,7 @@ end;
 $$;
 
 comment on table public.waitlist is
-    'Lista de espera de AbueloOS Plus y del teléfono ya preparado. Nadie paga nada hasta que esté listo.';
+    'Lista de espera de AvôTuga Plus y del teléfono ya preparado. Nadie paga nada hasta que esté listo.';
 comment on column public.waitlist.interests is
     'Qué le interesa: plus (para un móvil que ya tiene), movil_listo (el teléfono ya preparado) o los dos.';
 comment on column public.waitlist.phone is
@@ -498,9 +498,9 @@ begin
     end if;
     begin
         create extension if not exists pg_cron with schema pg_catalog;
-        perform cron.schedule('abueloos-lista-intentos-24h', '17 * * * *',
+        perform cron.schedule('avotuga-lista-intentos-24h', '17 * * * *',
             $job$delete from public.waitlist_attempts where at < now() - interval '24 hours'$job$);
-        perform cron.schedule('abueloos-lista-altas-12-meses', '23 3 * * *',
+        perform cron.schedule('avotuga-lista-altas-12-meses', '23 3 * * *',
             $job$delete from public.waitlist where created_at < now() - interval '12 months'$job$);
     exception when others then
         raise notice 'No se han podido crear las tareas de limpieza: %', sqlerrm;

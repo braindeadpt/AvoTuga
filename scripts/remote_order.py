@@ -15,7 +15,7 @@ for the phone's answer. `list` shows the last 10 orders. The pairing code is the
 the phone (FAMILIA screen > Vincular la app de la familia).
 
 Reads the cloud from the env file (--env, default .env at the repo root, the same keys as
-scripts/connect_cloud.sh): ABUELOOS_SUPABASE_URL, ABUELOOS_SUPABASE_ANON_KEY, ABUELOOS_ELDER_ID.
+scripts/connect_cloud.sh): AVOTUGA_SUPABASE_URL, AVOTUGA_SUPABASE_ANON_KEY, AVOTUGA_ELDER_ID.
 A key missing from the file is taken from the environment.
 Never prints keys. Uses only the anon key.
 """
@@ -47,9 +47,9 @@ POLL_EVERY_S = 3
 
 # Env file keys, in order of preference. code is empty: the pairing code comes from --code.
 ENV_NAMES: Mapping[str, Sequence[str]] = {
-    "url": ("ABUELOOS_SUPABASE_URL",),
-    "key": ("ABUELOOS_SUPABASE_ANON_KEY",),
-    "elder": ("ABUELOOS_ELDER_ID",),
+    "url": ("AVOTUGA_SUPABASE_URL",),
+    "key": ("AVOTUGA_SUPABASE_ANON_KEY",),
+    "elder": ("AVOTUGA_ELDER_ID",),
     "code": (),
 }
 

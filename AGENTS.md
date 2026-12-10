@@ -1,20 +1,20 @@
-# AGENTS.md: instalar AbueloOS con ayuda de un agente de programación
+# AGENTS.md: instalar AvôTuga con ayuda de un agente de programación
 
 Este archivo es para agentes de programación (Claude Code, freevibe, Codex y similares) que una persona
-ha abierto en esta carpeta para instalar AbueloOS en el móvil Android de un familiar mayor.
+ha abierto en esta carpeta para instalar AvôTuga en el móvil Android de un familiar mayor.
 Contesta siempre a la persona **en su idioma** y con palabras sencillas: puede que no sepa programar.
 
 ## Qué vas a hacer y qué no
 
-- Vas a compilar AbueloOS en este ordenador y a instalarlo en **un** móvil Android conectado por USB,
+- Vas a compilar AvôTuga en este ordenador y a instalarlo en **un** móvil Android conectado por USB,
   que la persona ha reseteado de fábrica y preparado ella misma.
-- AbueloOS se convierte en el propietario del dispositivo (Device Owner): pantalla de inicio,
+- AvôTuga se convierte en el propietario del dispositivo (Device Owner): pantalla de inicio,
   teléfono y quiosco. Para quitarlo después se libera desde su pantalla FAMILIA (ver «Cómo deshacerlo»);
   si eso no funciona, queda resetear el móvil de fábrica.
 - Sé honesto con los tiempos: no prometas «unos minutos». La primera vez hay que descargar
   herramientas grandes y preparar el móvil a mano; depende del ordenador, de la conexión y del móvil.
 - El quiosco completo solo funciona en un móvil **sin cuenta de Google**. Si el móvil tiene alguna
-  cuenta, Android no deja hacer a AbueloOS propietario del dispositivo, y no debes intentar
+  cuenta, Android no deja hacer a AvôTuga propietario del dispositivo, y no debes intentar
   saltártelo.
 
 ## Reglas de seguridad (no negociables)
@@ -87,17 +87,17 @@ persona que ejecute ella `sdkmanager --licenses` en su terminal (en Linux,
 `sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses`), que las lea y las acepte, y que te avise.
 Después ya puedes ejecutar tú el `sdkmanager` de arriba.
 
-## Paso 2. Compilar AbueloOS
+## Paso 2. Compilar AvôTuga
 
 ```bash
 bash android/build.sh
 ```
 
-Tiene que acabar con una línea `BUILT …/android/abueloos.apk`.
+Tiene que acabar con una línea `BUILT …/android/avotuga.apk`.
 
-La primera vez crea la clave de firma de la persona en `android/keystore/abueloos.jks` y guarda su
-contraseña en `.env` (`ABUELOOS_KS_PASS`). Explícale que **tiene que guardar las dos cosas** (por ejemplo,
-una copia en un disco o en su gestor de contraseñas): las actualizaciones de AbueloOS tienen que
+La primera vez crea la clave de firma de la persona en `android/keystore/avotuga.jks` y guarda su
+contraseña en `.env` (`AVOTUGA_KS_PASS`). Explícale que **tiene que guardar las dos cosas** (por ejemplo,
+una copia en un disco o en su gestor de contraseñas): las actualizaciones de AvôTuga tienen que
 firmarse con la misma clave, o habría que resetear el móvil para instalarlas. Si `.env` ya existe,
 no lo sustituyas.
 
@@ -149,7 +149,7 @@ bash scripts/provision_phone.sh
 ```
 
 Cuéntale a la persona lo que hace y **no lo ejecutes hasta que te diga que sí**:
-- instala AbueloOS y lo hace propietario del dispositivo, pantalla de inicio, teléfono y filtro de llamadas;
+- instala AvôTuga y lo hace propietario del dispositivo, pantalla de inicio, teléfono y filtro de llamadas;
 - da los permisos que necesita y lo deja fuera del ahorro de batería;
 - **quita la pantalla de bloqueo** y cambia ajustes del sistema (tiempo de pantalla, brillo, animaciones);
 - silencia avisos de algunas apps de fábrica;
@@ -157,7 +157,7 @@ Cuéntale a la persona lo que hace y **no lo ejecutes hasta que te diga que sí*
   permiso de la persona);
 - si `.env` ya tiene los datos de la nube, conecta el móvil a ella.
 
-Recuérdale que quita la pantalla de bloqueo y que, para quitar AbueloOS después, hay que liberarlo desde
+Recuérdale que quita la pantalla de bloqueo y que, para quitar AvôTuga después, hay que liberarlo desde
 su pantalla FAMILIA o resetear el móvil.
 
 ## Paso 6. Comprobar que ha funcionado
@@ -166,9 +166,9 @@ su pantalla FAMILIA o resetear el móvil.
 adb -s SERIAL shell dumpsys device_policy | grep -A3 "Device Owner"
 ```
 
-Tiene que salir una línea `admin=ComponentInfo{org.abueloos.os/…}` debajo de `Device Owner`. Si no sale,
+Tiene que salir una línea `admin=ComponentInfo{pt.avotuga.os/…}` debajo de `Device Owner`. Si no sale,
 no ha funcionado: no lo des por bueno. Pídele a la persona que mire el móvil: tiene que verse la pantalla
-de inicio de AbueloOS, con botones grandes. La pantalla FAMILIA se abre manteniendo pulsada 4 segundos la
+de inicio de AvôTuga, con botones grandes. La pantalla FAMILIA se abre manteniendo pulsada 4 segundos la
 parte derecha de la franja de la hora.
 
 ## Paso 7. Opcional
@@ -179,7 +179,7 @@ parte derecha de la franja de la hora.
   Ese móvil también necesita la depuración USB y aceptar el aviso del ordenador (lo hace la persona);
   confirma su número de serie con ella antes de instalar.
 - **App de la familia en iPhone**: necesita un Mac con Xcode. `brew install xcodegen` y
-  `cd ios && xcodegen generate && open AbueloOSFamilia.xcodeproj`. Para instalarla en un iPhone hay que
+  `cd ios && xcodegen generate && open AvoTugaFamilia.xcodeproj`. Para instalarla en un iPhone hay que
   iniciar sesión en Xcode con la cuenta de Apple de la persona (lo hace ella); con una cuenta gratuita
   la app caduca a los 7 días.
 - **La nube (Supabase)**, para que la familia vea su batería y le cambie contactos y medicinas a distancia:
@@ -195,17 +195,17 @@ parte derecha de la franja de la hora.
 
 Sin borrar el móvil: en la pantalla FAMILIA (si la familia puso un número secreto, hay que escribirlo antes),
 la persona toca «Quitar la protección (liberar Device Owner)», escribe LIBERAR y toca «Quitar la protección». Eso quita las restricciones y deja de ser el propietario del dispositivo; después puede
-desinstalar AbueloOS como cualquier app (Ajustes › Aplicaciones) y volver a poner su bloqueo de pantalla.
+desinstalar AvôTuga como cualquier app (Ajustes › Aplicaciones) y volver a poner su bloqueo de pantalla.
 Explícaselo, pero no lo hagas tú.
 
-Si eso no funciona, AbueloOS bloquea el reseteo desde Ajustes: queda resetear el móvil de fábrica desde el
+Si eso no funciona, AvôTuga bloquea el reseteo desde Ajustes: queda resetear el móvil de fábrica desde el
 modo recovery (lo hace la persona; se borra todo lo del móvil). No lo hagas tú.
 
 ---
 
 ## English summary
 
-This file tells a coding agent how to install AbueloOS on an Android phone for an elderly relative,
+This file tells a coding agent how to install AvôTuga on an Android phone for an elderly relative,
 from a computer. Only tested on macOS; Linux and Windows (WSL2) are untested: tell the human.
 Always answer the human in their own language.
 
@@ -215,7 +215,7 @@ Always answer the human in their own language.
    in their own terminal (passwords and licences are theirs). On a Mac without `brew`, the human installs
    Homebrew from https://brew.sh (it asks for the computer's password) and you wait.
 2. Build with `bash android/build.sh`. The first build creates the signing key
-   (`android/keystore/abueloos.jks`, password in `.env`): the human must keep both.
+   (`android/keystore/avotuga.jks`, password in `.env`): the human must keep both.
 3. Ask the human, and wait, to factory-reset the phone, finish setup **without a Google account**, enable
    developer options and USB debugging, and accept the computer's RSA prompt.
 4. Safety: list devices; with more than one, ask which and always pass `-s SERIAL` / `ANDROID_SERIAL`;
@@ -225,7 +225,7 @@ Always answer the human in their own language.
 5. Read `scripts/provision_phone.sh`, tell the human what it changes (device owner, lock screen removed,
    system settings), wait for a yes, then run it with `ANDROID_SERIAL` set.
 6. Verify: `dumpsys device_policy | grep -A3 "Device Owner"` shows
-   `admin=ComponentInfo{org.abueloos.os/…}` and the home screen shows.
+   `admin=ComponentInfo{pt.avotuga.os/…}` and the home screen shows.
 7. Optional: the family app (Android or iPhone) and the Supabase cloud, as in `README.md`.
 8. Before the human hands the phone over, tell them the README's «Antes de dárselo» steps: connect the Wi-Fi
    and remove the SIM PIN in Android Settings (FAMILIA screen › «Abrir Ajustes de Android (wifi, cuentas)»), then

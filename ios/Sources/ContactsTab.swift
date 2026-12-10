@@ -145,7 +145,7 @@ struct ContactRow: View {
     }
 }
 
-/// Mirrors the three speed-dial faces on AbueloOS ("1 · Hijos", "2 · Nietos", "3 · Casa").
+/// Mirrors the three speed-dial faces on AvôTuga ("1 · Hijos", "2 · Nietos", "3 · Casa").
 struct SpeedDialPreview: View {
     @EnvironmentObject var store: FamilyStore
     let elder: ElderProfile

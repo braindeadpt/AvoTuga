@@ -1,4 +1,4 @@
-package org.abueloos.os;
+package pt.avotuga.os;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -96,7 +96,7 @@ public final class FamilyPhotoRulesSelfTest {
         eq("empty row id gives no file", "", FamilyPhotoRules.faceFileName("", U1));
         eq("bad uuid gives no file", "", FamilyPhotoRules.faceFileName("row", "nope"));
         check("row file name", FamilyPhotoRules.isRowFileName("row-1_" + U1 + ".jpg"));
-        check("own camera name is no row file", !FamilyPhotoRules.isRowFileName("ABUELOOS_20261209_101010.jpg"));
+        check("own camera name is no row file", !FamilyPhotoRules.isRowFileName("AVOTUGA_20261209_101010.jpg"));
         check("file of row", FamilyPhotoRules.isFileOfRow("abc_" + U1 + ".jpg", "abc"));
         check("longer row id is not this row", !FamilyPhotoRules.isFileOfRow("abc_def_" + U1 + ".jpg", "abc"));
         check(".part is not the row's file", !FamilyPhotoRules.isFileOfRow("abc_" + U1 + ".jpg.part", "abc"));
@@ -114,8 +114,8 @@ public final class FamilyPhotoRulesSelfTest {
         eq("album file", "familia_" + U1 + ".jpg", FamilyPhotoRules.albumFileName(U1));
         eq("album file of bad uuid", "", FamilyPhotoRules.albumFileName("../" + U1));
         check("synced album name", FamilyPhotoRules.isSyncedAlbumName("familia_" + U1 + ".jpg"));
-        check("own photo is not synced", !FamilyPhotoRules.isSyncedAlbumName("ABUELOOS_" + U1 + ".jpg"));
-        check("legacy own is not synced", !FamilyPhotoRules.isSyncedAlbumName("ABUELOOS_" + U1 + ".jpg"));
+        check("own photo is not synced", !FamilyPhotoRules.isSyncedAlbumName("AVOTUGA_" + U1 + ".jpg"));
+        check("legacy own is not synced", !FamilyPhotoRules.isSyncedAlbumName("AVOTUGA_" + U1 + ".jpg"));
         check("hand-copied is not synced", !FamilyPhotoRules.isSyncedAlbumName("foto_familia.jpg"));
         check("uppercase uuid is not synced", !FamilyPhotoRules.isSyncedAlbumName("familia_" + U1.toUpperCase() + ".jpg"));
         check(".part is not synced", !FamilyPhotoRules.isSyncedAlbumName("familia_" + U1 + ".jpg.part"));
@@ -288,7 +288,7 @@ public final class FamilyPhotoRulesSelfTest {
         String stalePart = "row4_" + U1 + ".jpg.part";
         String youngPart = "row5_" + U1 + ".jpg.part";
         List<String> names = Arrays.asList(referenced, unreferencedOld, unreferencedYoung, inFlight, stalePart,
-                youngPart, "ABUELOOS_20261209_101010.jpg", "ABUELOOS_20251010_101010.jpg", "foto_abuela.jpg",
+                youngPart, "AVOTUGA_20261209_101010.jpg", "AVOTUGA_20251010_101010.jpg", "foto_abuela.jpg",
                 "row1_" + U1 + ".JPG", "notes.txt", "row1_" + U1 + ".jpg.bak");
         Map<String, Long> mt = new HashMap<>();
         for (String n : names) mt.put(n, old);
@@ -299,7 +299,7 @@ public final class FamilyPhotoRulesSelfTest {
         List<String> stale = FamilyPhotoRules.staleFiles(names, refs, flying, mt, now);
         eq("face/box stale set", Arrays.asList(unreferencedOld, stalePart), stale);
         for (String s : stale) {
-            check("never own or hand-copied: " + s, !s.startsWith("ABUELOOS_") && !s.startsWith("ABUELOOS_")
+            check("never own or hand-copied: " + s, !s.startsWith("AVOTUGA_") && !s.startsWith("AVOTUGA_")
                     && !s.startsWith("foto_"));
         }
         Map<String, Long> noTimes = new HashMap<>();
@@ -335,8 +335,8 @@ public final class FamilyPhotoRulesSelfTest {
         String oldPart = "familia_" + U2 + ".jpg.part";
         String u3 = "11111111-2222-4333-8444-555555555555";
         String flying = "familia_" + u3 + ".jpg";
-        List<String> names = Arrays.asList(listed, removed, oldPart, flying, "ABUELOOS_" + U2 + ".jpg",
-                "ABUELOOS_" + U2 + ".jpg", "foto_familia.jpg", "familia_nieta.jpg", "Familia_" + U2 + ".jpg",
+        List<String> names = Arrays.asList(listed, removed, oldPart, flying, "AVOTUGA_" + U2 + ".jpg",
+                "AVOTUGA_" + U2 + ".jpg", "foto_familia.jpg", "familia_nieta.jpg", "Familia_" + U2 + ".jpg",
                 "familia_" + U2.toUpperCase() + ".jpg");
         Map<String, Long> mt = new HashMap<>();
         for (String n : names) mt.put(n, old);

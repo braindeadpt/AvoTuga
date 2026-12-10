@@ -1,5 +1,5 @@
 import XCTest
-@testable import AbueloOSFamilia
+@testable import AvoTugaFamilia
 
 /// Remote orders as the phone checks them (docs/REMOTE_ORDERS.md): the args text is signed
 /// byte for byte, so its exact form matters, and the signatures must match the shared vectors.

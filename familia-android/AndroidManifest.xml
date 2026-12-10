@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AbueloOS Familia for Android: the family checks on the grandparent's simplified phone and
+<!-- AvôTuga Familia for Android: the family checks on the grandparent's simplified phone and
      changes its settings through the cloud (Supabase). Only needs internet, and to know when the
      network returns (waiting photos are sent then). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.abueloos.familia"
+    package="pt.avotuga.familia"
     android:versionCode="1"
     android:versionName="1.0">
 

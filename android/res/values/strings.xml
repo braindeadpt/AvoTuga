@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AbueloOS</string>
+    <string name="app_name">AvôTuga</string>
 
     <!-- Home tile labels -->
     <string name="tile_phone">LLAMAR</string>
@@ -12,16 +12,16 @@
     <string name="tile_whatsapp">WHATSAPP</string>
     <string name="btn_sos">URGENCIA</string>
 
-    <string name="splash_company">AbueloOS</string>
+    <string name="splash_company">AvôTuga</string>
     <string name="splash_starting">Encendiendo tu teléfono…</string>
-    <string name="lock_title">AbueloOS</string>
+    <string name="lock_title">AvôTuga</string>
 
-    <string name="family_title">Panel de la familia · AbueloOS</string>
+    <string name="family_title">Panel de la familia · AvôTuga</string>
     <string name="family_all_apps">Todas las aplicaciones instaladas</string>
 
     <!-- Background service notification (seen only in Android settings) -->
-    <string name="core_channel">Protección AbueloOS</string>
-    <string name="core_active">AbueloOS está activo</string>
+    <string name="core_channel">Protección AvôTuga</string>
+    <string name="core_active">AvôTuga está activo</string>
     <string name="core_active_text">Sonido, brillo y conexión con la familia protegidos</string>
 
     <!-- Battery voice (PowerWatcher). %1$s is the first name. -->

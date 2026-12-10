@@ -12,8 +12,8 @@ vendor/
 
 # Build output
 android/build/
-android/abueloos.apk
-android/abueloos.apk.idsig
+android/avotuga.apk
+android/avotuga.apk.idsig
 familia-android/keystore/
 familia-android/build/
 familia-android/familia.apk

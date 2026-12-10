@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build abueloos.apk (AbueloOS) without Gradle in ~1.5 seconds.
+# Build avotuga.apk (AvôTuga) without Gradle in ~1.5 seconds.
 # Compatible with minSdkVersion 28 (Android 9) up to targetSdkVersion 36 (Android 16).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -14,7 +14,7 @@ SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$BREW/share/android-commandlinetools}}"
 BT="$SDK/build-tools/35.0.0"
 JAR="$SDK/platforms/android-36/android.jar"
 ENV_FILE="../.env"
-KS="keystore/abueloos.jks"
+KS="keystore/avotuga.jks"
 PHOTO="../assets/foto_familia.jpg"
 
 [ -f "$JAR" ] || { echo "missing $JAR"; exit 1; }
@@ -29,27 +29,27 @@ img.save("../assets/foto_familia.jpg", "JPEG", quality=90)
 fi
 
 # Signing key: your own, created on the first build. Its password lives in ../.env
-# (ABUELOOS_KS_PASS, git-ignored). Keep both: updates must be signed with the same key.
-ABUELOOS_KS_PASS="${ABUELOOS_KS_PASS:-$(grep '^ABUELOOS_KS_PASS=.' "$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '\r' || true)}"
-if [ -z "$ABUELOOS_KS_PASS" ]; then
+# (AVOTUGA_KS_PASS, git-ignored). Keep both: updates must be signed with the same key.
+AVOTUGA_KS_PASS="${AVOTUGA_KS_PASS:-$(grep '^AVOTUGA_KS_PASS=.' "$ENV_FILE" 2>/dev/null | tail -n 1 | cut -d= -f2- | tr -d '\r' || true)}"
+if [ -z "$AVOTUGA_KS_PASS" ]; then
   if [ -f "$KS" ]; then
-    echo "android/$KS exists but .env has no ABUELOOS_KS_PASS. Put its password back in .env." >&2
+    echo "android/$KS exists but .env has no AVOTUGA_KS_PASS. Put its password back in .env." >&2
     exit 1
   fi
-  ABUELOOS_KS_PASS="$(openssl rand -hex 16)"
-  if grep -q '^ABUELOOS_KS_PASS=' "$ENV_FILE" 2>/dev/null; then
-    sed -i.bak "s/^ABUELOOS_KS_PASS=.*/ABUELOOS_KS_PASS=$ABUELOOS_KS_PASS/" "$ENV_FILE" && rm -f "$ENV_FILE.bak"
+  AVOTUGA_KS_PASS="$(openssl rand -hex 16)"
+  if grep -q '^AVOTUGA_KS_PASS=' "$ENV_FILE" 2>/dev/null; then
+    sed -i.bak "s/^AVOTUGA_KS_PASS=.*/AVOTUGA_KS_PASS=$AVOTUGA_KS_PASS/" "$ENV_FILE" && rm -f "$ENV_FILE.bak"
   else
     if [ -s "$ENV_FILE" ] && [ -n "$(tail -c 1 "$ENV_FILE")" ]; then echo >> "$ENV_FILE"; fi
-    printf 'ABUELOOS_KS_PASS=%s\n' "$ABUELOOS_KS_PASS" >> "$ENV_FILE"
+    printf 'AVOTUGA_KS_PASS=%s\n' "$AVOTUGA_KS_PASS" >> "$ENV_FILE"
   fi
-  echo "New signing password saved in .env (ABUELOOS_KS_PASS)."
+  echo "New signing password saved in .env (AVOTUGA_KS_PASS)."
 fi
-export ABUELOOS_KS_PASS
+export AVOTUGA_KS_PASS
 if [ ! -f "$KS" ]; then
   mkdir -p keystore
-  keytool -genkeypair -keystore "$KS" -alias abueloos -keyalg RSA -keysize 3072 -validity 10000 \
-    -storepass:env ABUELOOS_KS_PASS -keypass:env ABUELOOS_KS_PASS -dname "CN=AbueloOS" >/dev/null
+  keytool -genkeypair -keystore "$KS" -alias avotuga -keyalg RSA -keysize 3072 -validity 10000 \
+    -storepass:env AVOTUGA_KS_PASS -keypass:env AVOTUGA_KS_PASS -dname "CN=AvôTuga" >/dev/null
   echo "New signing key: android/$KS (back it up, never commit it)."
 fi
 
@@ -101,11 +101,11 @@ javac -encoding UTF-8 -Xlint:all -Xlint:-options -Xlint:-deprecation --release 1
 cp build/unsigned.apk build/with-dex.apk
 (cd build/dex && zip -q -j ../with-dex.apk classes.dex)
 "$BT/zipalign" -p -f 4 build/with-dex.apk build/aligned.apk
-"$BT/apksigner" sign --ks "$KS" --ks-key-alias abueloos --ks-pass env:ABUELOOS_KS_PASS \
-  --key-pass env:ABUELOOS_KS_PASS --out abueloos.apk build/aligned.apk
-"$BT/apksigner" verify abueloos.apk && echo "BUILT $(pwd)/abueloos.apk ($(du -h abueloos.apk | cut -f1))"
+"$BT/apksigner" sign --ks "$KS" --ks-key-alias avotuga --ks-pass env:AVOTUGA_KS_PASS \
+  --key-pass env:AVOTUGA_KS_PASS --out avotuga.apk build/aligned.apk
+"$BT/apksigner" verify avotuga.apk && echo "BUILT $(pwd)/avotuga.apk ($(du -h avotuga.apk | cut -f1))"
 if [ "${DEV_LOCAL:-0}" = "1" ]; then
   # Never mistaken for a release build: the dev APK gets its own name.
-  mv -f abueloos.apk abueloos-dev.apk && rm -f abueloos.apk.idsig
-  echo "DEV_LOCAL APK: $(pwd)/abueloos-dev.apk"
+  mv -f avotuga.apk avotuga-dev.apk && rm -f avotuga.apk.idsig
+  echo "DEV_LOCAL APK: $(pwd)/avotuga-dev.apk"
 fi

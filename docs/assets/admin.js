@@ -1,5 +1,5 @@
 /*
- * AbueloOS · panel de la lista de espera (solo para quien gestiona el proyecto).
+ * AvôTuga · panel de la lista de espera (solo para quien gestiona el proyecto).
  * Sin librerías: fetch() a Supabase y nada más.
  * Seguridad: todos los datos se pintan con textContent / createElement (nunca innerHTML),
  * la sesión vive solo en sessionStorage y se borra al salir o al cerrar la pestaña.
@@ -9,7 +9,7 @@
 
   if (window.top !== window.self) { document.documentElement.hidden = true; return; }
 
-  var cfg = window.ABUELOOS_WAITLIST || {};
+  var cfg = window.AVOTUGA_WAITLIST || {};
   var SUPA = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
   var KEY = String(cfg.supabaseKey || '').trim();
   var REPO = /^https:\/\/[^\s"<>]+$/.test(String(cfg.repoUrl || '')) ? String(cfg.repoUrl).replace(/\/+$/, '')
@@ -17,7 +17,7 @@
   var URL_OK = /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(SUPA) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(SUPA);
   var CONFIGURED = !!(SUPA && KEY && URL_OK);
 
-  var STORE = 'abueloos-waitlist-admin';
+  var STORE = 'avotuga-waitlist-admin';
   var REFRESH_MS = 60000;
   var DAY_MS = 86400000;
 
@@ -697,7 +697,7 @@
     var url = URL.createObjectURL(blob);
     var a = el('a');
     a.href = url;
-    a.download = 'lista-espera-abueloos-' + dayKey(new Date()) + '.csv';
+    a.download = 'lista-espera-avotuga-' + dayKey(new Date()) + '.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

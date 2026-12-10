@@ -1,7 +1,7 @@
-# Lista de espera de AbueloOS
+# Lista de espera de AvôTuga
 
 Algunas familias no quieren preparar el teléfono ellas mismas. Pueden apuntarse a una
-lista de espera para comprar un teléfono ya preparado («móvil listo») o para **AbueloOS Plus**
+lista de espera para comprar un teléfono ya preparado («móvil listo») o para **AvôTuga Plus**
 (la cuota mensual), o para los dos. **Nadie paga nada** hasta que lo que han marcado
 esté listo; entonces se les contacta (correo, llamada o WhatsApp, como prefieran)
 para darles la información y ver si de verdad lo quieren. Cada persona deja su correo, su teléfono o los dos.
@@ -29,7 +29,7 @@ Todo esto se configura una sola vez y es gratis.
    Se puede repetir sin miedo: no borra a nadie al ejecutarlo.
 3. El script deja dos tareas de limpieza: cada hora borra los intentos de más de 24 horas y cada noche
    borra las altas de más de 12 meses (lo que promete el aviso de privacidad). Comprueba en
-   **Integrations** > **Cron** que salen `abueloos-lista-intentos-24h` y `abueloos-lista-altas-12-meses`.
+   **Integrations** > **Cron** que salen `avotuga-lista-intentos-24h` y `avotuga-lista-altas-12-meses`.
    Si no salen (al ejecutar el script habrá salido un aviso que explica por qué), borra a mano cada semana:
 
    ```sql
@@ -78,7 +78,7 @@ Así el enlace del correo te devuelve a la página de administración.
 2. Rellena `docs/config.js`:
 
 ```js
-window.ABUELOOS_WAITLIST = {
+window.AVOTUGA_WAITLIST = {
   supabaseUrl: "https://xxxx.supabase.co",
   supabaseKey: "sb_publishable_...",
   contactEmail: "correo-del-proyecto@ejemplo.com",

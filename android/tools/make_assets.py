@@ -1,4 +1,4 @@
-"""Build-time images for AbueloOS:
+"""Build-time images for AvôTuga:
 - Header & splash crops of the family photo
 - Auto-trimmed high-definition Nano Banana 3D tactile illustrations (nb_tile_*, nb_avatar_*)
 - Tactile app launcher icon

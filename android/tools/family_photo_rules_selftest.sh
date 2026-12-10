@@ -11,5 +11,5 @@ fi
 OUT="build/family-photo-rules-selftest"
 rm -rf "$OUT" && mkdir -p "$OUT"
 javac -encoding UTF-8 --release 11 -Xlint:all -Werror -d "$OUT" \
-  src/org/abueloos/os/FamilyPhotoRules.java tools/FamilyPhotoRulesSelfTest.java
-java -cp "$OUT" org.abueloos.os.FamilyPhotoRulesSelfTest
+  src/org/avotuga/os/FamilyPhotoRules.java tools/FamilyPhotoRulesSelfTest.java
+java -cp "$OUT" pt.avotuga.os.FamilyPhotoRulesSelfTest

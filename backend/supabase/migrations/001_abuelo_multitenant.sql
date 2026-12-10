@@ -1,5 +1,5 @@
 -- ============================================================================
--- ABUELOOS & ABUELOOS FAMILIA — Multi-Tenant Supabase Schema (Day-1 Commercial Ready)
+-- AVOTUGA & AVOTUGA FAMILIA — Multi-Tenant Supabase Schema (Day-1 Commercial Ready)
 -- Family #1 pre-seeded for: Carmen, Paco, Manolo y Pilar (familia de ejemplo)
 -- ============================================================================
 

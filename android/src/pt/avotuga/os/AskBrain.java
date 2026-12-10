@@ -1,0 +1,227 @@
+package pt.avotuga.os;
+
+import android.content.Context;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * PREGUNTAR: answers on the phone itself, without spending anything.
+ * Matching and sentences live in the pure classes; this one gathers the phone's data (contacts,
+ * medicines, notices, battery, position) and the free web data (weather, news). Every method
+ * here may touch the network: call it off the main thread.
+ */
+final class AskBrain {
+
+    /** What the screen does after saying the text. */
+    enum Action { NONE, CALL, HELP_BUTTONS, WHERE_BUTTONS, PICK_CONTACT, TORCH_ON, TORCH_OFF, OPEN_RADIO, REPEAT }
+
+    static final class Answer {
+        final String text;
+        final Action action;
+        /** Contacts for the action: CALL uses the first; buttons show up to two. */
+        final List<AbueloStore.ContactItem> people;
+        /** The forecast behind a weather answer (icon and temperature on the card), else null. */
+        final AskForecast.Day weather;
+        /** True when weather is tomorrow's (the card then shows the maximum). */
+        final boolean tomorrow;
+
+        Answer(String text, Action action, List<AbueloStore.ContactItem> people) {
+            this(text, action, people, null, false);
+        }
+
+        private Answer(String text, Action action, List<AbueloStore.ContactItem> people, AskForecast.Day weather,
+                       boolean tomorrow) {
+            this.text = text;
+            this.action = action;
+            this.people = people;
+            this.weather = weather;
+            this.tomorrow = tomorrow;
+        }
+
+        static Answer say(String text) {
+            return new Answer(text, Action.NONE, new ArrayList<>());
+        }
+
+        static Answer weather(String text, AskForecast.Day day, boolean tomorrow) {
+            return new Answer(text, Action.NONE, new ArrayList<>(), day, tomorrow);
+        }
+    }
+
+    private AskBrain() {}
+
+    /** Contacts that can be called, in the family's order (the first is «contact 1»). */
+    static List<AbueloStore.ContactItem> callable(Context c) {
+        List<AbueloStore.ContactItem> out = new ArrayList<>();
+        for (AbueloStore.ContactItem p : AbueloStore.contacts(c)) if (!p.phone.trim().isEmpty()) out.add(p);
+        return out;
+    }
+
+    static AskIntents.Match understand(Context c, String utterance) {
+        List<AskIntents.Person> people = new ArrayList<>();
+        List<AbueloStore.ContactItem> list = callable(c);
+        for (int i = 0; i < list.size(); i++) {
+            people.add(new AskIntents.Person(i, list.get(i).name, list.get(i).relation));
+        }
+        return AskIntents.match(utterance, people);
+    }
+
+    /** The first of several recognizer guesses that means something, else the first one. */
+    static String bestGuess(Context c, List<String> guesses) {
+        for (String g : guesses) {
+            if (understand(c, g).kind != AskIntents.Kind.UNKNOWN) return g;
+        }
+        return guesses.isEmpty() ? "" : guesses.get(0);
+    }
+
+    static Answer answer(Context c, String utterance) {
+        AskIntents.Match m = understand(c, utterance);
+        AskSafety.report(c, m, utterance);
+        List<AbueloStore.ContactItem> people = callable(c);
+        LocalDateTime now = LocalDateTime.now(AskForecast.MADRID);
+        String name = AbueloStore.elderName(c);
+        switch (m.kind) {
+            case HELP:
+                return help(people, m.contactIndex);
+            case WHERE:
+                return where(c, people);
+            case CALL:
+                AbueloStore.ContactItem who = people.get(m.contactIndex);
+                return new Answer("Llamo a " + who.name + ". Si no quieres, toca el botón rojo.", Action.CALL,
+                        single(who));
+            case CALL_WHO:
+                if (people.isEmpty()) return Answer.say("Todavía no tengo números de tu familia. Pídeselo a ellos.");
+                return new Answer("¿A quién llamo? Toca su nombre.", Action.PICK_CONTACT, firstTwo(people));
+            case TORCH_ON:
+                return AskDevice.setTorch(c, true)
+                        ? new Answer("Linterna encendida. Para apagarla, toca «Apagar la luz».", Action.TORCH_ON,
+                                new ArrayList<>())
+                        : Answer.say("Este móvil no me deja encender la linterna ahora.");
+            case TORCH_OFF:
+                AskDevice.setTorch(c, false);
+                return new Answer("Linterna apagada.", Action.TORCH_OFF, new ArrayList<>());
+            case REPEAT:
+                return new Answer("", Action.REPEAT, new ArrayList<>());
+            case MEDS:
+                return Answer.say(AskSayings.pills(todaysPills(c, now.toLocalDate()), now));
+            case MESSAGES:
+                return Answer.say(AskSayings.notices(notices(c), 2));
+            case WEATHER:
+                return weatherAnswer(c, m.tomorrow);
+            case NEWS:
+                return Answer.say(AskNews.spoken());
+            case SUMMARY:
+                return Answer.say(summary(c, now, name));
+            case TIME_AND_DATE:
+                return Answer.say(AskSayings.spokenTime(now.getHour(), now.getMinute()) + " "
+                        + AskSayings.spokenDate(now.toLocalDate()));
+            case TIME:
+                return Answer.say(AskSayings.spokenTime(now.getHour(), now.getMinute()));
+            case DATE:
+                return Answer.say(AskSayings.spokenDate(now.toLocalDate()));
+            case BATTERY:
+                return Answer.say(battery(c));
+            case RADIO:
+                return new Answer("Te pongo la radio. Toca la emisora que quieras.", Action.OPEN_RADIO,
+                        new ArrayList<>());
+            case CAPABILITIES:
+                return Answer.say(AskSayings.capabilities(name));
+            case THANKS:
+                return Answer.say("De nada" + (name.isEmpty() ? "" : ", " + name) + ". Aquí estoy para lo que quieras.");
+            case GREETING:
+                return Answer.say(AskSayings.greeting(now.getHour()) + (name.isEmpty() ? "" : ", " + name)
+                        + ". ¿Qué quieres saber? Si quieres, dime «buenos días» y te cuento cómo viene el día.");
+            default:
+                return Answer.say(AskSayings.fallback());
+        }
+    }
+
+    // ---- Pieces ----
+
+    private static Answer help(List<AbueloStore.ContactItem> people, int named) {
+        List<AbueloStore.ContactItem> buttons = new ArrayList<>();
+        if (named >= 0) buttons.add(people.get(named));
+        else if (!people.isEmpty()) buttons.add(people.get(0));
+        String first = buttons.isEmpty() ? "" : "a " + buttons.get(0).name + " o ";
+        return new Answer("No te preocupes, estoy contigo. Toca un botón para llamar " + first + "al 112.",
+                Action.HELP_BUTTONS, buttons);
+    }
+
+    private static Answer where(Context c, List<AbueloStore.ContactItem> people) {
+        String place = AskLocation.describe(c, AskLocation.recent(c));
+        String text = place != null ? place : "Ahora no sé decirte la calle, pero tu familia puede ver en su mapa dónde estás.";
+        if (!people.isEmpty()) text += " Si quieres, toca el botón y llamo a " + people.get(0).name + ".";
+        return new Answer(text, Action.WHERE_BUTTONS, firstTwo(people));
+    }
+
+    static Answer weatherAnswer(Context c, boolean tomorrow) {
+        AskLocation.Spot s = AskLocation.best(c);
+        if (s == null) {
+            return Answer.say("No sé dónde estás y no puedo mirar el tiempo. Pide a tu familia que active la ubicación.");
+        }
+        AskForecast.Day day = AskWeather.day(s.lat, s.lon, tomorrow);
+        return Answer.weather(AskForecast.spoken(day, tomorrow, ""), day, tomorrow);
+    }
+
+    private static String battery(Context c) {
+        int pct = AbueloCoreService.currentBatteryPercent(c);
+        if (AbueloCoreService.isCharging(c)) return "Tienes el " + pct + " por ciento de batería y se está cargando.";
+        if (pct >= 0 && pct <= StatusCenter.BATTERY_LOW) return "Te queda poca batería, el " + pct + " por ciento. Ponlo a cargar cuando puedas.";
+        return "Te queda el " + pct + " por ciento de batería. Está bien.";
+    }
+
+    /** Greeting, day and holiday, weather in one line, today's medicines, pending notices, offer of news. */
+    static String summary(Context c, LocalDateTime now, String name) {
+        StringBuilder sb = new StringBuilder(AskSayings.greeting(now.getHour()))
+                .append(name.isEmpty() ? "" : ", " + name).append(". ")
+                .append(AskSayings.spokenDate(now.toLocalDate())).append(' ');
+        AskLocation.Spot s = AskLocation.best(c);
+        if (s != null) {
+            String w = AskForecast.oneLine(AskWeather.day(s.lat, s.lon, false));
+            if (!w.isEmpty()) sb.append(w).append(' ');
+        }
+        List<AskSayings.Pill> pills = todaysPills(c, now.toLocalDate());
+        if (!pills.isEmpty()) sb.append(AskSayings.pills(pills, now)).append(' ');
+        String n = AskSayings.noticesShort(notices(c));
+        if (!n.isEmpty()) sb.append(n).append(' ');
+        return sb.append("Si quieres las noticias, dime «noticias».").toString();
+    }
+
+    static List<AskSayings.Pill> todaysPills(Context c, LocalDate today) {
+        String iso = today.toString();
+        List<AskSayings.Pill> out = new ArrayList<>();
+        for (AbueloStore.ReminderItem r : AbueloStore.reminders(c)) {
+            if (r.isOneDayOnly() && !iso.equals(r.dateIso)) continue;
+            String[] hm = r.timeHm.split(":");
+            try {
+                out.add(new AskSayings.Pill(Integer.parseInt(hm[0].trim()), Integer.parseInt(hm[1].trim()),
+                        r.title, iso.equals(r.confirmedDate), r.fastingAlert));
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                // a reminder without a readable time is skipped rather than said wrong
+            }
+        }
+        out.sort(Comparator.comparingInt(p -> p.hour * 60 + p.minute));
+        return out;
+    }
+
+    private static List<AskSayings.Notice> notices(Context c) {
+        List<AskSayings.Notice> out = new ArrayList<>();
+        for (NoticeCenter.NoticeItem n : NoticeCenter.pendingNotices(c)) {
+            out.add(new AskSayings.Notice(n.isMissedCall(), n.senderName, n.timeHm(), n.count, n.body));
+        }
+        return out;
+    }
+
+    private static List<AbueloStore.ContactItem> single(AbueloStore.ContactItem p) {
+        List<AbueloStore.ContactItem> l = new ArrayList<>();
+        l.add(p);
+        return l;
+    }
+
+    private static List<AbueloStore.ContactItem> firstTwo(List<AbueloStore.ContactItem> people) {
+        return new ArrayList<>(people.subList(0, Math.min(2, people.size())));
+    }
+}

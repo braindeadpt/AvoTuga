@@ -1,5 +1,5 @@
 import XCTest
-@testable import AbueloOSFamilia
+@testable import AvoTugaFamilia
 
 /// Her home buttons and the family's labels: same cases as familia-android tools/HomeV2SelfTest.
 final class HomeV2Tests: XCTestCase {

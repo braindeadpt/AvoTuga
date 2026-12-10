@@ -1,6 +1,6 @@
 # Control a distancia: contrato entre las apps de la familia, la nube y su móvil
 
-Este documento manda para el móvil del mayor (AbueloOS), las apps de la familia (Android e iPhone)
+Este documento manda para el móvil del mayor (AvôTuga), las apps de la familia (Android e iPhone)
 y la base de datos (Supabase). Si algo no cuadra con el código, manda este documento.
 
 Desde la app de la familia se le puede abrir una app en su móvil, ocultarla o volver a mostrarla,
@@ -126,7 +126,7 @@ Cualquier otro `kind` se responde con `rejected` y «Orden desconocida: este mó
 
 **Paquete válido**: `^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$`, como mucho 150 caracteres.
 
-**Paquetes protegidos** (nunca se ocultan): el propio AbueloOS, `com.android.vending`,
+**Paquetes protegidos** (nunca se ocultan): el propio AvôTuga, `com.android.vending`,
 `com.google.android.gms`, `com.google.android.gsf`, `com.android.phone`, `com.android.server.telecom`,
 cualquier marcador (`com.google.android.dialer`, `com.android.dialer` y el que tenga el móvil),
 `com.android.settings`, `com.android.systemui`, `com.google.android.permissioncontroller`,
@@ -137,7 +137,7 @@ cualquier marcador (`com.google.android.dialer`, `com.android.dialer` y el que t
 sacarían de su pantalla): `com.android.settings`, `com.android.vending`, `com.android.systemui` y la
 pantalla de inicio de fábrica.
 
-Ocultar y mostrar apps necesita que AbueloOS sea el propietario del dispositivo (Device Owner,
+Ocultar y mostrar apps necesita que AvôTuga sea el propietario del dispositivo (Device Owner,
 lo deja así el script que prepara el móvil por USB). Si no lo es, la orden acaba en `failed`.
 
 ## 4. Cómo recoge y responde el móvil
@@ -173,14 +173,14 @@ lo deja así el script que prepara el móvil por USB). Si no lo es, la orden aca
   con todas las migraciones de `backend/supabase/migrations/` aplicadas en orden.
 - Compilación de desarrollo: poner `DEV_LOCAL=1` delante del `build.sh` del lanzador permite HTTP sin
   cifrar **solo** a `10.0.2.2`, `127.0.0.1` y `localhost`. La compilación normal no lo permite.
-- El receptor `org.abueloos.os/.RemoteConfigReceiver` está protegido con
+- El receptor `pt.avotuga.os/.RemoteConfigReceiver` está protegido con
   `android.permission.DUMP`, así que solo `adb shell` le puede enviar algo:
-  - Vincular por cable: `adb shell am broadcast -n org.abueloos.os/.RemoteConfigReceiver -a org.abueloos.os.SET_PAIRING --es code ABCD-EFGH-JKLM-NPQR`
+  - Vincular por cable: `adb shell am broadcast -n pt.avotuga.os/.RemoteConfigReceiver -a pt.avotuga.os.SET_PAIRING --es code ABCD-EFGH-JKLM-NPQR`
   - Orden sin nube (pasa por la **misma** comprobación y ejecución):
-    `adb shell am broadcast -n org.abueloos.os/.RemoteConfigReceiver -a org.abueloos.os.TEST_ORDER --es json '<fila de elder_commands en JSON>'`
+    `adb shell am broadcast -n pt.avotuga.os/.RemoteConfigReceiver -a pt.avotuga.os.TEST_ORDER --es json '<fila de elder_commands en JSON>'`
     (la fila la imprime `python3 scripts/remote_order.py sign …`).
   - Probar PREGUNTAR sin micrófono (solo compilación `DEV_LOCAL`):
-    `adb shell am broadcast -n org.abueloos.os/.RemoteConfigReceiver -a org.abueloos.os.DEV --es ask_text "qué hora es"`
+    `adb shell am broadcast -n pt.avotuga.os/.RemoteConfigReceiver -a pt.avotuga.os.DEV --es ask_text "qué hora es"`
 - `scripts/remote_order.py` (Python 3, sin dependencias). Lee la URL, la clave `anon` y el id del mayor
   de `.env` (las mismas líneas que `scripts/connect_cloud.sh`; lo que falte en el fichero lo toma del
   entorno) y nunca imprime la clave:

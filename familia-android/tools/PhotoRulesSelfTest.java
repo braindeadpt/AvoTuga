@@ -1,4 +1,4 @@
-package org.abueloos.familia;
+package pt.avotuga.familia;
 
 import com.sun.net.httpserver.HttpServer;
 

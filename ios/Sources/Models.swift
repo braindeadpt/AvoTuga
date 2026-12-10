@@ -248,7 +248,7 @@ final class FamilyStore: ObservableObject {
             .sorted { ($0.sortOrder, $0.id) < ($1.sortOrder, $1.id) }
     }
 
-    /// AbueloOS shows the first three contacts of the list on its home screen
+    /// AvôTuga shows the first three contacts of the list on its home screen
     /// (HomeActivity), in sort order. `is_speed_dial` is not used by the phone.
     func speedDial(for elderId: String) -> [ElderContact] {
         // Her phone skips numbers still waiting for the family's approval.
@@ -988,7 +988,7 @@ final class FamilyStore: ObservableObject {
 
     static var dataDirectory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let dir = base.appendingPathComponent("AbueloOSFamilia", isDirectory: true)
+        let dir = base.appendingPathComponent("AvoTugaFamilia", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }

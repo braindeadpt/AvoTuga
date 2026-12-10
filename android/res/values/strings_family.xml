@@ -69,8 +69,8 @@
 
     <!-- Panel: functions -->
     <string name="family_section_functions">Funciones</string>
-    <string name="family_default_dialer">Usar AbueloOS como teléfono principal</string>
-    <string name="family_default_dialer_done">AbueloOS ya es el teléfono principal</string>
+    <string name="family_default_dialer">Usar AvôTuga como teléfono principal</string>
+    <string name="family_default_dialer_done">AvôTuga ya es el teléfono principal</string>
     <string name="family_toggle_bank">Botón MI BANCO en inicio</string>
     <string name="family_toggle_radio">Botón RADIO en inicio</string>
     <string name="family_toggle_quiet">Silencio 1 hora (misa o médico)</string>
