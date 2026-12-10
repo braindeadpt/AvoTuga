@@ -1,13 +1,33 @@
 <p align="center">
+  <strong>Español</strong> |
+  <a href="README.en.md">English</a> |
+  <a href="README.fr.md">Français</a> |
+  <a href="README.pt.md">Português</a>
+</p>
+
+<p align="center">
   <img src="docs/banner.png" alt="AbueloOS: un móvil que tus abuelos sí saben usar. Android para ellos, iPhone o Android para la familia. Gratis y open source." width="100%">
 </p>
 
 <p align="center">
+  <a href="https://github.com/htsecurity/movil-abuelos/stargazers"><img alt="Estrellas" src="https://img.shields.io/github/stars/htsecurity/movil-abuelos?style=flat&amp;label=estrellas&amp;logo=github"></a>
   <a href="https://github.com/htsecurity/movil-abuelos/releases/latest"><img alt="Última versión" src="docs/badges/version.svg"></a>
   <a href="LICENSE"><img alt="Licencia MIT" src="docs/badges/licencia.svg"></a>
   <a href="#compilar"><img alt="Su móvil: Android 9 o superior" src="docs/badges/su-movil.svg"></a>
   <a href="#compilar"><img alt="La familia: iPhone con iOS 17 o Android 8" src="docs/badges/familia.svg"></a>
 </p>
+
+<p align="center">⭐ ¿te gusta la idea? dale una estrella arriba a la derecha, lo hemos hecho dos hermanos y es gratis</p>
+
+## Lo han contado
+
+- [El post en X](https://x.com/WormWoodMotorCO/status/2129667541828014284) (1,8 millones de visualizaciones).
+- [MuyComputer](https://www.muycomputer.com/2026/12/08/abueloos-cuando-la-tecnologia-se-adapta-a-nuestros-mayores/): «AbueloOS convierte Android en un móvil para mayores».
+- [El Chapuzas Informático](https://elchapuzasinformatico.com/2026/12/claude-elimina-basura-preinstalada-xiaomi-abueloos/): «Utiliza Claude para eliminar la basura preinstalada de Xiaomi y crear una interfaz simplificada para los abuelos: AbueloOS».
+- [RevistaTIC](https://revistatic.net/movil/abueloos-adapta-movil-android-personas-mayores): «AbueloOS adapta gratis el móvil Android a personas mayores».
+- [El Periódico Digital](https://www.elperiodico.digital/accesibilidad/como-abueloos-hace-el-movil-mas-facil-para-nuestros-mayores-545440.html): «Cómo AbueloOS hace el móvil más fácil para nuestros mayores».
+
+⭐ Si te parece útil para tu familia, dale una estrella arriba a la derecha. Así lo encuentra más gente.
 
 https://github.com/user-attachments/assets/2ae18fb3-26d3-4fee-b799-f344c9acdf77
 
@@ -23,7 +43,7 @@ AbueloOS Familia (iPhone o Android) deja a hijos y nietos ver cómo está y camb
 > Video tutorial (Spanish): [install it for free by asking an AI](https://youtu.be/6awlkdtrnnU).
 
 **¿No sabes programar?** Instálalo gratis pidiéndoselo a una IA: [mira el tutorial en vídeo (5:39)](https://youtu.be/6awlkdtrnnU)
-o [sigue la guía paso a paso](#instalar-abueloos-gratis-pidiéndoselo-a-una-ia). Novedades de esta versión: [v0.2.0](https://github.com/htsecurity/movil-abuelos/releases/tag/v0.2.0).
+o [sigue la guía paso a paso](#instalar-abueloos-gratis-pidiéndoselo-a-una-ia). Novedades de esta versión: [v0.2.0](https://github.com/htsecurity/movil-abuelos/releases/tag/v0.2.0). Esa versión no incluye un APK. La prueba de la que habla esta página se hizo en un emulador.
 
 **¿Lo quieres ya preparado?** Si no te apetece montarlo tú, apúntate a la
 [lista de espera del móvil ya preparado](https://htsecurity.github.io/movil-abuelos/#lista). El formulario aún no está
@@ -399,3 +419,7 @@ vienen de AOSP y de Material Design Icons de Google, con licencia Apache 2.0.
 La letra Atkinson Hyperlegible Next (`android/res/font/`) se distribuye con la licencia SIL Open Font License 1.1:
 ver `android/res/raw/ofl_atkinson_hyperlegible_next.txt`.
 Los logotipos de las emisoras de radio no se incluyen: son marcas de sus dueños y el botón muestra el nombre de la emisora.
+
+<p align="center">
+  <img src="https://api.star-history.com/svg?repos=htsecurity/movil-abuelos&type=Date" alt="Historial de estrellas de htsecurity/movil-abuelos">
+</p>
