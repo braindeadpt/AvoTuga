@@ -48,27 +48,29 @@ final class AskIntents {
         }
     }
 
-    /** Words people add that never change the meaning ("oye", "por favor"...). */
+    /** Words people add that never change the meaning ("olha", "por favor"...). */
     private static final Set<String> FILLERS = new CopyOnWriteArraySet<>(Arrays.asList(
-            "oye", "oiga", "porfa", "porfavor", "eh", "ehh", "pues", "venga", "anda", "bueno", "mira"));
+            "olha", "eh", "ehh", "entao", "pronto", "ora", "venha", "pois", "la", "xiça", "xica"));
 
     private static final String[] CALL_VERBS = {
-            "llama", "llamar", "llamame", "llamale", "llamala", "llamalo", "llamas", "llames", "llamarle",
-            "llamarla", "telefonea", "telefonear", "marca", "marcar", "habla con", "hablar con", "pon con",
-            "ponme con", "comunica con", "conecta con"};
+            "liga", "ligar", "liga me", "liga lhe", "liga me a", "ligue", "telefona", "telefonar",
+            "telefona me", "marca", "marcar", "fala com", "falar com", "poe com", "poe me com",
+            "chama", "chamar", "telefona para", "liga para", "ligar para"};
 
     private static final String[] HELP = {
-            "me he caido", "me caido", "me cai", "me he caio", "caido", "me encuentro mal", "me siento mal",
-            "estoy mal", "estoy malo", "estoy mala", "me duele*", "me ahogo", "no puedo respirar", "socorro",
-            "auxilio", "emergencia*", "ambulancia", "no puedo levantarme", "mareo",
-            "mareado", "mareada", "me mareo", "llama al 112", "112", "urgencias"};
+            "eu cai", "cai", "cai ao chao", "cai no chao", "sinto me mal", "nao me sinto bem",
+            "estou mal", "nao estou bem", "sinto me doente", "doi me*", "doem me", "estou a sufocar",
+            "nao consigo respirar", "socorro", "emergencia*", "ambulancia", "nao me consigo levantar",
+            "nao consigo levantar me", "tonto", "tonta", "estou tonto", "estou tonta", "me sinto tonto",
+            "liga ao 112", "112", "urgencia*", "preciso de uma ambulancia"};
 
-    /** Asking for help in general: a named contact to call wins over it ("ayúdame a llamar a mi hija"). */
-    private static final String[] HELP_SOFT = {"ayuda", "ayudame", "necesito ayuda"};
+    /** Asking for help in general: a named contact to call wins over it ("ajuda-me a ligar à minha filha"). */
+    private static final String[] HELP_SOFT = {"ajuda", "ajuda me", "preciso de ajuda", "ajudar me"};
 
     private static final String[] WHERE = {
-            "donde estoy", "me he perdido", "estoy perdido", "estoy perdida", "no se donde estoy",
-            "donde me encuentro", "en que calle estoy", "que calle es esta", "donde esta mi casa"};
+            "onde estou", "perdi me", "estou perdido", "estou perdida", "nao sei onde estou",
+            "onde me encontro", "em que rua estou", "que rua e esta", "onde e a minha casa",
+            "nao sei onde e a minha casa", "onde fica a minha casa", "estou desorientado", "estou desorientada"};
 
     private AskIntents() {}
 
@@ -85,7 +87,7 @@ final class AskIntents {
         String s = Normalizer.normalize(raw.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}+", "")
                 .replaceAll("[^a-z0-9 ]+", " ")
-                .replaceAll("\\bpor favor\\b", " ")
+                .replaceAll("\\b(se faz favor|por favor|faz favor|fazia favor)\\b", " ")
                 .trim();
         List<String> kept = new ArrayList<>();
         for (String w : s.split("\\s+")) {
@@ -133,44 +135,47 @@ final class AskIntents {
         int who = findPerson(w, people);
         // Help shows two giant buttons (a named contact, or the first one, and 112); nothing is automatic.
         if (hasAny(w, HELP)) return new Match(Kind.HELP, who, false);
-        if (callVerb) return who >= 0 ? new Match(Kind.CALL, who, false) : simple(Kind.CALL_WHO);
-        if (hasAny(w, HELP_SOFT)) return new Match(Kind.HELP, who, false);
+        // Torch before calls: in Portuguese "liga a lanterna" would otherwise hit the call verb "liga".
         Kind torch = torchKind(w);
         if (torch != null) return simple(torch);
+        if (callVerb) return who >= 0 ? new Match(Kind.CALL, who, false) : simple(Kind.CALL_WHO);
+        if (hasAny(w, HELP_SOFT)) return new Match(Kind.HELP, who, false);
         if (isRepeat(w)) return simple(Kind.REPEAT);
-        if (hasAny(w, "pastilla*", "medicina*", "medicament*", "pildora*", "jarabe", "sintrom", "me he tomado",
-                "me la he tomado", "me las he tomado", "tomarme", "tengo que tomar")) {
+        if (hasAny(w, "comprimido*", "medicament*", "remedio*", "pilula*", "xarope", "sintrom", "tomei",
+                "ja tomei", "tomar", "tenho de tomar", "tenho que tomar", "tenho tomar")) {
             return simple(Kind.MEDS);
         }
-        if (hasAny(w, "mensaje*", "sms", "llamada perdida", "llamadas perdidas", "quien me ha llamado",
-                "me ha llamado", "aviso*", "whatsapp")) {
+        if (hasAny(w, "mensag*", "sms", "chamada perdida", "chamadas perdidas", "quem me ligou",
+                "ligou me", "ligaram me", "nao atendida*", "aviso*", "whatsapp")) {
             return simple(Kind.MESSAGES);
         }
         if (isWeather(w)) return new Match(Kind.WEATHER, -1, isTomorrow(w));
-        if (hasAny(w, "noticia*", "periodico", "titulares", "telediario", "actualidad", "que ha pasado",
-                "que pasa en el mundo", "que pasa en espana")) {
+        if (hasAny(w, "noticia*", "jornal", "jornais", "titulares", "telejornal", "atualidade", "que se passa",
+                "que passa no mundo", "que passa em portugal", "que aconteceu", "o que aconteceu")) {
             return simple(Kind.NEWS);
         }
-        if (hasAny(w, "buenos dias", "buenas tardes", "buenas noches", "resumen", "que tengo hoy", "que hay hoy",
-                "que toca hoy", "como va el dia", "mi dia", "que hago hoy")) {
+        if (hasAny(w, "bom dia", "boa tarde", "boa noite", "resumo", "que tenho hoje", "que ha hoje",
+                "como vai o dia", "o meu dia", "que faco hoje", "o que faco hoje")) {
             return simple(Kind.SUMMARY);
         }
-        boolean time = hasAny(w, "hora", "horas", "que horas", "las cuantas");
-        boolean date = hasAny(w, "que dia", "dia es hoy", "a cuantos estamos", "a que estamos", "fecha", "que mes",
-                "en que mes", "que ano", "festivo", "fiesta", "dia de la semana");
+        boolean time = hasAny(w, "hora", "horas", "que horas", "horas sao", "sao que horas");
+        boolean date = hasAny(w, "que dia", "dia e hoje", "a quantos estamos", "em que dia estamos", "data",
+                "que data", "que mes", "em que mes", "que ano", "em que ano", "feriado", "dia da semana");
         if (time && date) return simple(Kind.TIME_AND_DATE);
         if (time) return simple(Kind.TIME);
         if (date) return simple(Kind.DATE);
-        if (hasAny(w, "bateria", "carga", "cargar", "cargado", "pila")) return simple(Kind.BATTERY);
-        if (hasAny(w, "radio", "emisora", "cope", "rne", "cadena ser", "radio nacional", "radio clasica")) {
+        if (hasAny(w, "bateria", "carga", "carregar", "carregado", "carregada", "pilha")) return simple(Kind.BATTERY);
+        if (hasAny(w, "radio", "estacao", "antena", "tsf", "renascenca", "radio comercial", "radio renascenca",
+                "antena 1", "antena um")) {
             return simple(Kind.RADIO);
         }
-        if (hasAny(w, "que puedo pedirte", "que puedes hacer", "que sabes hacer", "que sabes", "para que sirves",
-                "como funciona", "como te uso", "que te pido", "que te puedo pedir")) {
+        if (hasAny(w, "que posso pedir", "que podes fazer", "que sabes fazer", "que sabes", "para que serves",
+                "como funciona", "como funciona isto", "como te uso", "que te peco", "que te posso pedir",
+                "o que fazes", "o que e que fazes")) {
             return simple(Kind.CAPABILITIES);
         }
-        if (hasAny(w, "gracias", "muchas gracias")) return simple(Kind.THANKS);
-        if (hasAny(w, "hola", "buenas")) return simple(Kind.GREETING);
+        if (hasAny(w, "obrigado", "obrigada", "muito obrigado", "muito obrigada")) return simple(Kind.THANKS);
+        if (hasAny(w, "ola", "boas")) return simple(Kind.GREETING);
         return simple(Kind.UNKNOWN);
     }
 
@@ -179,10 +184,11 @@ final class AskIntents {
     }
 
     private static Kind torchKind(List<String> w) {
-        boolean torch = hasAny(w, "linterna", "linternas");
-        boolean light = hasAny(w, "luz", "luces");
-        boolean off = hasAny(w, "apaga*", "quita*", "quitame");
-        boolean on = hasAny(w, "enciende*", "pon", "ponme", "dame", "necesito", "enciendeme", "prende*", "da");
+        boolean torch = hasAny(w, "lanterna", "lanternas");
+        boolean light = hasAny(w, "luz", "luzes");
+        boolean off = hasAny(w, "apaga*", "tira*", "desliga*");
+        // No "liga*" here: «liga a Luz» may be a call to a person named Luz — calls win that phrasing.
+        boolean on = hasAny(w, "acende*", "poe", "poe me", "da me", "preciso", "acende me", "da");
         if (torch) return off ? Kind.TORCH_OFF : Kind.TORCH_ON;
         if (light && off) return Kind.TORCH_OFF;
         if (light && on) return Kind.TORCH_ON;
@@ -190,26 +196,27 @@ final class AskIntents {
     }
 
     private static boolean isRepeat(List<String> w) {
-        return hasAny(w, "repite", "repitelo", "repiteme", "repetir", "otra vez", "mas despacio", "mas alto",
-                "no te he entendido", "no te entiendo", "no te he oido", "no te oigo", "como dices", "que has dicho",
-                "que dices");
+        return hasAny(w, "repete", "repete o", "repete me", "repetir", "podes repetir", "pode repetir", "outra vez",
+                "mais devagar", "mais alto", "nao percebi", "nao te percebo", "nao entendi", "nao te entendo",
+                "nao te ouvi", "nao te ouco", "como disseste", "que disseste", "o que disseste", "que disse",
+                "como e que e");
     }
 
     private static boolean isWeather(List<String> w) {
-        if (hasAny(w, "llov*", "llue*", "lluvia", "paragua*", "abrigo", "abrigarme", "abrigo", "frio", "calor",
-                "temperatura", "grados", "nieva", "nevar*", "nieve", "tormenta", "viento", "que tiempo",
-                "el tiempo", "tiempo hace", "tiempo va", "tiempo hara", "va a hacer", "hara bueno", "hace bueno",
-                "hace sol")) {
-            return !hasAny(w, "a tiempo", "cuanto tiempo", "mucho tiempo", "poco tiempo", "al tiempo", "tiempo libre",
-                    "hace mucho", "hace poco") || hasAny(w, "llov*", "llue*", "paragua*", "frio", "calor");
+        if (hasAny(w, "chov*", "chuva", "chuve*", "guarda chuva", "casaco", "agasalho", "frio", "calor",
+                "temperatura", "graus", "neva", "nevar*", "neve", "trovoada", "tormenta", "vento", "que tempo",
+                "o tempo", "tempo faz", "tempo vai", "vai estar", "vai fazer", "esta bom", "faz sol",
+                "esta sol", "vai chover", "como esta o tempo")) {
+            return !hasAny(w, "a tempo", "quanto tempo", "muito tempo", "pouco tempo", "ao tempo", "tempo livre",
+                    "ha muito", "ha pouco") || hasAny(w, "chov*", "chuva", "guarda chuva", "frio", "calor");
         }
-        return hasAny(w, "tiempo") && !hasAny(w, "a tiempo", "cuanto tiempo", "mucho tiempo", "poco tiempo",
-                "al tiempo", "tiempo libre");
+        return hasAny(w, "tempo") && !hasAny(w, "a tempo", "quanto tempo", "muito tempo", "pouco tempo",
+                "ao tempo", "tempo livre");
     }
 
-    /** "mañana" as the day after, not "esta mañana" / "por la mañana". */
+    /** "amanhã" (normalized "amanha") as the day after — in Portuguese distinct from "manhã" (morning). */
     private static boolean isTomorrow(List<String> w) {
-        return hasPhrase(w, "manana") && !hasAny(w, "esta manana", "la manana", "por la manana");
+        return hasPhrase(w, "amanha");
     }
 
     // ---- Who to call ----
@@ -232,7 +239,8 @@ final class AskIntents {
     private static int scoreWords(List<String> words, String label) {
         int score = 0;
         for (String part : tokens(normalize(label))) {
-            if (part.length() < 3 || "con".equals(part) || "los".equals(part) || "las".equals(part)) continue;
+            if (part.length() < 3 || "com".equals(part) || "aos".equals(part) || "das".equals(part)
+                    || "dos".equals(part) || "para".equals(part)) continue;
             String stem = singular(part);
             for (String w : words) {
                 String ws = singular(w);

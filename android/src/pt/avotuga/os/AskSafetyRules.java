@@ -39,15 +39,20 @@ final class AskSafetyRules {
     }
 
     private static final Rule[] RULES = {
-            new Rule("caida", true, "no me puedo levantar|no puedo levantarme|no puedo ponerme de pie"),
-            new Rule("salud", true, "dolor (en el|de|del) pecho|me duele (mucho )?el pecho|no puedo respirar"
-                    + "|(llama(me)?|pide(me)?|necesito) (a )?(una|la) ambulancia|llama(me)? al 112"),
-            new Rule("caida", false, "me he caido|me cai\\b|me he ido al suelo"),
-            new Rule("salud", false, "me encuentro (muy )?mal|me encuentro fatal|me mareo|estoy maread|me estoy mareando"),
-            new Rule("perdido", false, "estoy perdid|me he perdido|no se donde estoy|no se volver a casa"),
-            new Rule("estafa", false, "(me (piden|pide|han pedido|ha pedido)).{0,40}"
-                    + "(codigo|pin|clave|contrasena|dinero|tarjeta|datos|bizum|transferencia)"
-                    + "|dice(n)? que (es|son) (del|de la) (banco|policia|hacienda|seguridad social)"),
+            new Rule("caida", true, "nao me consigo levantar|nao consigo levantar[ -]me|nao consigo por[ -]me de pe"
+                    + "|nao me consigo por de pe"),
+            new Rule("salud", true, "dor (no|de) peito|doi[ -]me (muito )?o peito|nao consigo respirar"
+                    + "|(chama|liga|ligue|pede|preciso)([ -]me)? (de )?(uma )?ambulancia|liga[ -]me (ao|para) 112"
+                    + "|(liga|ligue) (ao|para) (o )?112"),
+            new Rule("caida", false, "eu cai|cai\\b|fui ao chao|cai ao chao|cai no chao"),
+            new Rule("salud", false, "sinto[ -]me (muito )?mal|me sinto mal|estou tont|ando tont"
+                    + "|estou mal dispost|sinto[ -]me mal dispost"),
+            new Rule("perdido", false, "estou perdid|perdi[ -]me|nao sei onde estou|nao sei voltar para casa"
+                    + "|nao sei o caminho de casa"),
+            new Rule("estafa", false, "((me (pedem|pede|pediram|pediu|pedir|estao a pedir|esta a pedir))"
+                    + "|((pedem|pede|pediram|pediu|pedir)[ -]me)|(estao|esta) a pedir[ -]me).{0,40}"
+                    + "(codigo|pin|palavra passe|password|dinheiro|cartao|dados|mbway|mb way|multibanco|transferencia)"
+                    + "|diz(em)? que (e|sao) (do|da) (banco|policia|financas|seguranca social)"),
     };
 
     private AskSafetyRules() {}

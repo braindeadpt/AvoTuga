@@ -118,7 +118,7 @@ def render_fallback_3d(name: str, px: int) -> Image.Image:
 
 
 # Station logos for RadioActivity: file stem in res_logos/ -> short label for the fallback.
-RADIO_LOGOS = {"rne": "RNE", "cope": "COPE", "ser": "SER", "clasica": "CLÁSICA"}
+RADIO_LOGOS = {"antena1": "ANTENA 1", "renascenca": "RENASCENÇA", "m80": "M80", "antena2": "ANTENA 2"}
 LOGO_BOX = (420, 240)  # max size; the button shows it at about 112x64 dp
 
 

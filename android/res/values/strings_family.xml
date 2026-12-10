@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Panel de la familia (FamilyActivity, G9): the secret-number gate and the family-only panel. -->
 <resources>
-    <string name="family_screen_title">FAMILIA</string>
+    <string name="family_screen_title">FAMÍLIA</string>
 
     <!-- Gate: the secret number -->
-    <string name="family_pin_enter">Escribe el número secreto</string>
-    <string name="family_pin_new">Elige un número secreto</string>
-    <string name="family_pin_repeat">Escríbelo otra vez</string>
-    <string name="family_pin_delete">BORRAR</string>
+    <string name="family_pin_enter">Escreva o número secreto</string>
+    <string name="family_pin_new">Escolha um número secreto</string>
+    <string name="family_pin_repeat">Escreva-o outra vez</string>
+    <string name="family_pin_delete">APAGAR</string>
     <string name="family_pin_ok">ENTRAR</string>
-    <string name="family_pin_wrong">Número equivocado. Prueba otra vez.</string>
-    <string name="family_pin_missing">Faltan números.</string>
-    <string name="family_pin_mismatch">No es el mismo número. Empieza otra vez.</string>
+    <string name="family_pin_wrong">Número errado. Tente outra vez.</string>
+    <string name="family_pin_missing">Faltam números.</string>
+    <string name="family_pin_mismatch">Não é o mesmo número. Comece outra vez.</string>
     <string name="family_pin_saved_title">NÚMERO GUARDADO</string>
-    <string name="family_pin_saved_sentence">Apúntalo en un sitio seguro.</string>
+    <string name="family_pin_saved_sentence">Aponte-o num sítio seguro.</string>
     <!-- %1$s is family_pin_locked_wait, family_pin_locked_wait_hours or
-         family_pin_locked_wait_hours_minutes: «Espera 20 minutos». -->
-    <string name="family_pin_locked_spoken">Has fallado tres veces. %1$s.</string>
+         family_pin_locked_wait_hours_minutes: «Espere 20 minutos». -->
+    <string name="family_pin_locked_spoken">Falhou três vezes. %1$s.</string>
     <plurals name="family_pin_locked_wait">
-        <item quantity="one">Espera %d minuto</item>
-        <item quantity="other">Espera %d minutos</item>
+        <item quantity="one">Espere %d minuto</item>
+        <item quantity="other">Espere %d minutos</item>
     </plurals>
     <plurals name="family_pin_locked_wait_hours">
-        <item quantity="one">Espera %d hora</item>
-        <item quantity="other">Espera %d horas</item>
+        <item quantity="one">Espere %d hora</item>
+        <item quantity="other">Espere %d horas</item>
     </plurals>
-    <!-- %1$s is family_pin_hours, %2$s is family_pin_minutes: «Espera 1 hora y 20 minutos». -->
-    <string name="family_pin_locked_wait_hours_minutes">Espera %1$s y %2$s</string>
+    <!-- %1$s is family_pin_hours, %2$s is family_pin_minutes: «Espere 1 hora e 20 minutos». -->
+    <string name="family_pin_locked_wait_hours_minutes">Espere %1$s e %2$s</string>
     <plurals name="family_pin_hours">
         <item quantity="one">%d hora</item>
         <item quantity="other">%d horas</item>
@@ -37,57 +37,57 @@
     </plurals>
     <string name="family_pin_locked_keys">Está bloqueado. %1$s.</string>
     <string name="family_pin_dots_description">%1$d de 4 números</string>
-    <string name="family_in_call">Ahora no se puede, estás en una llamada.</string>
+    <string name="family_in_call">Agora não é possível, está numa chamada.</string>
 
     <!-- Panel: state -->
-    <string name="family_status_protected">Protección activa</string>
-    <string name="family_status_maintenance">Modo técnico abierto (15 minutos)</string>
-    <string name="family_status_unprotected">Sin protección: este móvil no es Device Owner</string>
+    <string name="family_status_protected">Proteção ativa</string>
+    <string name="family_status_maintenance">Modo técnico aberto (15 minutos)</string>
+    <string name="family_status_unprotected">Sem proteção: este telemóvel não é Device Owner</string>
     <string name="family_status_profile">Perfil: %1$s</string>
-    <string name="family_status_demo">Perfil de demostración: solo datos inventados</string>
-    <string name="family_status_no_cloud">Este móvil no está conectado a la nube de la familia.</string>
-    <string name="family_tiny_warning">Tamaño de pantalla muy grande: ponlo en Predeterminado en Ajustes &gt; Pantalla.</string>
-    <string name="family_no_pin_warning">Sin número secreto: cualquiera puede abrir este panel.</string>
-    <string name="family_pin_set">Poner el número secreto</string>
-    <string name="family_pin_change">Cambiar el número secreto</string>
-    <string name="family_pin_last_lockout">Último bloqueo por número equivocado: %1$s</string>
-    <string name="family_shielded">Móvil protegido para %1$s</string>
+    <string name="family_status_demo">Perfil de demonstração: só dados inventados</string>
+    <string name="family_status_no_cloud">Este telemóvel não está ligado à nuvem da família.</string>
+    <string name="family_tiny_warning">Tamanho de letra muito grande: ponha em Predefinido nas Definições &gt; Ecrã.</string>
+    <string name="family_no_pin_warning">Sem número secreto: qualquer pessoa pode abrir este painel.</string>
+    <string name="family_pin_set">Definir o número secreto</string>
+    <string name="family_pin_change">Mudar o número secreto</string>
+    <string name="family_pin_last_lockout">Último bloqueio por número errado: %1$s</string>
+    <string name="family_shielded">Telemóvel protegido para %1$s</string>
 
     <!-- Panel: profile of this phone (loaded from the family's cloud) -->
-    <string name="family_section_profile">Perfil de este móvil</string>
-    <string name="family_profiles_loading">Cargando perfiles…</string>
-    <string name="family_profiles_error">No se han podido cargar los perfiles. Revisa la conexión.</string>
-    <string name="family_profiles_none">La nube de la familia no tiene perfiles.</string>
-    <string name="family_profiles_demo_only">Solo se ven los perfiles de demostración.</string>
-    <string name="family_profiles_show_all">Ver también los demás perfiles</string>
-    <string name="family_profile_current">%1$s (este móvil)</string>
-    <string name="family_profile_confirm_title">¿Usar este móvil para %1$s?</string>
-    <string name="family_profile_confirm_body">Se cargarán sus contactos, medicinas y ajustes desde la nube.</string>
-    <string name="family_profile_confirm_yes">Sí, usarlo</string>
-    <string name="family_profile_done">Perfil de %1$s. Cargando sus datos…</string>
+    <string name="family_section_profile">Perfil deste telemóvel</string>
+    <string name="family_profiles_loading">A carregar perfis…</string>
+    <string name="family_profiles_error">Não foi possível carregar os perfis. Verifique a ligação.</string>
+    <string name="family_profiles_none">A nuvem da família não tem perfis.</string>
+    <string name="family_profiles_demo_only">Só se veem os perfis de demonstração.</string>
+    <string name="family_profiles_show_all">Ver também os outros perfis</string>
+    <string name="family_profile_current">%1$s (este telemóvel)</string>
+    <string name="family_profile_confirm_title">Usar este telemóvel para %1$s?</string>
+    <string name="family_profile_confirm_body">Vão ser carregados os contactos, medicamentos e definições a partir da nuvem.</string>
+    <string name="family_profile_confirm_yes">Sim, usar</string>
+    <string name="family_profile_done">Perfil de %1$s. A carregar os dados…</string>
     <string name="family_cancel">Cancelar</string>
 
     <!-- Panel: functions -->
-    <string name="family_section_functions">Funciones</string>
-    <string name="family_default_dialer">Usar AvôTuga como teléfono principal</string>
-    <string name="family_default_dialer_done">AvôTuga ya es el teléfono principal</string>
-    <string name="family_toggle_bank">Botón MI BANCO en inicio</string>
-    <string name="family_toggle_radio">Botón RADIO en inicio</string>
-    <string name="family_toggle_quiet">Silencio 1 hora (misa o médico)</string>
+    <string name="family_section_functions">Funções</string>
+    <string name="family_default_dialer">Usar o AvôTuga como telefone principal</string>
+    <string name="family_default_dialer_done">O AvôTuga já é o telefone principal</string>
+    <string name="family_toggle_bank">Botão O MEU BANCO no início</string>
+    <string name="family_toggle_radio">Botão RÁDIO no início</string>
+    <string name="family_toggle_quiet">Silêncio 1 hora (missa ou médico)</string>
     <string name="family_toggle_state">%1$s: %2$s</string>
-    <string name="family_yes">sí</string>
-    <string name="family_no">no</string>
-    <string name="family_test_reminder">Probar el aviso de medicina</string>
-    <string name="family_test_missed_call">Probar el aviso de llamada perdida</string>
-    <string name="family_test_sms">Probar el aviso de SMS (cita del centro de salud)</string>
-    <string name="family_test_sms_sender">Centro de Salud</string>
-    <string name="family_test_sms_body">Recordatorio de cita médica mañana jueves a las 10:30 en consulta 4.</string>
-    <string name="family_open_settings">Abrir Ajustes de Android (wifi, cuentas)</string>
-    <string name="family_change_launcher">Cambiar la aplicación de inicio</string>
-    <string name="family_release">Quitar la protección (liberar Device Owner)</string>
-    <string name="family_release_prompt">Escribe LIBERAR para quitar la protección</string>
-    <string name="family_release_word">LIBERAR</string>
-    <string name="family_release_confirm">Quitar la protección</string>
-    <string name="family_release_done">Protección quitada. Este móvil ya no es Device Owner.</string>
-    <string name="family_release_failed">No se ha podido quitar la protección.</string>
+    <string name="family_yes">sim</string>
+    <string name="family_no">não</string>
+    <string name="family_test_reminder">Testar o aviso de medicamento</string>
+    <string name="family_test_missed_call">Testar o aviso de chamada perdida</string>
+    <string name="family_test_sms">Testar o aviso de SMS (consulta do centro de saúde)</string>
+    <string name="family_test_sms_sender">Centro de Saúde</string>
+    <string name="family_test_sms_body">Lembrete de consulta amanhã quinta-feira às 10:30 na consulta 4.</string>
+    <string name="family_open_settings">Abrir Definições do Android (wi-fi, contas)</string>
+    <string name="family_change_launcher">Mudar a aplicação de início</string>
+    <string name="family_release">Tirar a proteção (libertar Device Owner)</string>
+    <string name="family_release_prompt">Escreva LIBERTAR para tirar a proteção</string>
+    <string name="family_release_word">LIBERTAR</string>
+    <string name="family_release_confirm">Tirar a proteção</string>
+    <string name="family_release_done">Proteção retirada. Este telemóvel já não é Device Owner.</string>
+    <string name="family_release_failed">Não foi possível tirar a proteção.</string>
 </resources>

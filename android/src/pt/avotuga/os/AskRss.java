@@ -21,8 +21,9 @@ final class AskRss {
     private static final Pattern TITLE = Pattern.compile("<title[^>]*>(.*?)</title>", Pattern.DOTALL);
     private static final Pattern PUB_DATE = Pattern.compile("<pubDate>\\s*([^<]+?)\\s*</pubDate>");
     private static final Pattern NUMERIC_ENTITY = Pattern.compile("&#(x?)([0-9a-fA-F]+);");
-    private static final String[] GRIM = {"muert", "asesin", "acuchill", "apuñal", "tiroteo", "cadaver", "cadáver",
-            "violac", "violad", "matan", "mata a", "degoll", "decapit", "suicid", "atentado", "masacre", "crimen"};
+    private static final String[] GRIM = {"mort", "morreu", "assassin", "esfaque", "tiroteio", "cadáver", "cadaver",
+            "violac", "violad", "matou", "mata ", "degol", "decapit", "suicid", "atentado", "massacre", "crime",
+            "homicid"};
     /** Longest headline read out; longer ones are cut at a word boundary. */
     static final int MAX_TITLE_CHARS = 140;
 
@@ -111,24 +112,24 @@ final class AskRss {
 
     private static boolean isLiveBlog(String t) {
         String low = t.toLowerCase(Locale.ROOT);
-        return low.contains("última hora") || low.contains("ultima hora") || low.contains("en directo")
-                || low.startsWith("directo");
+        return low.contains("última hora") || low.contains("ultima hora") || low.contains("em direto")
+                || low.contains("ao minuto") || low.startsWith("direto");
     }
 
     static boolean isGrim(String t) {
-        String low = t.toLowerCase(new Locale("es", "ES"));
+        String low = t.toLowerCase(new Locale("pt", "PT"));
         for (String g : GRIM) if (low.contains(g)) return true;
         return false;
     }
 
     /** The headlines as one slow reading: numbered, with a pause between them. */
     static String spoken(List<String> titles, String source) {
-        if (titles.isEmpty()) return "Ahora mismo no puedo traer las noticias. Prueba dentro de un rato.";
-        StringBuilder sb = new StringBuilder("Las noticias de ").append(source).append(". ");
-        String[] ordinals = {"Primera", "Segunda", "Tercera", "Cuarta", "Quinta"};
+        if (titles.isEmpty()) return "Agora não consigo trazer as notícias. Tente daqui a pouco.";
+        StringBuilder sb = new StringBuilder("As notícias de ").append(source).append(". ");
+        String[] ordinals = {"Primeira", "Segunda", "Terceira", "Quarta", "Quinta"};
         for (int i = 0; i < titles.size(); i++) {
-            sb.append(i < ordinals.length ? ordinals[i] : "Otra").append(": ").append(titles.get(i)).append(". ");
+            sb.append(i < ordinals.length ? ordinals[i] : "Outra").append(": ").append(titles.get(i)).append(". ");
         }
-        return sb.append("Si quieres que te las repita, dime «repite».").toString();
+        return sb.append("Se quiser que as repita, diga «repete».").toString();
     }
 }

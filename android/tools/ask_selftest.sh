@@ -7,7 +7,7 @@ if [ -d "$BREW/opt/openjdk/libexec/openjdk.jdk/Contents/Home" ]; then
   export JAVA_HOME="$BREW/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
   export PATH="$JAVA_HOME/bin:$PATH"
 fi
-SRC="src/org/avotuga/os"
+SRC="src/pt/avotuga/os"
 OUT="build/ask-selftest"
 rm -rf "$OUT" && mkdir -p "$OUT"
 javac -encoding UTF-8 --release 11 -d "$OUT" \

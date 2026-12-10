@@ -70,12 +70,12 @@ begin
         raise exception 'unknown alert kind' using errcode = '22023';
     end if;
     v_message := case
-        when p_kind = 'caida' and v_serious then 'Ha dicho en su móvil que se ha caído y no puede levantarse.'
-        when p_kind = 'caida' then 'Ha dicho en su móvil que se ha caído.'
-        when p_kind = 'salud' and v_serious then 'Ha dicho en su móvil que se encuentra muy mal.'
-        when p_kind = 'salud' then 'Ha dicho en su móvil que se encuentra mal.'
-        when p_kind = 'perdido' then 'Ha dicho en su móvil que se ha perdido.'
-        else 'Ha dicho en su móvil que alguien le pide dinero o códigos.'
+        when p_kind = 'caida' and v_serious then 'Disse no telemóvel que caiu e não se consegue levantar.'
+        when p_kind = 'caida' then 'Disse no telemóvel que caiu.'
+        when p_kind = 'salud' and v_serious then 'Disse no telemóvel que se sente muito mal.'
+        when p_kind = 'salud' then 'Disse no telemóvel que se sente mal.'
+        when p_kind = 'perdido' then 'Disse no telemóvel que se perdeu.'
+        else 'Disse no telemóvel que alguém lhe pede dinheiro ou códigos.'
     end;
     -- One writer per elder at a time, so two calls in parallel cannot both pass the check.
     perform pg_advisory_xact_lock(hashtext('elder_alert:' || p_elder_id));

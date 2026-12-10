@@ -18,9 +18,9 @@ final class AskNews {
     private static final int MAX_BYTES = 400 * 1024;
     private static final long MAX_FEED_AGE_MS = 2 * 24 * 3_600_000L;
     private static final String[][] FEEDS = {
-            {"El Mundo", "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"},
-            {"ABC", "https://www.abc.es/rss/2.0/portada/"},
-            {"Europa Press", "https://www.europapress.es/rss/rss.aspx"},
+            {"RTP", "https://www.rtp.pt/noticias/rss/pais"},
+            {"Público", "https://feeds.feedburner.com/PublicoRSS"},
+            {"Observador", "https://observador.pt/feed/"},
     };
 
     private static String cachedSpoken;

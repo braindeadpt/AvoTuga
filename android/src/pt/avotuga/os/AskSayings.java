@@ -10,16 +10,16 @@ import java.util.List;
  * and with the clock passed in, so every sentence is unit-tested on the JVM.
  */
 final class AskSayings {
-    private static final String[] HOURS = {"doce", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete",
-            "ocho", "nueve", "diez", "once", "doce"};
-    private static final String[] NUMBERS = {"cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete",
-            "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete",
-            "dieciocho", "diecinueve", "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro",
-            "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"};
-    private static final String[] MONTHS = {"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
-            "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
-    private static final String[] WEEKDAYS = {"lunes", "martes", "miércoles", "jueves", "viernes", "sábado",
-            "domingo"};
+    private static final String[] HOURS = {"doze", "uma", "duas", "três", "quatro", "cinco", "seis", "sete",
+            "oito", "nove", "dez", "onze", "doze"};
+    private static final String[] NUMBERS = {"zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete",
+            "oito", "nove", "dez", "onze", "doze", "treze", "catorze", "quinze", "dezasseis", "dezassete",
+            "dezoito", "dezanove", "vinte", "vinte e um", "vinte e dois", "vinte e três", "vinte e quatro",
+            "vinte e cinco", "vinte e seis", "vinte e sete", "vinte e oito", "vinte e nove"};
+    private static final String[] MONTHS = {"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+            "agosto", "setembro", "outubro", "novembro", "dezembro"};
+    private static final String[] WEEKDAYS = {"segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
+            "sexta-feira", "sábado", "domingo"};
 
     /** A medicine reminder for today: its time, what it is and whether she already said she took it. */
     static final class Pill {
@@ -48,7 +48,7 @@ final class AskSayings {
 
         Notice(boolean call, String who, String timeHm, int count, String body) {
             this.call = call;
-            this.who = who == null || who.trim().isEmpty() ? "un número desconocido" : who.trim();
+            this.who = who == null || who.trim().isEmpty() ? "um número desconhecido" : who.trim();
             this.timeHm = timeHm == null ? "" : timeHm;
             this.count = Math.max(1, count);
             this.body = body == null ? "" : body.trim();
@@ -59,21 +59,21 @@ final class AskSayings {
 
     // ---- Time and date ----
 
-    /** "Son las cinco y cuarto de la tarde.", "Es la una menos diez de la tarde.", "Son las doce de la noche." */
+    /** "São cinco e um quarto da tarde.", "É uma menos dez da tarde.", "São doze da noite." */
     static String spokenTime(int hour24, int minute) {
         int shown = minute > 30 ? (hour24 + 1) % 24 : hour24;
         int h12 = shown % 12 == 0 ? 12 : shown % 12;
-        StringBuilder sb = new StringBuilder(h12 == 1 ? "Es la una" : "Son las " + HOURS[h12]);
+        StringBuilder sb = new StringBuilder(h12 == 1 ? "É uma" : "São " + HOURS[h12]);
         if (minute == 0) {
-            sb.append(shown == 0 || shown == 12 ? "" : " en punto");
+            sb.append(shown == 0 || shown == 12 ? "" : " em ponto");
         } else if (minute == 15) {
-            sb.append(" y cuarto");
+            sb.append(" e um quarto");
         } else if (minute == 30) {
-            sb.append(" y media");
+            sb.append(" e meia");
         } else if (minute == 45) {
-            sb.append(" menos cuarto");
+            sb.append(" menos um quarto");
         } else if (minute < 30) {
-            sb.append(" y ").append(NUMBERS[minute]);
+            sb.append(" e ").append(NUMBERS[minute]);
         } else {
             sb.append(" menos ").append(NUMBERS[60 - minute]);
         }
@@ -81,24 +81,24 @@ final class AskSayings {
     }
 
     private static String partOfDay(int hour24) {
-        if (hour24 == 0 || hour24 >= 21) return "de la noche";
-        if (hour24 <= 5) return "de la madrugada";
-        if (hour24 <= 11) return "de la mañana";
-        if (hour24 == 12) return "del mediodía";
-        return "de la tarde";
+        if (hour24 == 0 || hour24 >= 21) return "da noite";
+        if (hour24 <= 5) return "da madrugada";
+        if (hour24 <= 11) return "da manhã";
+        if (hour24 == 12) return "do meio-dia";
+        return "da tarde";
     }
 
-    /** "Hoy es martes, 8 de diciembre de 2026." plus the holiday of today or tomorrow, if any. */
+    /** "Hoje é terça-feira, 8 de dezembro de 2026." plus the holiday of today or tomorrow, if any. */
     static String spokenDate(LocalDate today) {
-        StringBuilder sb = new StringBuilder("Hoy es ").append(dayName(today)).append(", ")
+        StringBuilder sb = new StringBuilder("Hoje é ").append(dayName(today)).append(", ")
                 .append(today.getDayOfMonth()).append(" de ").append(MONTHS[today.getMonthValue() - 1])
                 .append(" de ").append(today.getYear()).append('.');
         String h = holiday(today);
         if (h != null) {
-            sb.append(" Es fiesta en toda España: ").append(h).append('.');
+            sb.append(" É feriado nacional: ").append(h).append('.');
         } else {
             String t = holiday(today.plusDays(1));
-            if (t != null) sb.append(" Mañana es fiesta: ").append(t).append('.');
+            if (t != null) sb.append(" Amanhã é feriado: ").append(t).append('.');
         }
         return sb.toString();
     }
@@ -107,29 +107,31 @@ final class AskSayings {
         return WEEKDAYS[d.getDayOfWeek().getValue() - 1];
     }
 
-    /** "Buenos días" until 13:59, "Buenas tardes" until 20:59, then "Buenas noches". */
+    /** "Bom dia" until 12:59, "Boa tarde" until 18:59, then "Boa noite". */
     static String greeting(int hour24) {
-        if (hour24 >= 6 && hour24 < 14) return "Buenos días";
-        if (hour24 >= 14 && hour24 < 21) return "Buenas tardes";
-        return "Buenas noches";
+        if (hour24 >= 6 && hour24 < 12) return "Bom dia";
+        if (hour24 >= 12 && hour24 < 19) return "Boa tarde";
+        return "Boa noite";
     }
 
-    // ---- National holidays (the same every year in all of Spain; Good Friday moves) ----
+    // ---- National holidays of Portugal (the same every year; Good Friday and Corpus Christi move) ----
 
-    /** Name of the national holiday on that day, or null. Regional and local holidays are not included. */
+    /** Name of the national holiday on that day, or null. Municipal holidays are not included. */
     static String holiday(LocalDate d) {
         int m = d.getMonthValue();
         int day = d.getDayOfMonth();
-        if (m == 1 && day == 1) return "Año Nuevo";
-        if (m == 1 && day == 6) return "el día de Reyes";
-        if (m == 5 && day == 1) return "el día del Trabajo";
-        if (m == 8 && day == 15) return "la Asunción de la Virgen";
-        if (m == 10 && day == 12) return "el día de la Hispanidad";
-        if (m == 11 && day == 1) return "Todos los Santos";
-        if (m == 12 && day == 6) return "el día de la Constitución";
-        if (m == 12 && day == 8) return "la Inmaculada Concepción";
-        if (m == 12 && day == 25) return "Navidad";
-        if (d.equals(easterSunday(d.getYear()).minusDays(2))) return "Viernes Santo";
+        if (m == 1 && day == 1) return "Ano Novo";
+        if (m == 4 && day == 25) return "o 25 de Abril, Dia da Liberdade";
+        if (m == 5 && day == 1) return "o Dia do Trabalhador";
+        if (m == 6 && day == 10) return "o Dia de Portugal";
+        if (m == 8 && day == 15) return "a Assunção de Nossa Senhora";
+        if (m == 10 && day == 5) return "a Implantação da República";
+        if (m == 11 && day == 1) return "o Dia de Todos os Santos";
+        if (m == 12 && day == 1) return "a Restauração da Independência";
+        if (m == 12 && day == 8) return "a Imaculada Conceição";
+        if (m == 12 && day == 25) return "o Natal";
+        if (d.equals(easterSunday(d.getYear()).minusDays(2))) return "a Sexta-feira Santa";
+        if (d.equals(easterSunday(d.getYear()).plusDays(60))) return "o Corpo de Deus";
         return null;
     }
 
@@ -156,24 +158,25 @@ final class AskSayings {
 
     /** Today's reminders, in time order, saying which ones she already confirmed. */
     static String pills(List<Pill> today, LocalDateTime now) {
-        if (today.isEmpty()) return "Hoy no tienes ningún aviso de medicinas apuntado.";
+        if (today.isEmpty()) return "Hoje não tem nenhum aviso de medicamentos apontado.";
         List<String> parts = new ArrayList<>();
         for (Pill p : today) {
-            String when = "a " + clock(p.hour, p.minute);
+            String c = clock(p.hour, p.minute);
+            String when = (c.startsWith("uma") ? "à " : "às ") + c;
             boolean past = p.hour * 60 + p.minute <= now.getHour() * 60 + now.getMinute();
             if (p.fasting) {
-                parts.add(capitalize(when) + ", " + p.title + ": recuerda ir en ayunas");
+                parts.add(capitalize(when) + ", " + p.title + ": lembre-se de ir em jejum");
             } else if (p.confirmed) {
-                parts.add(capitalize(when) + ", " + p.title + ": ya me dijiste que te la tomaste");
+                parts.add(capitalize(when) + ", " + p.title + ": já me disse que o tomou");
             } else if (past) {
-                parts.add(capitalize(when) + ", " + p.title + ": no me consta que te la hayas tomado");
+                parts.add(capitalize(when) + ", " + p.title + ": não me consta que o tenha tomado");
             } else {
-                parts.add(capitalize(when) + ", " + p.title + ": todavía no te toca");
+                parts.add(capitalize(when) + ", " + p.title + ": ainda não é altura");
             }
         }
-        String head = today.size() == 1 ? "Hoy tienes un aviso. " : "Hoy tienes " + today.size() + " avisos. ";
+        String head = today.size() == 1 ? "Hoje tem um aviso. " : "Hoje tem " + today.size() + " avisos. ";
         String tail = anyMissed(today, now)
-                ? " Si tienes dudas, no tomes otra sin preguntar a tu familia." : "";
+                ? " Se tiver dúvidas, não tome outra vez sem perguntar à sua família." : "";
         return head + String.join(". ", parts) + "." + tail;
     }
 
@@ -186,35 +189,35 @@ final class AskSayings {
         return false;
     }
 
-    /** "las nueve", "las tres y media", "la una y diez": the time without the part of day, for lists. */
+    /** "nove", "três e meia", "uma e dez": the time without the part of day, for lists. */
     static String clock(int hour24, int minute) {
         String t = spokenTime(hour24, minute);
-        String core = t.startsWith("Es la ") ? "la " + t.substring("Es la ".length())
-                : "las " + t.substring("Son las ".length());
-        return core.substring(0, core.lastIndexOf(" de")).replace(" en punto", "").trim();
+        String core = t.startsWith("É ") ? t.substring("É ".length())
+                : t.substring("São ".length());
+        return core.substring(0, core.lastIndexOf(" d")).replace(" em ponto", "").trim();
     }
 
     // ---- Missed calls and messages ----
 
     static String notices(List<Notice> list, int maxBodies) {
-        if (list.isEmpty()) return "No tienes llamadas perdidas ni mensajes nuevos.";
+        if (list.isEmpty()) return "Não tem chamadas perdidas nem mensagens novas.";
         List<String> parts = new ArrayList<>();
         int bodies = 0;
         for (Notice n : list) {
             if (n.call) {
-                String times = n.count > 1 ? n.count + " llamadas perdidas" : "una llamada perdida";
-                parts.add("Tienes " + times + " de " + n.who + (n.timeHm.isEmpty() ? "" : ", a las " + n.timeHm));
+                String times = n.count > 1 ? n.count + " chamadas perdidas" : "uma chamada perdida";
+                parts.add("Tem " + times + " de " + n.who + (n.timeHm.isEmpty() ? "" : ", às " + n.timeHm));
             } else if (bodies < maxBodies && !n.body.isEmpty()) {
                 bodies++;
-                parts.add("Mensaje de " + n.who + ". Dice: " + n.body);
+                parts.add("Mensagem de " + n.who + ". Diz: " + n.body);
             } else {
-                parts.add("Tienes un mensaje de " + n.who);
+                parts.add("Tem uma mensagem de " + n.who);
             }
         }
-        return String.join(". ", parts) + ". Para devolver la llamada, toca el aviso del inicio.";
+        return String.join(". ", parts) + ". Para ligar de volta, toque no aviso do início.";
     }
 
-    /** One short line for the day summary: "Tienes 2 llamadas perdidas y 1 mensaje." or "". */
+    /** One short line for the day summary: "Tem 2 chamadas perdidas e 1 mensagem." or "". */
     static String noticesShort(List<Notice> list) {
         int calls = 0;
         int msgs = 0;
@@ -224,23 +227,23 @@ final class AskSayings {
         }
         if (calls == 0 && msgs == 0) return "";
         List<String> parts = new ArrayList<>();
-        if (calls > 0) parts.add(calls == 1 ? "una llamada perdida" : calls + " llamadas perdidas");
-        if (msgs > 0) parts.add(msgs == 1 ? "un mensaje" : msgs + " mensajes");
-        return "Tienes " + String.join(" y ", parts) + ". Si quieres, dime «mensajes» y te los leo.";
+        if (calls > 0) parts.add(calls == 1 ? "uma chamada perdida" : calls + " chamadas perdidas");
+        if (msgs > 0) parts.add(msgs == 1 ? "uma mensagem" : msgs + " mensagens");
+        return "Tem " + String.join(" e ", parts) + ". Se quiser, diga «mensagens» e eu leio-as.";
     }
 
     // ---- Help texts ----
 
     static String capabilities(String name) {
-        return (name.isEmpty() ? "" : name + ", ") + "puedes pedirme: la hora, qué día es, el tiempo, las noticias, "
-                + "tus medicinas de hoy, tus mensajes, llamar a tu familia, la linterna, la radio "
-                + "o dónde estás. Toca el botón verde y dímelo con tus palabras.";
+        return (name.isEmpty() ? "" : name + ", ") + "pode pedir-me: as horas, que dia é, o tempo, as notícias, "
+                + "os seus medicamentos de hoje, as suas mensagens, ligar à família, a lanterna, a rádio "
+                + "ou onde está. Toque no botão verde e diga-me com as suas palavras.";
     }
 
     static String fallback() {
-        return "Eso no lo sé hacer. Puedo decirte la hora, el tiempo y las noticias, "
-                + "recordarte tus medicinas, llamar a tu familia, encender la linterna o decirte dónde estás. "
-                + "Toca el botón verde y pídemelo.";
+        return "Isso não sei fazer. Posso dizer-lhe as horas, o tempo e as notícias, "
+                + "lembrar-lhe os seus medicamentos, ligar à família, acender a lanterna ou dizer-lhe onde está. "
+                + "Toque no botão verde e peça-me.";
     }
 
     static String capitalize(String s) {

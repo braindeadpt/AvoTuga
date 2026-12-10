@@ -3,29 +3,29 @@
     <string name="app_name">AvôTuga</string>
 
     <!-- Home tile labels -->
-    <string name="tile_phone">LLAMAR</string>
-    <string name="tile_ask">PREGUNTAR</string>
+    <string name="tile_phone">LIGAR</string>
+    <string name="tile_ask">PERGUNTAR</string>
     <string name="tile_photos">FOTOS</string>
-    <string name="tile_camera">CÁMARA</string>
-    <string name="tile_radio">RADIO</string>
-    <string name="tile_bank">MI BANCO</string>
+    <string name="tile_camera">CÂMARA</string>
+    <string name="tile_radio">RÁDIO</string>
+    <string name="tile_bank">O MEU BANCO</string>
     <string name="tile_whatsapp">WHATSAPP</string>
-    <string name="btn_sos">URGENCIA</string>
+    <string name="btn_sos">EMERGÊNCIA</string>
 
     <string name="splash_company">AvôTuga</string>
-    <string name="splash_starting">Encendiendo tu teléfono…</string>
+    <string name="splash_starting">A ligar o seu telemóvel…</string>
     <string name="lock_title">AvôTuga</string>
 
-    <string name="family_title">Panel de la familia · AvôTuga</string>
-    <string name="family_all_apps">Todas las aplicaciones instaladas</string>
+    <string name="family_title">Painel da família · AvôTuga</string>
+    <string name="family_all_apps">Todas as aplicações instaladas</string>
 
     <!-- Background service notification (seen only in Android settings) -->
-    <string name="core_channel">Protección AvôTuga</string>
-    <string name="core_active">AvôTuga está activo</string>
-    <string name="core_active_text">Sonido, brillo y conexión con la familia protegidos</string>
+    <string name="core_channel">Proteção AvôTuga</string>
+    <string name="core_active">AvôTuga está ativo</string>
+    <string name="core_active_text">Som, brilho e ligação com a família protegidos</string>
 
     <!-- Battery voice (PowerWatcher). %1$s is the first name. -->
-    <string name="power_low_named">%1$s, al móvil le queda poca batería. Ponlo a cargar.</string>
-    <string name="power_low">Al móvil le queda poca batería. Ponlo a cargar.</string>
-    <string name="power_plugged">Muy bien, ya se está cargando.</string>
+    <string name="power_low_named">%1$s, o telemóvel tem pouca bateria. Ponha-o a carregar.</string>
+    <string name="power_low">O telemóvel tem pouca bateria. Ponha-o a carregar.</string>
+    <string name="power_plugged">Muito bem, já está a carregar.</string>
 </resources>
