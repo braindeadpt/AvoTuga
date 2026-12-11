@@ -21,7 +21,7 @@ struct ContactsTab: View {
                 } header: {
                     Text("Dictados por voz")
                 } footer: {
-                    Text("Su móvil no los usa hasta que los apruebes.")
+                    Text("O telemóvel não os usa até os aprovares.")
                 }
             }
 
@@ -29,9 +29,9 @@ struct ContactsTab: View {
                 SpeedDialPreview(elder: elder, contacts: store.speedDial(for: elder.id))
                     .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
             } header: {
-                Text("Así salen arriba en su pantalla")
+                Text("Assim aparecem em cima no ecrã")
             } footer: {
-                Text("Su móvil enseña los 3 primeros de la lista. Para cambiar el orden pulsa «Ordenar» y arrastra.")
+                Text("O telemóvel mostra os 3 primeiros da lista. Para mudar a ordem carrega em «Ordenar» e arrasta.")
             }
 
             Section("Todos sus contactos (\(list.count))") {
@@ -39,9 +39,9 @@ struct ContactsTab: View {
                     ContentUnavailableView {
                         Label("Sin contactos", systemImage: "person.crop.circle.badge.plus")
                     } description: {
-                        Text("Añade a las personas a las que más llama.")
+                        Text("Adiciona as pessoas a quem liga mais.")
                     } actions: {
-                        Button("Añadir contacto") { editing = newContact(for: elder) }
+                        Button("Adicionar contacto") { editing = newContact(for: elder) }
                             .buttonStyle(.borderedProminent)
                     }
                 }
@@ -73,7 +73,7 @@ struct ContactsTab: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            AddButton(title: "Añadir contacto") { editing = newContact(for: elder) }
+            AddButton(title: "Adicionar contacto") { editing = newContact(for: elder) }
         }
         .sheet(item: $editing) { c in
             ContactEditor(contact: c, isNew: !store.contacts.contains(where: { $0.id == c.id }))
@@ -94,7 +94,7 @@ struct PendingContactRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             ContactRow(contact: contact, position: nil, image: image)
-            Text("Lo dictó por voz. Su móvil no lo usa hasta que lo apruebes.")
+            Text("Foi ditado por voz. O telemóvel não o usa até o aprovares.")
                 .font(.footnote)
                 .foregroundStyle(.orange)
             HStack(spacing: 10) {
@@ -195,7 +195,7 @@ struct ContactEditor: View {
     @State private var pickedItem: PhotosPickerItem?
     @State private var pickedImage: UIImage?
 
-    /// «Quitar foto»: removed in the store, and from this editor's copy so «Guardar» cannot bring it back.
+    /// «Tirar foto»: removed in the store, and from this editor's copy so «Guardar» cannot bring it back.
     private func removePhoto() {
         if store.contacts.contains(where: { $0.id == contact.id }) { store.removePhoto(.contacts, rowId: contact.id) }
         pickedItem = nil
@@ -257,7 +257,7 @@ struct ContactEditor: View {
                         Label("Descolgar solo", systemImage: "speaker.wave.2.fill")
                     }
                 } footer: {
-                    Text("Cuando llame esta persona, su móvil lo anuncia en voz alta y descuelga a los 4 segundos en manos libres. Ideal para hijos y nietos.")
+                    Text("Quando esta pessoa ligar, o telemóvel anuncia em voz alta e atende ao fim de 4 segundos em altifalante. Ideal para filhos e netos.")
                 }
 
                 let stored = store.contacts.first { $0.id == contact.id }
@@ -274,7 +274,7 @@ struct ContactEditor: View {
 
                 if !isNew {
                     Section {
-                        Button("Quitar contacto", role: .destructive) { confirmDelete = true }
+                        Button("Tirar contacto", role: .destructive) { confirmDelete = true }
                     }
                 }
             }
@@ -301,13 +301,13 @@ struct ContactEditor: View {
                     .disabled(contact.name.trimmingCharacters(in: .whitespaces).isEmpty || contact.phone.isEmpty)
                 }
             }
-            .confirmationDialog("¿Quitar a \(contact.name)?", isPresented: $confirmDelete, titleVisibility: .visible) {
-                Button("Quitar", role: .destructive) {
+            .confirmationDialog("Tirar \(contact.name)?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("Tirar", role: .destructive) {
                     store.deleteContacts([contact.id])
                     dismiss()
                 }
             } message: {
-                Text("Dejará de salir en su móvil.")
+                Text("Deixará de aparecer no telemóvel.")
             }
             .onChange(of: pickedItem) { _, item in
                 Task {

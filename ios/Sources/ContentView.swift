@@ -18,8 +18,8 @@ struct ContentView: View {
             FamilyScreen(title: "Medicinas", showCloud: $showCloud) { RemindersTab() }
                 .tabItem { Label("Medicinas", systemImage: "pills.fill") }
                 .tag(2)
-            FamilyScreen(title: "Su móvil", showCloud: $showCloud) { PhoneTab() }
-                .tabItem { Label("Su móvil", systemImage: "iphone.gen3") }
+            FamilyScreen(title: "O telemóvel", showCloud: $showCloud) { PhoneTab() }
+                .tabItem { Label("O telemóvel", systemImage: "iphone.gen3") }
                 .tag(3)
         }
         .tint(Brand.accent)
@@ -78,7 +78,7 @@ struct CloudButton: View {
                 Label("Fallo de la nube", systemImage: "exclamationmark.icloud.fill").foregroundStyle(Brand.danger)
             }
         }
-        .accessibilityHint("Abre la conexión con los móviles")
+        .accessibilityHint("Abre a ligação com os telemóveis")
     }
 }
 
@@ -162,7 +162,7 @@ struct ElderChip: View {
 // MARK: - Toast
 
 /// Toasts get their own window above every sheet: a toast raised while a sheet is open (a photo
-/// refusal, «Foto quitada.», «Fotos enviadas a su móvil.») was drawn under it. The window lets
+/// refusal, «Foto quitada.», «Fotos enviadas para o telemóvel.») was drawn under it. The window lets
 /// every touch through except on the toast itself, and never becomes the key window.
 @MainActor
 final class ToastWindow {

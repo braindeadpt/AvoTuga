@@ -3,38 +3,38 @@ import Foundation
 /// User-facing text of photo sync (es-ES). The iPhone says «este iPhone» where Android says
 /// «este móvil».
 enum PhotoCopy {
-    // Estado card «Fotos para su móvil»
-    static let cardTitle = "Fotos para su móvil"
-    static let cardBody = "Salen en su álbum FOTOS y, mientras se carga el móvil, como marco de fotos."
+    // Estado card «Fotos para o telemóvel»
+    static let cardTitle = "Fotos para o telemóvel"
+    static let cardBody = "Aparecem no álbum FOTOS e, enquanto o telemóvel carrega, como moldura digital."
     static func counter(_ n: Int) -> String {
-        n == 0 ? "Todavía no le has mandado fotos." : "\(n) de \(PhotoRules.capAlbumRows) fotos en su álbum"
+        n == 0 ? "Ainda não lhe enviaste fotos." : "\(n) de \(PhotoRules.capAlbumRows) fotos no álbum"
     }
     static func sending(_ n: Int) -> String { n == 1 ? "Enviando 1 foto…" : "Enviando \(n) fotos…" }
     static func waiting(_ n: Int) -> String {
-        n == 1 ? "1 foto esperando conexión. Se enviará sola." : "\(n) fotos esperando conexión. Se enviarán solas."
+        n == 1 ? "1 foto à espera de ligação. É enviada sozinha." : "\(n) fotos à espera de ligação. São enviadas sozinhas."
     }
-    static let send = "Mandar fotos"
-    static let seeAndRemove = "Ver y quitar"
+    static let send = "Enviar fotos"
+    static let seeAndRemove = "Ver e tirar"
     static func backfill(_ n: Int) -> String {
-        n == 1 ? "Tienes 1 foto de una cara o de una caja guardada solo en este iPhone."
-            : "Tienes \(n) fotos de caras o cajas guardadas solo en este iPhone."
+        n == 1 ? "Tens 1 foto de uma cara ou de uma caixa guardada só neste iPhone."
+            : "Tens \(n) fotos de caras ou caixas guardadas só neste iPhone."
     }
-    static func backfillButton(_ n: Int) -> String { n == 1 ? "Mandarla a su móvil" : "Mandarlas a su móvil" }
-    static let albumFull = "Su álbum ya tiene \(PhotoRules.capAlbumRows) fotos. Quita alguna para mandar más."
-    static let notReady = "La nube todavía no está preparada para fotos."
-    static let noCloud = "Conecta la nube para mandarle fotos."
-    static let hint = "Las verá de la más nueva a la más antigua. Sin wifi, cada foto gasta en su móvil como medio mega de datos."
-    static let privacy = "Las fotos viajan sin la ubicación ni los datos de la cámara y se guardan en vuestra nube familiar. Manda solo fotos de personas que estén de acuerdo."
+    static func backfillButton(_ n: Int) -> String { n == 1 ? "Enviá-la para o telemóvel" : "Enviá-las para o telemóvel" }
+    static let albumFull = "O álbum já tem \(PhotoRules.capAlbumRows) fotos. Tira alguma para enviares mais."
+    static let notReady = "A nuvem ainda não está preparada para fotos."
+    static let noCloud = "Liga a nuvem para lhe enviares fotos."
+    static let hint = "Vê-as da mais nova para a mais antiga. Sem wifi, cada foto gasta no telemóvel cerca de meio mega de dados."
+    static let privacy = "As fotos viajam sem a localização nem os dados da câmara e ficam guardadas na vossa nuvem familiar. Envia só fotos de pessoas que concordem."
 
     // Signature
     static let signatureField = "Tu nombre en las fotos"
-    static let signaturePlaceholder = "Por ejemplo, Pilar"
+    static let signaturePlaceholder = "Por exemplo, Maria"
     static func signatureHelp(_ name: String) -> String {
         name.isEmpty
             ? "Si lo dejas vacío pondrá «Te la mandó tu familia»."
-            : "Máximo \(PhotoRules.senderMax) letras. En su móvil pondrá «Te la mandó \(name)»."
+            : "Máximo de \(PhotoRules.senderMax) letras. No telemóvel fica «Enviada por \(name)»."
     }
-    static let askNameTitle = "¿Con qué nombre las mandas?"
+    static let askNameTitle = "Com que nome as envias?"
     static let askNameGo = "Seguir"
     static let askNameNone = "Sin nombre"
 
@@ -44,15 +44,15 @@ enum PhotoCopy {
     static let tileSending = "Enviando…"
     static let tileWaiting = "Esperando conexión"
     static let tileSent = "Enviada"
-    static let tileFailed = "No se pudo enviar. Toca para reintentar."
-    static let removeTitle = "¿Quitar esta foto de su móvil?"
-    static let removeMessage = "Desaparecerá de su álbum la próxima vez que su móvil se conecte."
-    static let remove = "Quitar"
+    static let tileFailed = "Não foi possível enviar. Toca para tentar outra vez."
+    static let removeTitle = "Tirar esta foto do telemóvel?"
+    static let removeMessage = "Desaparece do álbum da próxima vez que o telemóvel se ligar."
+    static let remove = "Tirar"
     static let cancel = "Cancelar"
-    static let toastSent = "Fotos enviadas a su móvil."
+    static let toastSent = "Fotos enviadas para o telemóvel."
     static let toastRemoved = "Foto quitada."
-    static let toastRemoveOffline = "Sin conexión. Se quitará sola cuando vuelva."
-    static let refusedBlank = "Esta foto está casi negra. Su móvil no la enseñaría."
+    static let toastRemoveOffline = "Sem ligação. É tirada sozinha quando voltar."
+    static let refusedBlank = "Esta foto está quase preta. O telemóvel não a mostraria."
     static let refusedUnreadable = "No se pudo abrir esa foto."
     static let refusedTooBig = "La foto es demasiado grande."
 
@@ -65,17 +65,17 @@ enum PhotoCopy {
     }
 
     // Contact and medicine editors
-    static let removePhoto = "Quitar foto"
-    static let sendIt = "Mandarla a su móvil"
+    static let removePhoto = "Tirar foto"
+    static let sendIt = "Enviá-la para o telemóvel"
     static let retry = "Reintentar"
 
-    static func removeFaceTitle(_ name: String) -> String { "¿Quitar la foto de \(name)?" }
+    static func removeFaceTitle(_ name: String) -> String { "Tirar a foto de \(name)?" }
     static func removeFaceMessage(hasDrawing: Bool) -> String {
-        hasDrawing ? "En su móvil volverá a salir su dibujo." : "En su móvil volverán a salir sus iniciales."
+        hasDrawing ? "No telemóvel volta a aparecer o desenho." : "No telemóvel voltam a aparecer as iniciais."
     }
-    static let removeBoxTitle = "¿Quitar la foto de la caja?"
-    static let removeBoxMessage = "Su móvil dejará de enseñarla."
-    static let boxFooter = "La foto de la caja se envía a su móvil y sale cuando toca tomarla. Tu voz se queda en este iPhone: todavía no se envía, allí oirá la voz del móvil."
+    static let removeBoxTitle = "Tirar a foto da caixa?"
+    static let removeBoxMessage = "O telemóvel deixará de a mostrar."
+    static let boxFooter = "A foto da caixa é enviada para o telemóvel e aparece na hora de a tomar. A tua voz fica neste iPhone: ainda não é enviada, lá ele ouve a voz do telemóvel."
 
     /// The status line under a face (`box` false) or a medicine box photo (`box` true).
     static func note(_ note: PhotoNote, box: Bool) -> String? {
@@ -86,21 +86,21 @@ enum PhotoCopy {
             return nil
         case .pickedNotSaved:
             return box
-                ? "Al guardar, la foto de la caja se enviará a su móvil."
-                : "Al guardar, la foto se enviará a su móvil y saldrá en su botón de llamada y en la agenda."
+                ? "Ao guardar, a foto da caixa é enviada para o telemóvel."
+                : "Ao guardar, a foto é enviada para o telemóvel e aparece no botão de chamada e na lista."
         case .sending:
-            return "Enviando \(photo) a su móvil…"
+            return "A enviar \(photo) para o telemóvel…"
         case .offline:
-            return "Sin conexión. \(startPhoto) se enviará sola cuando vuelva."
+            return "Sem ligação. \(startPhoto) é enviada sozinha quando voltar."
         case .done(let notSeen):
-            let sent = box ? "Foto de la caja enviada a su móvil." : "Foto enviada a su móvil."
-            return notSeen ? sent + " La verá cuando su móvil se conecte." : sent
+            let sent = box ? "Foto da caixa enviada para o telemóvel." : "Foto enviada para o telemóvel."
+            return notSeen ? sent + " Vai vê-la quando o telemóvel se ligar." : sent
         case .localOnly:
-            return box ? "Esta foto de la caja solo está en este iPhone." : "Esta foto solo está en este iPhone."
+            return box ? "Esta foto da caixa só está neste iPhone." : "Esta foto só está neste iPhone."
         case .noCloud:
-            return "\(startPhoto) se queda en este iPhone. Cuando conectes la nube podrás mandarla a su móvil."
+            return "\(startPhoto) fica neste iPhone. Quando ligares a nuvem, podes enviá-la para o telemóvel."
         case .failed(let reason):
-            return "No se pudo enviar \(photo): \(reason)."
+            return "Não foi possível enviar \(photo): \(reason)."
         }
     }
 }

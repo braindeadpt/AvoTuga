@@ -23,7 +23,7 @@ struct RemoteWebButtonView: View {
                         if fixed != new { label = fixed }
                     }
             } footer: {
-                Text("Solo enlaces seguros (https). En su móvil se abre a pantalla completa con un botón gigante para volver al inicio. Caben 4 botones propios.")
+                Text("Só ligações seguras (https). No telemóvel abre em ecrã inteiro com um botão gigante para voltar ao início. Cabem 4 botões próprios.")
             }
         }
         .navigationTitle("Botón con enlace web")
@@ -31,7 +31,7 @@ struct RemoteWebButtonView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Poner") {
+                Button("Pôr") {
                     let target = url.trimmingCharacters(in: .whitespacesAndNewlines)
                     // No drawing: her phone draws every family web button with the same picture, and
                     // emoji never go on her tiles (spec §5.3, graft A5).

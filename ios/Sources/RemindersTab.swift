@@ -34,8 +34,8 @@ struct RemindersTab: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(list.count == 1 ? "1 aviso al día" : "\(list.count) avisos al día").font(.headline)
                             Text(live
-                                 ? "\(taken) de \(list.count) tomas confirmadas en su móvil"
-                                 : "Cuando su móvil esté conectado verás aquí si las confirma")
+                                 ? "\(taken) de \(list.count) tomas confirmadas no telemóvel"
+                                 : "Quando o telemóvel estiver ligado, vês aqui se as confirma")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -49,7 +49,7 @@ struct RemindersTab: View {
                     ContentUnavailableView {
                         Label("Sin avisos", systemImage: "pills")
                     } description: {
-                        Text("Su móvil le avisará a pantalla completa y en voz alta a la hora de cada medicina.")
+                        Text("O telemóvel avisa-o em ecrã inteiro e em voz alta à hora de cada remédio.")
                     }
                 }
                 ForEach(list) { r in
@@ -66,11 +66,11 @@ struct RemindersTab: View {
             } header: {
                 if !list.isEmpty { Text("Avisos de \(elder.name)") }
             } footer: {
-                if !list.isEmpty { Text("Toca un aviso para cambiarlo. Desliza a la izquierda para quitarlo.") }
+                if !list.isEmpty { Text("Toca num aviso para o mudar. Desliza para a esquerda para o tirar.") }
             }
         }
         .safeAreaInset(edge: .bottom) {
-            AddButton(title: "Añadir medicina") {
+            AddButton(title: "Adicionar remédio") {
                 editing = ElderReminder(elderId: elder.id, timeHm: "09:00", title: "",
                                         isFastingAlert: false, hasVoiceNote: false, hasBoxPhoto: false)
             }
@@ -104,7 +104,7 @@ struct ReminderRow: View {
                         Button {
                             player.toggle(voiceURL)
                         } label: {
-                            Pill(text: player.isPlaying ? "Parar" : "Tu voz",
+                            Pill(text: player.isPlaying ? "Parar" : "A tua voz",
                                  systemImage: player.isPlaying ? "stop.fill" : "play.fill",
                                  tint: Brand.photosBlue)
                         }
@@ -131,7 +131,7 @@ struct ReminderRow: View {
     @ViewBuilder private var statusPill: some View {
         switch reminder.status {
         case .taken: Pill(text: "Tomada", systemImage: "checkmark", tint: Brand.callGreen)
-        case .late: Pill(text: "Sin confirmar", systemImage: "exclamationmark", tint: Brand.danger)
+        case .late: Pill(text: "Por confirmar", systemImage: "exclamationmark", tint: Brand.danger)
         case .upcoming: Pill(text: "Pendiente", systemImage: "clock", tint: .secondary)
         }
     }
@@ -162,7 +162,7 @@ struct ReminderEditor: View {
     @State private var boxImage: UIImage?
     @StateObject private var recorder = VoiceRecorder()
 
-    /// «Quitar foto»: removed in the store; saveReminder then keeps the store's state.
+    /// «Tirar foto»: removed in the store; saveReminder then keeps the store's state.
     private func removeBoxPhoto() {
         if store.reminders.contains(where: { $0.id == reminder.id }) { store.removePhoto(.reminders, rowId: reminder.id) }
         boxItem = nil
@@ -182,7 +182,7 @@ struct ReminderEditor: View {
                 }
 
                 Section {
-                    TextField("¿Qué tiene que tomar?", text: $title, axis: .vertical)
+                    TextField("O que tem de tomar?", text: $title, axis: .vertical)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack {
                             ForEach(suggestions, id: \.self) { s in
@@ -193,7 +193,7 @@ struct ReminderEditor: View {
                         }
                     }
                 } footer: {
-                    Text("Escríbelo como se lo dirías tú: «la pastilla pequeña de la mañana». Su móvil se lo leerá en voz alta.")
+                    Text("Escreve-o como lho dirias: «o comprimido pequeno da manhã». O telemóvel lê-lho em voz alta.")
                 }
 
                 Section {
@@ -202,8 +202,8 @@ struct ReminderEditor: View {
                     }
                 } footer: {
                     Text(fasting
-                         ? "Su móvil le dirá «HOY NO DESAYUNES» todas las mañanas mientras este aviso exista. Quítalo después del análisis."
-                         : "Para análisis: su móvil le dirá «No desayunes».")
+                         ? "O telemóvel dir-lhe-á «HOJE NÃO COMA NADA» todas as manhãs enquanto este aviso existir. Tira-o depois das análises."
+                         : "Para análises: o telemóvel dir-lhe-á «Não coma nada».")
                 }
 
                 Section {
@@ -236,7 +236,7 @@ struct ReminderEditor: View {
 
                 if !isNew {
                     Section {
-                        Button("Quitar este aviso", role: .destructive) { confirmDelete = true }
+                        Button("Tirar este aviso", role: .destructive) { confirmDelete = true }
                     }
                 }
             }
@@ -262,8 +262,8 @@ struct ReminderEditor: View {
                     .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
-            .confirmationDialog("¿Quitar el aviso de las \(reminder.timeHm)?", isPresented: $confirmDelete, titleVisibility: .visible) {
-                Button("Quitar", role: .destructive) {
+            .confirmationDialog("Tirar o aviso das \(reminder.timeHm)?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("Tirar", role: .destructive) {
                     recorder.discard()
                     store.deleteReminders([reminder.id])
                     dismiss()
@@ -317,8 +317,8 @@ struct VoiceRecorderRow: View {
     }
 
     private var label: String {
-        if recorder.isRecording { return "Grabando… toca para parar" }
-        return recorder.recordedURL == nil ? "Grabar el aviso con tu voz" : "Volver a grabar"
+        if recorder.isRecording { return "A gravar… toca para parar" }
+        return recorder.recordedURL == nil ? "Gravar o aviso com a tua voz" : "Voltar a gravar"
     }
 }
 

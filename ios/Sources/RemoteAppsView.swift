@@ -1,20 +1,20 @@
 import SwiftUI
 
-/// The grandparent's apps (elder_apps) with per-app actions, the "Añadir" forms and the
+/// The grandparent's apps (elder_apps) with per-app actions, the "Adicionar" forms and the
 /// last orders (docs/REMOTE_ORDERS.md).
 struct RemoteAppsView: View {
     @EnvironmentObject var remote: RemoteStore
     @EnvironmentObject var store: FamilyStore
     @State private var selected: RemoteApp?
     @State private var showWebForm = false
-    /// The app whose home button text is being written («Poner botón en su inicio»).
+    /// The app whose home button text is being written («Pôr botão no início»).
     @State private var labelFor: RemoteApp?
 
     var body: some View {
         List {
             if remote.isDemo {
                 Section {
-                    Label("Ejemplo: así verás las apps de su móvil cuando conectes la nube.", systemImage: "info.circle")
+                    Label("Exemplo: é assim que vais ver as apps do telemóvel quando ligares a nuvem.", systemImage: "info.circle")
                         .font(.footnote)
                         .foregroundStyle(.orange)
                 }
@@ -27,9 +27,9 @@ struct RemoteAppsView: View {
             RemoteOrdersSection()
             if remote.isPaired && !remote.isDemo {
                 Section {
-                    Button("Desvincular este iPhone", role: .destructive) { remote.unpair() }
+                    Button("Desligar este iPhone", role: .destructive) { remote.unpair() }
                 } footer: {
-                    Text("Para volver a mandar órdenes tendrás que escribir otra vez el código de su móvil.")
+                    Text("Para voltares a mandar ordens, tens de escrever outra vez o código do telemóvel.")
                 }
             }
         }
@@ -37,7 +37,7 @@ struct RemoteAppsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await remote.reload() }
         .task {
-            // Own load: the row's task in Su móvil is cancelled as soon as this screen is pushed.
+            // Own load: the row's task in O telemóvel is cancelled as soon as this screen is pushed.
             remote.attach(store)
             await remote.reload()
             await remote.pollOrders()
@@ -79,12 +79,12 @@ struct RemoteAppsView: View {
                 Label(error, systemImage: "exclamationmark.icloud").font(.footnote).foregroundStyle(Brand.danger)
             }
         } footer: {
-            Text("Tu familiar no tiene que hacer nada: su móvil recoge las órdenes solo y te dice aquí cómo fue.")
+            Text("O teu familiar não tem de fazer nada: o telemóvel apanha as ordens sozinho e diz-te aqui como correu.")
         }
     }
 
     private var addSection: some View {
-        Section("Añadir") {
+        Section("Adicionar") {
             addRow("Botón con enlace web", symbol: "link.circle.fill", id: "web") { showWebForm = true }
         }
     }
@@ -93,18 +93,18 @@ struct RemoteAppsView: View {
         let onHome = remote.apps.filter(\.onHome)
         let others = remote.apps.filter { !$0.onHome }
         if !onHome.isEmpty {
-            Section("Con botón en su inicio") { ForEach(onHome) { appRow($0) } }
+            Section("Com botão no início") { ForEach(onHome) { appRow($0) } }
         }
         Section {
             if others.isEmpty && onHome.isEmpty {
-                Text(remote.isLoading ? "Cargando…" : "Su móvil aún no ha enviado sus apps. Pulsa «Actualizar lista».")
+                Text(remote.isLoading ? "Cargando…" : "O telemóvel ainda não enviou as aplicações. Carrega em «Atualizar lista».")
                     .foregroundStyle(.secondary)
             }
             ForEach(others) { appRow($0) }
         } header: {
             Text("Otras apps")
         } footer: {
-            Text("Toca una app para abrírsela, ponerle botón u ocultarla.")
+            Text("Toca numa app para lha abrires, lhe pôr botão ou a esconderes.")
         }
     }
 
@@ -148,15 +148,15 @@ struct RemoteAppsView: View {
 
     @ViewBuilder private func actionButtons(_ app: RemoteApp) -> some View {
         if app.isWeb {
-            Button("Quitar botón", role: .destructive) { send(.removeButton, app.itemId) }
+            Button("Tirar botão", role: .destructive) { send(.removeButton, app.itemId) }
         } else {
-            if !app.hidden { Button("Abrir ahora en su móvil") { send(.openApp, app.packageName) } }
+            if !app.hidden { Button("Abrir agora no telemóvel") { send(.openApp, app.packageName) } }
             if app.onHome {
-                Button("Quitar botón de su inicio") { send(.removeButton, app.itemId) }
+                Button("Tirar botão do início") { send(.removeButton, app.itemId) }
             } else if !app.hidden {
                 // The text first: her pill fits 10 letters, and a cut name («CALCULADOR») must not
                 // reach her screen without the family seeing it.
-                Button("Poner botón en su inicio") { labelFor = app }
+                Button("Pôr botão no início") { labelFor = app }
             }
             if app.hidden {
                 Button("Mostrar") { send(.showApp, app.packageName) }
@@ -176,7 +176,7 @@ struct RemoteAppsView: View {
     }
 }
 
-/// «Poner botón en su inicio»: the button text, editable before the order is sent.
+/// «Pôr botão no início»: the button text, editable before the order is sent.
 private struct RemoteButtonLabelView: View {
     @EnvironmentObject var remote: RemoteStore
     @Environment(\.dismiss) private var dismiss
@@ -199,7 +199,7 @@ private struct RemoteButtonLabelView: View {
                     }
                     .accessibilityIdentifier("remote.buttonLabel")
             } footer: {
-                Text("Así se leerá en su pantalla de inicio. Caben \(RemoteRules.maxButtonLabel) letras, sin emojis.")
+                Text("É assim que se lê no ecrã inicial. Cabem \(RemoteRules.maxButtonLabel) letras, sem emojis.")
             }
         }
         .navigationTitle("Botón de \(app.displayName)")
@@ -207,7 +207,7 @@ private struct RemoteButtonLabelView: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Poner") {
+                Button("Pôr") {
                     Task {
                         if await remote.send(.addButton, target: app.packageName, label: RemoteRules.buttonLabel(label)) { dismiss() }
                     }

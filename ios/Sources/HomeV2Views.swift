@@ -11,7 +11,7 @@ struct HomeTileLook: Identifiable {
 
     @MainActor static func of(_ key: String, store: FamilyStore, elderId: String) -> HomeTileLook {
         switch key {
-        case HomeOrder.phone: return HomeTileLook(id: key, label: "LLAMAR", symbol: "phone.fill", art: "nb_tile_phone", color: Brand.callGreen)
+        case HomeOrder.phone: return HomeTileLook(id: key, label: "LIGAR", symbol: "phone.fill", art: "nb_tile_phone", color: Brand.callGreen)
         case HomeOrder.ask: return HomeTileLook(id: key, label: "PREGUNTAR", symbol: "mic.fill", art: "nb_tile_ask", color: Brand.askGold)
         case HomeOrder.photos: return HomeTileLook(id: key, label: "FOTOS", symbol: "photo.fill", art: "nb_tile_photos", color: Brand.photosBlue)
         case HomeOrder.camera: return HomeTileLook(id: key, label: "CÁMARA", symbol: "camera.fill", art: "nb_tile_camera", color: Brand.cameraSlate)
@@ -29,7 +29,7 @@ struct HomeTileLook: Identifiable {
     }
 }
 
-/// «Su móvil»: which buttons she has, URGENCIA and who it calls, their order and the demo
+/// «O telemóvel»: which buttons she has, URGENCIA and who it calls, their order and the demo
 /// profile switch (spec §6.1, §6.3, D15). Used inside PhoneTab's Form.
 struct HomeButtonsSections: View {
     @EnvironmentObject var store: FamilyStore
@@ -56,11 +56,11 @@ struct HomeButtonsSections: View {
                 }
             }
         } header: {
-            Text("Botones de su pantalla")
+            Text("Botões do ecrã")
         } footer: {
             Text(settings == nil
-                 ? "Llamar, Preguntar, Fotos y Cámara están siempre. WhatsApp viene puesto en su móvil y sale encendido."
-                 : "Llamar, Preguntar, Fotos, Cámara y Lupa están siempre. WhatsApp sale encendido. Urgencia cuenta 3 segundos y llama a quien elijas (si no eliges, a la cara 1).")
+                 ? "Ligar, Perguntar, Fotos e Câmara estão sempre. O WhatsApp vem posto no telemóvel e aparece ligado."
+                 : "Ligar, Perguntar, Fotos, Câmara e Lupa estão sempre. O WhatsApp aparece ligado. Urgência conta 3 segundos e liga a quem escolheres (se não escolheres, à cara 1).")
         }
 
         if let settings {
@@ -73,23 +73,23 @@ struct HomeButtonsSections: View {
                     Button {
                         store.setTileOrder([])
                     } label: {
-                        Label("Volver al orden de siempre", systemImage: "arrow.counterclockwise")
+                        Label("Voltar à ordem de sempre", systemImage: "arrow.counterclockwise")
                     }
                 }
             } header: {
                 Text("Orden de los botones")
             } footer: {
-                Text("Su pantalla enseña 6 botones. Si tiene más, el sexto es MÁS COSAS y los demás van dentro. Caben \(HomeOrder.maxTiles) en total. Los nombres largos se cortan a \(FamilyLabels.max) letras.")
+                Text("O ecrã mostra 6 botões. Se tiver mais, o sexto é MAIS COISAS e os outros vão lá dentro. Cabem \(HomeOrder.maxTiles) no total. Os nomes compridos são cortados em \(FamilyLabels.max) letras.")
             }
 
             Section {
                 Toggle(isOn: Binding(get: { settings.isDemo }, set: { store.setDemoProfile($0) })) {
-                    Label("Perfil de demostración", systemImage: "person.crop.rectangle")
+                    Label("Perfil de demonstração", systemImage: "person.crop.rectangle")
                 }
             } header: {
-                Text("Demostración")
+                Text("Demonstração")
             } footer: {
-                Text("Márcalo solo en un perfil inventado, con contactos y fotos de ejemplo, para enseñar la app o grabar un vídeo. Nunca en el móvil de una persona real.")
+                Text("Marca-o apenas num perfil inventado, com contactos e fotos de exemplo, para mostrar a app ou gravar um vídeo. Nunca no telemóvel de uma pessoa real.")
             }
         }
     }
@@ -148,7 +148,7 @@ struct TileThumb: View {
     }
 }
 
-/// «Urgencia llama a»: face 1 by default, or one of her approved contacts with a number. Never
+/// «Urgência liga a»: face 1 by default, or one of her approved contacts with a number. Never
 /// 112, 061 or 091: URGENCIA dials after a 3-second countdown, and an emergency call needs its
 /// own tap (spec §6.6).
 private struct UrgentContactPicker: View {
@@ -168,13 +168,13 @@ private struct UrgentContactPicker: View {
                 Text("\(FamilyLabels.forDisplay(c.name)) · \(c.phone)").tag(c.id)
             }
         } label: {
-            Label("Urgencia llama a", systemImage: "phone.fill")
+            Label("Urgência liga a", systemImage: "phone.fill")
         }
     }
 }
 
 /// Estado card «Avisos que ya no ve» (spec D27): missed calls and messages that left her screens
-/// in the last 7 days. Each row says who and when («Mensaje de Pilar · ayer 10:32»), never the
+/// in the last 7 days. Each row says who and when («Mensagem da Maria · ontem 10:32»), never the
 /// text: the cloud does not keep it. Tap a contact's row to call them from this iPhone; anyone
 /// else is only «número desconocido», with no number to call.
 struct ExpiredNoticesCard: View {
@@ -186,7 +186,7 @@ struct ExpiredNoticesCard: View {
         if let notices = store.expiredNotices[elder.id] {
             Card {
                 CardHeader(title: "Avisos que ya no ve",
-                           subtitle: "Llamadas perdidas y mensajes que ya se quitaron de su pantalla (últimos 7 días).",
+                           subtitle: "Chamadas perdidas e mensagens que já saíram do ecrã (últimos 7 dias).",
                            systemImage: "bell.fill", tint: .orange)
                 if notices.isEmpty {
                     Text("Ninguno en los últimos 7 días.").font(.footnote).foregroundStyle(.secondary)
@@ -216,12 +216,12 @@ struct ExpiredNoticesCard: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        // Not .disabled for a hidden number: that would also switch off «Quitar de la lista».
+        // Not .disabled for a hidden number: that would also switch off «Tirar da lista».
         .contextMenu {
             Button(role: .destructive) {
                 store.deleteExpiredNotice(n, elderId: elder.id)
             } label: {
-                Label("Quitar de la lista", systemImage: "trash")
+                Label("Tirar da lista", systemImage: "trash")
             }
         }
     }

@@ -235,7 +235,7 @@ struct AddButton: View {
 // MARK: - Formatting helpers
 
 enum Fmt {
-    static let es = Locale(identifier: "es_ES")
+    static let es = Locale(identifier: "pt_PT")
 
     static func batterySymbol(_ percent: Int, charging: Bool) -> String {
         if charging { return "battery.100percent.bolt" }
@@ -264,7 +264,7 @@ enum Fmt {
 
     static func relative(_ date: Date) -> String {
         // Just now (or a clock a few seconds ahead): "dentro de 0 segundos" reads wrong.
-        if Date().timeIntervalSince(date) < 45 { return "ahora mismo" }
+        if Date().timeIntervalSince(date) < 45 { return "agora mesmo" }
         let f = RelativeDateTimeFormatter()
         f.locale = es
         f.unitsStyle = .full

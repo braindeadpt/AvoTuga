@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Status line and buttons under a face (contact editor) or a medicine box photo (medicine
-/// editor): where the photo is, «Mandarla a su móvil», «Reintentar» and «Quitar foto».
+/// editor): where the photo is, «Enviá-la para o telemóvel», «Reintentar» and «Tirar foto».
 struct PhotoStatusView: View {
     @EnvironmentObject var store: FamilyStore
     @ObservedObject private var outbox = PhotoOutbox.shared

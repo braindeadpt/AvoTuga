@@ -52,7 +52,7 @@ struct RemotePairingSection: View {
                 .textInputAutocapitalization(.characters)
                 .autocorrectionDisabled()
                 .accessibilityIdentifier("remote.pairing.code")
-            Button("Vincular") {
+            Button("Ligar") {
                 invalid = !remote.pair(code)
                 guard !invalid else { return }
                 code = ""
@@ -62,14 +62,14 @@ struct RemotePairingSection: View {
             .disabled(code.isEmpty)
             .accessibilityIdentifier("remote.pairing.save")
             if invalid {
-                Text("Ese código no es válido. Son 16 letras y números, como sale en su móvil.")
+                Text("Esse código não é válido. São 16 letras e números, como aparece no telemóvel.")
                     .font(.footnote)
                     .foregroundStyle(Brand.danger)
             }
         } header: {
-            Text("Vincular con su móvil")
+            Text("Ligar ao telemóvel")
         } footer: {
-            Text("En su móvil, mantén pulsada 4 segundos la fecha de arriba a la derecha para abrir la pantalla FAMILIA y toca «Vincular la app de la familia». Escribe aquí el código que sale. Así su móvil solo obedece a tu familia.")
+            Text("No telemóvel, mantém premida 4 segundos a data de cima à direita para abrir o ecrã FAMÍLIA e toca em «Ligar a app da família». Escreve aqui o código que aparece. Assim o telemóvel só obedece à tua família.")
         }
     }
 }

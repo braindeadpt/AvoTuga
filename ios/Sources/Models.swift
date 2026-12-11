@@ -75,9 +75,9 @@ struct ElderAlert: Identifiable, Equatable {
 
     var title: String {
         switch kind {
-        case "caida": return "Dice que se ha caído"
+        case "caida": return "Diz que caiu"
         case "salud": return "Dice que no se encuentra bien"
-        case "perdido": return "Dice que está perdido"
+        case "perdido": return "Diz que está perdido"
         case "estafa": return "Posible intento de estafa"
         default: return "Aviso del asistente"
         }
@@ -314,7 +314,7 @@ final class FamilyStore: ObservableObject {
             if let i = elders.firstIndex(where: { $0.id == elderId }), elders[i].homeV2?.urgentContactId == id {
                 elders[i].homeV2?.urgentContactId = nil
             }
-            showToast("La persona elegida para Urgencia ya no está en sus contactos. Urgencia llamará a la cara 1.",
+            showToast("A pessoa escolhida para Urgência já não está nos contactos. Urgência ligará à cara 1.",
                       kind: .warning)
             return nil
         }
@@ -332,7 +332,7 @@ final class FamilyStore: ObservableObject {
         Task {
             let outcome = await send("PATCH", "elders?id=eq.\(id)",
                                      body: ["doctor_window_until": Self.iso.string(from: until)], mustMatch: true)
-            report(outcome, what: "Ventana para el médico abierta hasta las \(Fmt.hourMinute(until))", elder: name)
+            report(outcome, what: "Janela para o médico aberta até às \(Fmt.hourMinute(until))", elder: name)
         }
     }
 
@@ -381,7 +381,7 @@ final class FamilyStore: ObservableObject {
         c.isSample = false
         if let i = contacts.firstIndex(where: { $0.id == c.id }) {
             // The photo state belongs to the store: the editor's copy may be older than a send,
-            // an adoption or «Quitar foto» that happened while it was open.
+            // an adoption or «Tirar foto» that happened while it was open.
             c.photoObject = contacts[i].photoObject
             c.hasPhoto = contacts[i].hasPhoto
         }
@@ -415,7 +415,7 @@ final class FamilyStore: ObservableObject {
         deleteRemote("elder_contacts", rows: removed.filter { !$0.isSample }.map(\.id),
                      what: removed.count == 1 ? "Contacto «\(removed[0].name)» quitado" : "Contactos quitados",
                      elder: name(of: elderId),
-                     lastOneWarning: lastOne ? "Su móvil conservará sus contactos hasta que añadas otro." : nil)
+                     lastOneWarning: lastOne ? "O telemóvel conservará os contactos até adicionares outro." : nil)
     }
 
     func moveContacts(elderId: String, from: IndexSet, to: Int) {
@@ -502,7 +502,7 @@ final class FamilyStore: ObservableObject {
         deleteRemote("elder_reminders", rows: removed.filter { !$0.isSample }.map(\.id),
                      what: removed.count == 1 ? "Aviso de las \(removed[0].timeHm) quitado" : "Avisos quitados",
                      elder: name(of: elderId),
-                     lastOneWarning: lastOne ? "Ojo: su móvil seguirá avisando hasta que añadas otra medicina." : nil)
+                     lastOneWarning: lastOne ? "Atenção: o telemóvel continuará a avisar até adicionares outro remédio." : nil)
     }
 
     func voiceURL(for reminder: ElderReminder) -> URL? {
@@ -616,7 +616,7 @@ final class FamilyStore: ObservableObject {
                           : reminders.first { $0.id == rowId }?.hasBoxPhoto ?? false
     }
 
-    /// The bytes of a face or box kept on this iPhone, for «Mandarla a su móvil».
+    /// The bytes of a face or box kept on this iPhone, for «Enviá-la para o telemóvel».
     func localPhotoData(_ kind: PhotoKind, rowId: String) -> Data? {
         guard hasLocalPhoto(kind, rowId: rowId) else { return nil }
         return try? Data(contentsOf: Self.fileURL("\(Self.photoKey(kind, rowId)).jpg"))
@@ -671,7 +671,7 @@ final class FamilyStore: ObservableObject {
         setPhotoState(kind, rowId: rowId, has: false, path: nil)
     }
 
-    /// «Quitar foto»: gone here at once, then from her phone through the outbox.
+    /// «Tirar foto»: gone here at once, then from her phone through the outbox.
     func removePhoto(_ kind: PhotoKind, rowId: String) {
         let old = photoObject(kind, rowId: rowId)
         let elderId = kind == .contacts ? contacts.first { $0.id == rowId }?.elderId
@@ -703,9 +703,9 @@ final class FamilyStore: ObservableObject {
     private func report(_ outcome: SyncOutcome, what: String, elder: String) {
         switch outcome {
         case .local:
-            showToast("\(what) en este iPhone. Aún no llega al móvil de \(elder): falta conectar la nube.", kind: .info)
+            showToast("\(what) neste iPhone. Ainda não chega ao telemóvel de \(elder): falta ligar a nuvem.", kind: .info)
         case .sent:
-            showToast("\(what). Enviado al móvil de \(elder) (al instante si tiene la pantalla encendida).", kind: .success)
+            showToast("\(what). Enviado para o telemóvel de \(elder) (de imediato se tiver o ecrã ligado).", kind: .success)
         case .failed(let why):
             showToast("\(what) en este iPhone, pero la nube no lo aceptó: \(why)", kind: .warning)
         }
@@ -756,7 +756,7 @@ final class FamilyStore: ObservableObject {
         if failures > 0 {
             showToast("Conectado, pero \(failures) cosas no se pudieron subir. Revisa las reglas de acceso de Supabase.", kind: .warning)
         } else {
-            showToast("Conectado. Se quitaron los datos de ejemplo y se subió lo que añadiste.", kind: .success)
+            showToast("Ligado. Os dados de exemplo foram tirados e o que adicionaste foi enviado.", kind: .success)
         }
     }
 
@@ -769,7 +769,7 @@ final class FamilyStore: ObservableObject {
         } else if status == 401 || status == 403 {
             cloud = .failed("la clave no es válida (HTTP \(status)).")
         } else if status == 404 {
-            cloud = .failed("no existe la tabla «elders»: falta aplicar la migración.")
+            cloud = .failed("não existe a tabela «elders»: falta aplicar a migração.")
         } else if !(200..<300).contains(status) {
             cloud = .failed("HTTP \(status).")
         } else if Self.rows(data).isEmpty {
@@ -807,7 +807,7 @@ final class FamilyStore: ObservableObject {
             if let lat = row["latitude"] as? Double, let lon = row["longitude"] as? Double {
                 elders[i].latitude = lat
                 elders[i].longitude = lon
-                elders[i].locationName = "Última posición de su móvil"
+                elders[i].locationName = "Última posição do telemóvel"
                 elders[i].hasLiveLocation = true
             } else {
                 // The phone clears its position when it has none from the last 30 minutes.
@@ -935,7 +935,7 @@ final class FamilyStore: ObservableObject {
         if status == 401 || status == 403 { return .failed("sin permiso (HTTP \(status)).") }
         guard (200..<300).contains(status) else { return .failed("HTTP \(status).") }
         if mustMatch && Self.rows(data).isEmpty {
-            return .failed("la nube no encontró a esta persona (¿reglas de acceso?).")
+            return .failed("a nuvem não encontrou esta pessoa (regras de acesso?).")
         }
         return .sent
     }
@@ -943,7 +943,7 @@ final class FamilyStore: ObservableObject {
     func rawRequest(_ method: String, _ path: String, body: [String: Any]?,
                             prefer: String? = nil) async -> (Data?, Int, String?) {
         guard let url = URL(string: "\(supabaseUrl)/rest/v1/\(path)") else {
-            return (nil, 0, "la dirección de la nube no es válida.")
+            return (nil, 0, "o endereço da nuvem não é válido.")
         }
         var req = URLRequest(url: url, timeoutInterval: 15)
         req.httpMethod = method
@@ -1060,7 +1060,7 @@ enum Seed {
             telemetryUpdatedAt: nil, telemetryIsSample: true
         ),
         ElderProfile(
-            id: "paco", name: "Paco", age: 81, phone: "", deviceName: "",
+            id: "francisco", name: "Francisco", age: 81, phone: "", deviceName: "",
             secretFamilyWord: "",
             showRadioTile: true, showBankTile: false, showWhatsappTile: true,
             autoSpeakerphone: true, blockUnknownCallers: true, doctorWindowUntil: nil,
@@ -1069,7 +1069,7 @@ enum Seed {
             telemetryUpdatedAt: nil, telemetryIsSample: true
         ),
         ElderProfile(
-            id: "manolo", name: "Manolo", age: 83, phone: "", deviceName: "Móvil de ejemplo",
+            id: "manuel", name: "Manuel", age: 83, phone: "", deviceName: "Telemóvel de exemplo",
             secretFamilyWord: "",
             showRadioTile: true, showBankTile: false, showWhatsappTile: true,
             autoSpeakerphone: true, blockUnknownCallers: true, doctorWindowUntil: nil,
@@ -1078,7 +1078,7 @@ enum Seed {
             telemetryUpdatedAt: nil, telemetryIsSample: true
         ),
         ElderProfile(
-            id: "pilar", name: "Pilar", age: 80, phone: "", deviceName: "",
+            id: "maria", name: "Maria", age: 80, phone: "", deviceName: "",
             secretFamilyWord: "",
             showRadioTile: true, showBankTile: false, showWhatsappTile: true,
             autoSpeakerphone: true, blockUnknownCallers: true, doctorWindowUntil: nil,

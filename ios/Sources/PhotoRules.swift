@@ -479,11 +479,11 @@ extension PhotoRules {
     static func failureReason(_ error: String) -> String {
         switch error {
         case StorageResult.refused.rawValue, StorageResult.alreadyThere.rawValue, "full":
-            return "su espacio de fotos está lleno"
+            return "o espaço de fotos está cheio"
         case StorageResult.tooBig.rawValue: return "la foto es demasiado grande"
         case StorageResult.badKey.rawValue: return "la clave de la nube no es válida"
         case StorageResult.offline.rawValue: return "no hay conexión"
-        default: return "la nube todavía no está preparada para fotos"
+        default: return "a nuvem ainda não está preparada para fotos"
         }
     }
 

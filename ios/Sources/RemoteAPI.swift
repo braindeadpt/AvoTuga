@@ -88,7 +88,7 @@ enum RemoteAPI {
     static func request(_ cloud: RemoteCloud, _ method: String, _ path: String,
                         json: Any?, prefer: String?) async -> Response {
         guard let url = URL(string: "\(cloud.url)/\(path)") else {
-            return Response(data: nil, status: 0, error: "dirección no válida")
+            return Response(data: nil, status: 0, error: "endereço inválido")
         }
         var req = URLRequest(url: url, timeoutInterval: timeout)
         req.httpMethod = method

@@ -22,8 +22,8 @@ struct RemoteKind: RawRepresentable, Hashable, Codable {
         case .hideApp: return "Ocultar"
         case .showApp: return "Mostrar"
         case .openApp: return "Abrir"
-        case .addButton: return "Poner botón"
-        case .removeButton: return "Quitar botón"
+        case .addButton: return "Pôr botão"
+        case .removeButton: return "Tirar botão"
         case .refreshApps: return "Actualizar lista"
         default: break
         }
@@ -89,11 +89,11 @@ struct RemoteCommand: Identifiable, Equatable {
 
     var statusText: String {
         switch status {
-        case "pending": return "Esperando a su móvil"
-        case "running": return "Su móvil lo está haciendo"
+        case "pending": return "À espera do telemóvel"
+        case "running": return "O telemóvel está a fazê-lo"
         case "done": return "Hecho"
         case "failed": return "No se pudo"
-        case "rejected": return "Su móvil no lo aceptó"
+        case "rejected": return "O telemóvel não o aceitou"
         case "cancelled": return "Cancelada"
         default: return status
         }

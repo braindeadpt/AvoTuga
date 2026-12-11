@@ -18,7 +18,7 @@ final class PhotoOutbox: ObservableObject {
     @Published private(set) var preparing: [String: Int] = [:]
     /// The cloud has no photo table or bucket yet (011 not applied).
     @Published private(set) var cloudNotReady = false
-    /// Elders with an album photo landed and «Fotos enviadas a su móvil.» not said yet.
+    /// Elders with an album photo landed and «Fotos enviadas para o telemóvel.» not said yet.
     private var sentOwed: Set<String> = []
 
     struct AlbumState: Equatable {
@@ -166,7 +166,7 @@ final class PhotoOutbox: ObservableObject {
     }
 
     /// A face or box picked in an editor. Nothing is queued without a cloud: the photo then stays
-    /// on this iPhone until «Mandarla a su móvil».
+    /// on this iPhone until «Enviá-la para o telemóvel».
     func setPhoto(_ kind: PhotoKind, rowId: String, elderId: String, oldPath: String?, image: UIImage,
                   store: FamilyStore) {
         guard canQueue(store, elderId) else { return }
@@ -181,7 +181,7 @@ final class PhotoOutbox: ObservableObject {
         }
     }
 
-    /// «Mandarla a su móvil» for a photo kept only on this iPhone, re-encoded from its local file.
+    /// «Enviá-la para o telemóvel» for a photo kept only on this iPhone, re-encoded from its local file.
     func sendLocal(_ kind: PhotoKind, rowId: String, elderId: String, store: FamilyStore) {
         guard canQueue(store, elderId), let data = store.localPhotoData(kind, rowId: rowId) else { return }
         self.store = store
@@ -194,7 +194,7 @@ final class PhotoOutbox: ObservableObject {
         }
     }
 
-    /// «Mandarlas a su móvil» on the Estado card.
+    /// «Enviá-las para o telemóvel» on the Estado card.
     func sendLocalOnly(_ elderId: String, store: FamilyStore) {
         for (kind, rowId) in localOnly(elderId, store: store) {
             sendLocal(kind, rowId: rowId, elderId: elderId, store: store)
@@ -218,7 +218,7 @@ final class PhotoOutbox: ObservableObject {
         }
     }
 
-    /// «Quitar foto»: unlink in the cloud, then delete the old file.
+    /// «Tirar foto»: unlink in the cloud, then delete the old file.
     func clearPhoto(_ kind: PhotoKind, rowId: String, elderId: String, oldPath: String?, store: FamilyStore) {
         guard canQueue(store, elderId) else { return }
         self.store = store
@@ -301,7 +301,7 @@ final class PhotoOutbox: ObservableObject {
 
     // MARK: Album
 
-    /// «Mandar fotos»: each picked photo is encoded in turn and queued.
+    /// «Enviar fotos»: each picked photo is encoded in turn and queued.
     func sendAlbum(_ elderId: String, photos: [Data], store: FamilyStore) {
         guard canQueue(store, elderId), !photos.isEmpty else { return }
         self.store = store
@@ -515,7 +515,7 @@ final class PhotoOutbox: ObservableObject {
         announceSent()
     }
 
-    /// «Fotos enviadas a su móvil.» once, when an elder owed it has nothing left preparing or queued.
+    /// «Fotos enviadas para o telemóvel.» once, when an elder owed it has nothing left preparing or queued.
     /// A photo that lands while others of the same pick are still being prepared only owes it.
     private func announceSent() {
         let settled = sentOwed.filter { albumJobs($0).isEmpty && (preparing[$0] ?? 0) == 0 }

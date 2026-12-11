@@ -14,7 +14,7 @@ struct CloudSettingsView: View {
                 Section {
                     statusRow
                 } footer: {
-                    Text("La nube es el buzón entre este iPhone y los móviles de los abuelos: aquí dejas contactos, medicinas y ajustes, y su móvil los recoge cada \(FamilyStore.phoneSyncMinutes) minutos y deja su batería y ubicación.")
+                    Text("A nuvem é a caixa de correio entre este iPhone e os telemóveis dos avós: aqui deixas contactos, remédios e ajustes, e o telemóvel apanha-os a cada \(FamilyStore.phoneSyncMinutes) minutos e deixa a bateria e a localização.")
                 }
 
                 Section("Supabase") {
@@ -50,20 +50,20 @@ struct CloudSettingsView: View {
                 }
 
                 Section {
-                    Button("Volver a los datos de ejemplo", role: .destructive) { confirmReset = true }
+                    Button("Voltar aos dados de exemplo", role: .destructive) { confirmReset = true }
                 } footer: {
-                    Text("Borra de este iPhone los contactos, medicinas, fotos y lugares que hayas añadido en las pruebas.")
+                    Text("Apaga deste iPhone os contactos, remédios, fotos e lugares que tenhas adicionado nos testes.")
                 }
             }
-            .navigationTitle("Conexión con los móviles")
+            .navigationTitle("Ligação com os telemóveis")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Hecho") { dismiss() }
                 }
             }
-            .confirmationDialog("¿Borrar lo añadido en las pruebas?", isPresented: $confirmReset, titleVisibility: .visible) {
-                Button("Borrar y volver al ejemplo", role: .destructive) { store.resetToSample() }
+            .confirmationDialog("Apagar o que adicionaste nos testes?", isPresented: $confirmReset, titleVisibility: .visible) {
+                Button("Apagar e voltar ao exemplo", role: .destructive) { store.resetToSample() }
             }
             .onAppear {
                 url = store.supabaseUrl

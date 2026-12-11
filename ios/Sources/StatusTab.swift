@@ -100,7 +100,7 @@ struct DemoNotice: View {
         case .failed(let why):
             return "La nube no responde bien: \(why) Lo que cambies se guarda en este iPhone."
         default:
-            return "Batería, ubicación y medicinas son de ejemplo. Lo que cambies se guarda en este iPhone y llegará a los móviles cuando conectes la nube."
+            return "A bateria, a localização e os remédios são de exemplo. O que mudares fica guardado neste iPhone e chegará aos telemóveis quando ligares a nuvem."
         }
     }
 }
@@ -124,7 +124,7 @@ struct StatusHero: View {
             }
 
             if cloudOK && !live {
-                Label("Su móvil todavía no ha enviado datos. Cuando lo haga verás aquí su batería, si se ha levantado y dónde está.", systemImage: "hourglass")
+                Label("O telemóvel ainda não enviou dados. Quando o fizer, vês aqui a bateria, se já se levantou e onde está.", systemImage: "hourglass")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
@@ -138,12 +138,12 @@ struct StatusHero: View {
                 StatTile(
                     systemImage: elder.morningCheckinDone ? "sun.max.fill" : "moon.zzz.fill",
                     value: elder.morningCheckinDone ? "Despierto" : "Aún no",
-                    caption: "Hoy",
+                    caption: "Hoje",
                     tint: elder.morningCheckinDone ? Brand.callGreen : .orange
                 )
                 StatTile(
                     systemImage: elder.inQuietMode ? "bell.slash.fill" : "bell.and.waves.left.and.right.fill",
-                    value: elder.inQuietMode ? "Vibración" : "Suena",
+                    value: elder.inQuietMode ? "Vibração" : "Suena",
                     caption: "Timbre",
                     tint: elder.inQuietMode ? Brand.quiet : Brand.photosBlue
                 )
@@ -157,12 +157,12 @@ struct StatusHero: View {
     }
 
     private var subtitle: String {
-        elder.deviceName.isEmpty ? "\(elder.age) años" : "\(elder.age) años · \(elder.deviceName)"
+        elder.deviceName.isEmpty ? "\(elder.age) anos" : "\(elder.age) anos · \(elder.deviceName)"
     }
 
     private var freshness: String {
         if !live { return "Datos de ejemplo" }
-        guard let at = elder.telemetryUpdatedAt else { return "Recibido de su móvil" }
+        guard let at = elder.telemetryUpdatedAt else { return "Recebido do telemóvel" }
         return "Actualizado \(Fmt.relative(at))"
     }
 }
@@ -183,18 +183,18 @@ struct LocationCard: View {
             // Connected (or connecting) but no recent position from the phone: never show the
             // sample pin, which would look like where they really are.
             Card {
-                CardHeader(title: "Ubicación",
+                CardHeader(title: "Localização",
                            subtitle: elder.telemetryIsSample
-                               ? "Su móvil todavía no ha enviado dónde está. Saldrá aquí en cuanto se conecte y tenga posición."
-                               : "Su móvil no ha enviado su posición en la última media hora. Saldrá aquí en cuanto la tenga (unos minutos con wifi o GPS y la ubicación encendida).",
+                               ? "O telemóvel ainda não enviou onde está. Aparece aqui assim que se ligar e tiver posição."
+                               : "O telemóvel não enviou a posição na última meia hora. Aparece aqui assim que a tiver (uns minutos com wifi ou GPS e a localização ligada).",
                            systemImage: "location.slash", tint: .secondary)
             }
         }
     }
 
     private var caption: String {
-        guard elder.hasLiveLocation == true else { return "Ubicación de ejemplo" }
-        return cloudAnswering ? "Posición que envió su móvil" : "Última posición que envió su móvil"
+        guard elder.hasLiveLocation == true else { return "Localização de ejemplo" }
+        return cloudAnswering ? "Posição que o telemóvel enviou" : "Última posição que o telemóvel enviou"
     }
 
     private var map: some View {
@@ -258,7 +258,7 @@ struct CallCard: View {
                 let digits = elder.phone.filter { $0.isNumber || $0 == "+" }
                 if let url = URL(string: "tel:\(digits)") { openURL(url) }
             } label: {
-                Label("Llamar a \(elder.name)", systemImage: "phone.fill")
+                Label("Ligar a \(elder.name)", systemImage: "phone.fill")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
@@ -268,7 +268,7 @@ struct CallCard: View {
             .disabled(elder.phone.isEmpty)
 
             if elder.phone.isEmpty {
-                Text("Añade su número en «Su móvil» para llamarle desde aquí.")
+                Text("Adiciona o número em «O telemóvel» para lhe ligares daqui.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -286,13 +286,13 @@ struct QuietPlacesCard: View {
         Card {
             CardHeader(
                 title: "Lugares en silencio",
-                subtitle: "Al llegar, su móvil pasa a vibración. Al salir vuelve a sonar al máximo.",
+                subtitle: "Ao chegar, o telemóvel passa a vibração. Ao sair, volta a tocar no máximo.",
                 systemImage: "bell.slash.fill",
                 tint: Brand.quiet
             )
 
             if zones.isEmpty {
-                Text("Ningún lugar todavía. Por ejemplo, su iglesia o su centro de salud.")
+                Text("Nenhum lugar ainda. Por exemplo, a igreja ou o centro de saúde.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -312,7 +312,7 @@ struct QuietPlacesCard: View {
                     }
                     Spacer()
                     Menu {
-                        Button("Quitar este lugar", systemImage: "trash", role: .destructive) {
+                        Button("Tirar este lugar", systemImage: "trash", role: .destructive) {
                             withAnimation { store.deleteGeofence(z) }
                         }
                     } label: {
@@ -327,7 +327,7 @@ struct QuietPlacesCard: View {
             Button {
                 adding = true
             } label: {
-                Label("Añadir un lugar", systemImage: "plus.circle.fill")
+                Label("Adicionar un lugar", systemImage: "plus.circle.fill")
                     .font(.subheadline.weight(.semibold))
             }
             .tint(Brand.quiet)
@@ -383,11 +383,11 @@ struct AddPlaceSheet: View {
                         Slider(value: $radius, in: 40...300, step: 10)
                     }
                 } header: {
-                    Text("Toca el mapa donde está el sitio")
+                    Text("Toca no mapa onde fica o sítio")
                 } footer: {
                     Text(pin == nil
-                         ? "Aleja o acerca el mapa con dos dedos y toca encima del edificio."
-                         : "No pongas el círculo encima de su casa: allí el móvil dejaría de sonar.")
+                         ? "Afasta ou aproxima o mapa com dois dedos e toca em cima do edifício."
+                         : "Não ponhas o círculo em cima da casa: aí o telemóvel deixaria de tocar.")
                 }
             }
             .navigationTitle("Nuevo lugar")

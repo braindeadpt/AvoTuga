@@ -207,10 +207,10 @@ struct ExpiredNotice: Identifiable, Equatable {
     }
 
     var title: String {
-        isCall ? "Llamada perdida de \(who)" + (count > 1 ? " (\(count) veces)" : "") : "Mensaje de \(who)"
+        isCall ? "Chamada perdida de \(who)" + (count > 1 ? " (\(count) vezes)" : "") : "Mensagem de \(who)"
     }
 
-    /// «Mensaje de Pilar · ayer 10:32», «Llamada perdida de Manolo · hoy 9:05».
+    /// «Mensagem da Maria · ontem 10:32», «Chamada perdida do Manuel · hoje 9:05».
     func line(now: Date = Date(), calendar: Calendar = .current) -> String {
         guard let at = happenedAt else { return title }
         return title + " · " + Self.when(at, now: now, calendar: calendar)
@@ -221,15 +221,15 @@ struct ExpiredNotice: Identifiable, Equatable {
         let time = formatter("H:mm", calendar).string(from: date)
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date),
                                            to: calendar.startOfDay(for: now)).day ?? 99
-        if days == 0 { return "hoy \(time)" }
-        if days == 1 { return "ayer \(time)" }
+        if days == 0 { return "hoje \(time)" }
+        if days == 1 { return "ontem \(time)" }
         let day = formatter("EEEE d MMM", calendar).string(from: date).replacingOccurrences(of: ".", with: "")
         return "\(day), \(time)"
     }
 
     private static func formatter(_ format: String, _ calendar: Calendar) -> DateFormatter {
         let f = DateFormatter()
-        f.locale = Locale(identifier: "es_ES")
+        f.locale = Locale(identifier: "pt_PT")
         f.calendar = calendar
         f.timeZone = calendar.timeZone
         f.dateFormat = format
@@ -360,7 +360,7 @@ extension FamilyStore {
         Task {
             let (_, status, error) = await rawRequest("DELETE", path, body: nil)
             if error != nil || !(200..<300).contains(status) {
-                showToast("No se pudo quitar el aviso.", kind: .warning)
+                showToast("Não foi possível tirar o aviso.", kind: .warning)
             }
         }
     }

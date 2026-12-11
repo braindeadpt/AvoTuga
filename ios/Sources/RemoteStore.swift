@@ -80,7 +80,7 @@ final class RemoteStore: ObservableObject {
     func pair(_ raw: String) -> Bool {
         guard RemotePairing.save(raw, for: elderId) else { return false }
         isPaired = true
-        family?.showToast("Vinculado con el móvil de \(elderName).", kind: .success)
+        family?.showToast("Ligado ao telemóvel de \(elderName).", kind: .success)
         return true
     }
 
@@ -99,12 +99,12 @@ final class RemoteStore: ObservableObject {
             return false
         }
         guard let cloud else {
-            family?.showToast("Esto es un ejemplo. Conecta la nube para enviárselo a su móvil.", kind: .info)
+            family?.showToast("Isto é um exemplo. Liga a nuvem para o enviares para o telemóvel.", kind: .info)
             return false
         }
         guard let code = RemotePairing.code(for: elderId) else {
             isPaired = false
-            family?.showToast("Primero vincula este iPhone con su móvil.", kind: .warning)
+            family?.showToast("Primeiro liga este iPhone ao telemóvel.", kind: .warning)
             return false
         }
         isSending = true
@@ -112,11 +112,11 @@ final class RemoteStore: ObservableObject {
         let row = Self.signedRow(code: code, elderId: elderId, kind: kind, target: target, label: label, args: args)
         switch await RemoteAPI.insert(cloud, row: row) {
         case .success:
-            family?.showToast("Enviado. Su móvil lo hará en menos de un minuto si está encendido.", kind: .success)
+            family?.showToast("Enviado. O telemóvel fá-lo em menos de um minuto se estiver ligado.", kind: .success)
             await reloadCommands()
             return true
         case .failure(let e):
-            family?.showToast("No se pudo enviar: \(e.message)", kind: .warning)
+            family?.showToast("Não foi possível enviar: \(e.message)", kind: .warning)
             return false
         }
     }
@@ -125,7 +125,7 @@ final class RemoteStore: ObservableObject {
         guard let cloud else { return }
         switch await RemoteAPI.cancel(cloud, commandId: command.id) {
         case .success(true): family?.showToast("Orden cancelada.", kind: .success)
-        case .success(false): family?.showToast("Ya no se puede cancelar: su móvil la había empezado.", kind: .info)
+        case .success(false): family?.showToast("Já não se pode cancelar: o telemóvel já a tinha começado.", kind: .info)
         case .failure(let e): family?.showToast("No se pudo cancelar: \(e.message)", kind: .warning)
         }
         await reloadCommands()
@@ -145,7 +145,7 @@ final class RemoteStore: ObservableObject {
     }
 
     private func precheck(_ kind: RemoteKind, target: String, label: String) -> String? {
-        if target.contains("\n") || label.contains("\n") { return "El texto no puede tener saltos de línea." }
+        if target.contains("\n") || label.contains("\n") { return "O texto não pode ter quebras de linha." }
         if kind == .addButton && label.utf16.count > RemoteRules.maxButtonLabel {
             return "El nombre del botón es muy largo (máximo \(RemoteRules.maxButtonLabel) letras)."
         }

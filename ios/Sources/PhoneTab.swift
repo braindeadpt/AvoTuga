@@ -12,7 +12,7 @@ struct PhoneTab: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
             } footer: {
-                Text("Vista previa de su pantalla de inicio. Cambia los botones de abajo y mira cómo queda.")
+                Text("Antevisão do ecrã inicial. Muda os botões de baixo e vê como fica.")
                     .frame(maxWidth: .infinity, alignment: .center)
                     .multilineTextAlignment(.center)
             }
@@ -36,9 +36,9 @@ struct PhoneTab: View {
                     DoctorWindowRow(elder: elder)
                 }
             } header: {
-                Text("Llamadas")
+                Text("Chamadas")
             } footer: {
-                Text("Con el bloqueo puesto, su móvil rechaza sin sonar las llamadas de números que no tiene en sus contactos (ni en los suyos ni en los de esta app) y las de número oculto. «Espera al médico» las deja pasar 3 horas.")
+                Text("Com o bloqueio posto, o telemóvel rejeita sem tocar as chamadas de números que não estão nos contactos (nem nos dele nem nos desta app) e as de número privado. «À espera do médico» deixa-as passar durante 3 horas.")
             }
 
             Section {
@@ -48,7 +48,7 @@ struct PhoneTab: View {
             } header: {
                 Text("Contra estafas")
             } footer: {
-                Text("Si le llama un número que no está en sus contactos, su móvil le recuerda que pida esta palabra. Quien no la sepa, no es de la familia.")
+                Text("Se lhe ligar um número que não está nos contactos, o telemóvel lembra-o de pedir esta palavra. Quem não a souber, não é da família.")
             }
 
             Section {
@@ -69,7 +69,7 @@ struct DoctorWindowRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Espera al médico")
                     Text(elder.doctorWindowOpen
-                         ? "Entran desconocidos hasta las \(Fmt.hourMinute(elder.doctorWindowUntil ?? Date()))"
+                         ? "Entram desconhecidos até às \(Fmt.hourMinute(elder.doctorWindowUntil ?? Date()))"
                          : "Deja pasar desconocidos 3 horas")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -96,15 +96,15 @@ struct SyncStatusLine: View {
     var body: some View {
         switch (store.isCloudConfigured, store.lastElderSync) {
         case (false, _):
-            Label("Guardado en este iPhone. Llegará a su móvil cuando conectes la nube.", systemImage: "icloud.slash")
+            Label("Guardado neste iPhone. Chega ao telemóvel quando ligares a nuvem.", systemImage: "icloud.slash")
                 .foregroundStyle(.orange)
                 .font(.footnote)
         case (true, .some(.sent)):
-            Label("Enviado. Su móvil lo aplica en unos \(FamilyStore.phoneSyncMinutes) minutos.", systemImage: "checkmark.icloud")
+            Label("Enviado. O telemóvel aplica-o em \(FamilyStore.phoneSyncMinutes) minutos.", systemImage: "checkmark.icloud")
                 .foregroundStyle(Brand.callGreen)
                 .font(.footnote)
         case (true, .some(.failed(let why))):
-            Label("No se pudo enviar: \(why)", systemImage: "exclamationmark.icloud")
+            Label("Não foi possível enviar: \(why)", systemImage: "exclamationmark.icloud")
                 .foregroundStyle(Brand.danger)
                 .font(.footnote)
         default:

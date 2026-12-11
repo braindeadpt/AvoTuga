@@ -1,7 +1,7 @@
 import SwiftUI
 import PhotosUI
 
-/// Estado card «Fotos para su móvil»: what her FOTOS album holds, what is on its way, and the
+/// Estado card «Fotos para o telemóvel»: what her FOTOS album holds, what is on its way, and the
 /// buttons to send more or remove some.
 struct AlbumCard: View {
     @EnvironmentObject var store: FamilyStore
