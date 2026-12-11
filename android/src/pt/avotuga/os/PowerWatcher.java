@@ -241,7 +241,7 @@ final class PowerWatcher extends BroadcastReceiver {
         String t = full.trim();
         int space = t.indexOf(' ');
         String first = space > 0 ? t.substring(0, space) : t;
-        return "Abuelo".equalsIgnoreCase(first) ? "" : first;
+        return "Avô".equalsIgnoreCase(first) ? "" : first;
     }
 
     /**

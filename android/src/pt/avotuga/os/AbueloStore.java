@@ -116,7 +116,7 @@ public final class AbueloStore {
     }
 
     public static String elderName(Context c) {
-        return prefs(c).getString("elder_name", "Abuelo");
+        return prefs(c).getString("elder_name", "Avô");
     }
 
     public static void setElderProfile(Context c, String elderId, String name, String secretWord) {

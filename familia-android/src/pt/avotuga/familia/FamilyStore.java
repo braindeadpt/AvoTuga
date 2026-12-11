@@ -639,7 +639,7 @@ final class FamilyStore {
         for (Models.Contact c : real) {
             upsertRow(T_CONTACTS, c.id, payloadOrNull(c), null, elderName, false, outcome -> {
                 if (outcome.isFailed()) worst[0] = outcome;
-                if (--left[0] == 0 && worst[0].isFailed()) report(worst[0], "Nuevo orden guardado", elderName);
+                if (--left[0] == 0 && worst[0].isFailed()) report(worst[0], "Nova ordem guardada", elderName);
             });
         }
     }
