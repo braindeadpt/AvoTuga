@@ -7,7 +7,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /**
- * "Botón con enlace web" of the "Apps de su móvil" sheet: a home button on the grandparent's phone
+ * "Botón con enlace web" of the "Apps do telemóvel" sheet: a home button on the grandparent's phone
  * that opens an https page full screen. Built once, so what is being typed survives the 5 s
  * refresh. Also the small form helpers the sheet's other forms share.
  */
@@ -24,7 +24,7 @@ final class RemoteWebButtonForm {
         card.addView(label);
         card.addView(Ui.vspace(a, 8));
         card.addView(url);
-        card.addView(spaced(a, Ui.primaryButton(a, "Poner botón", Ui.PHOTOS_BLUE, v -> {
+        card.addView(spaced(a, Ui.primaryButton(a, "Pôr botão", Ui.PHOTOS_BLUE, v -> {
             String l = FamilyLabels.clean(label.getText().toString());
             String u = httpsUrl(url.getText().toString());
             if (l.isEmpty()) {
@@ -36,14 +36,14 @@ final class RemoteWebButtonForm {
                 return;
             }
             if (!buttonRoom(s)) return;
-            s.sendFrom((TextView) v, "add_button", u, l, "{}", "Pedido poner el botón «" + l + "» en su inicio.", () -> {
+            s.sendFrom((TextView) v, "add_button", u, l, "{}", "Pedido para pôr o botão «" + l + "» no início.", () -> {
                 label.setText("");
                 url.setText("");
             });
         })));
         body.addView(card);
-        body.addView(Ui.footer(a, "Al tocarlo, su móvil abre la página a pantalla completa con un botón gigante"
-                + " para volver al inicio."));
+        body.addView(Ui.footer(a, "Ao tocar-lhe, o telemóvel abre a página em ecrã inteiro com um botão gigante"
+                + " para voltar ao início."));
     }
 
     // ------------------------------------------------------------------------------------------
@@ -60,8 +60,8 @@ final class RemoteWebButtonForm {
     /** True while there is room for one more own button; else explains it and returns false. */
     static boolean buttonRoom(RemoteAppsSheet s) {
         if (s.homeButtonCount() < RemoteAppsSheet.MAX_HOME_BUTTONS) return true;
-        Ui.alert(s.a, "Ya tiene " + RemoteAppsSheet.MAX_HOME_BUTTONS + " botones propios",
-                "Quita uno en «En su pantalla de inicio» antes de poner otro.");
+        Ui.alert(s.a, "Já tem " + RemoteAppsSheet.MAX_HOME_BUTTONS + " botones propios",
+                "Tira um em «No ecrã inicial» antes de pôr outro.");
         return false;
     }
 

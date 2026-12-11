@@ -62,7 +62,7 @@ final class StatusScreen {
         if (e == null || store.elders().isEmpty()) {
             LinearLayout card = Ui.card(a);
             card.addView(Ui.emptyState(a, R.drawable.ic_person, "Sin abuelos",
-                    "Cuando la nube tenga a alguien dado de alta saldrá aquí.", null, null));
+                    "Quando a nuvem tiver alguém registado, aparece aqui.", null, null));
             page.addView(card);
             return Ui.scroll(a, page);
         }
@@ -116,15 +116,15 @@ final class StatusScreen {
         String msg;
         if (failed) {
             String why = store.cloudError() == null ? "" : store.cloudError().trim();
-            msg = "La nube no responde bien: " + why + (why.isEmpty() ? "" : " ") + "Lo que cambies se guarda en esta app.";
+            msg = "A nuvem não responde bem: " + why + (why.isEmpty() ? "" : " ") + "O que mudares fica guardado nesta app.";
         } else {
-            msg = "Batería, ubicación y medicinas son de ejemplo. Lo que cambies se guarda en esta app y "
-                    + "llegará a los móviles cuando conectes la nube.";
+            msg = "A bateria, a localização e os remédios são de exemplo. O que mudares fica guardado nesta app e "
+                    + "chegará aos telemóveis quando ligares a nuvem.";
         }
         TextView m = Ui.caption(a, msg);
         m.setPadding(0, Ui.dp(a, 4), 0, 0);
         col.addView(m);
-        TextView b = Ui.secondaryButton(a, "Conectar la nube", Ui.ORANGE, v -> a.openCloudSettings());
+        TextView b = Ui.secondaryButton(a, "Ligar a nuvem", Ui.ORANGE, v -> a.openCloudSettings());
         LinearLayout.LayoutParams blp = Ui.wrap();
         blp.topMargin = Ui.dp(a, 10);
         col.addView(b, blp);
@@ -148,15 +148,15 @@ final class StatusScreen {
         TextView name = Ui.largeTitle(a, e.name);
         names.addView(name);
         String device = e.deviceName == null ? "" : e.deviceName.trim();
-        String subtitle = device.isEmpty() ? e.age + " años" : e.age + " años · " + device;
+        String subtitle = device.isEmpty() ? e.age + " anos" : e.age + " anos · " + device;
         names.addView(Ui.text(a, subtitle, 15, Ui.TEXT_SECONDARY, false));
         top.addView(names, Ui.weight1());
         card.addView(top, Ui.matchWrap());
 
         if (cloudOK && !live) {
             LinearLayout wait = iconLine(a, R.drawable.ic_clock,
-                    "Su móvil todavía no ha enviado datos. Cuando lo haga verás aquí su batería, si se ha "
-                            + "levantado y dónde está.", 15);
+                    "O telemóvel ainda não enviou dados. Quando o fizer, vês aqui a bateria, se já se "
+                            + "levantou e onde está.", 15);
             LinearLayout.LayoutParams lp = Ui.matchWrap();
             lp.topMargin = Ui.dp(a, 14);
             card.addView(wait, lp);
@@ -165,27 +165,27 @@ final class StatusScreen {
             tiles.setGravity(Gravity.TOP);
             int pct = Math.max(0, Math.min(100, e.batteryPercent));
             tiles.addView(Ui.statTile(a, R.drawable.ic_battery, pct + " %",
-                    e.isCharging ? "Cargando" : "Batería", Ui.batteryTint(pct, e.isCharging)), Ui.weight1());
+                    e.isCharging ? "A carregar" : "Bateria", Ui.batteryTint(pct, e.isCharging)), Ui.weight1());
             tiles.addView(Ui.hspace(a, 10));
             boolean awake = e.morningCheckinDone();
             tiles.addView(Ui.statTile(a, awake ? R.drawable.ic_sun : R.drawable.ic_moon,
-                    awake ? "Despierto" : "Aún no", "Hoy", awake ? Ui.CALL_GREEN : Ui.ORANGE), Ui.weight1());
+                    awake ? "Despierto" : "Ainda não", "Hoy", awake ? Ui.CALL_GREEN : Ui.ORANGE), Ui.weight1());
             tiles.addView(Ui.hspace(a, 10));
             tiles.addView(Ui.statTile(a, e.inQuietMode ? R.drawable.ic_bell_off : R.drawable.ic_bell,
-                    e.inQuietMode ? "Vibración" : "Suena", "Timbre",
+                    e.inQuietMode ? "Vibração" : "Suena", "Timbre",
                     e.inQuietMode ? Ui.QUIET : Ui.PHOTOS_BLUE), Ui.weight1());
             LinearLayout.LayoutParams lp = Ui.matchWrap();
             lp.topMargin = Ui.dp(a, 14);
             card.addView(tiles, lp);
-            tiles.setContentDescription("Batería " + pct + " por ciento" + (e.isCharging ? ", cargando" : "")
-                    + ". " + (awake ? "Hoy ya se ha levantado" : "Hoy aún no ha dicho que se ha levantado")
-                    + ". " + (e.inQuietMode ? "Su móvil está en vibración" : "Su móvil suena"));
+            tiles.setContentDescription("Bateria " + pct + " por ciento" + (e.isCharging ? ", cargando" : "")
+                    + ". " + (awake ? "Hoje já se levantou" : "Hoje ainda não disse que se levantou")
+                    + ". " + (e.inQuietMode ? "O telemóvel está em vibração" : "O telemóvel toca"));
         }
 
         // Freshness line (+ "Actualizar" when there is a cloud to ask).
         String fresh;
-        if (!live) fresh = "Datos de ejemplo";
-        else if (e.telemetryUpdatedAt <= 0) fresh = "Recibido de su móvil";
+        if (!live) fresh = "Dados de exemplo";
+        else if (e.telemetryUpdatedAt <= 0) fresh = "Recebido do telemóvel";
         else fresh = "Actualizado " + FamilyStore.relative(e.telemetryUpdatedAt);
         LinearLayout foot = Ui.row(a);
         foot.addView(iconLine(a, live ? R.drawable.ic_clock : R.drawable.ic_info, fresh, 13), Ui.weight1());
@@ -226,17 +226,17 @@ final class StatusScreen {
         boolean show = (e.hasLiveLocation || demo) && validPoint(e.latitude, e.longitude);
         if (!show) {
             LinearLayout card = Ui.card(a);
-            card.addView(Ui.cardHeader(a, "Ubicación", e.telemetryIsSample
-                    ? "Su móvil todavía no ha enviado dónde está. Saldrá aquí en cuanto se conecte y tenga posición."
-                    : "Su móvil no ha enviado su posición en la última media hora. Saldrá aquí en cuanto la tenga "
-                    + "(unos minutos con wifi o GPS y la ubicación encendida).",
+            card.addView(Ui.cardHeader(a, "Localização", e.telemetryIsSample
+                    ? "O telemóvel ainda não enviou onde está. Aparece aqui assim que se ligar e tiver posição."
+                    : "O telemóvel não enviou a posição na última meia hora. Aparece aqui assim que a tiver "
+                    + "(uns minutos com wifi ou GPS e a localização ligada).",
                     R.drawable.ic_location, Ui.TEXT_TERTIARY));
             return card;
         }
 
         LinearLayout card = Ui.card(a, 0);
         String place = e.locationName == null || e.locationName.trim().isEmpty()
-                ? "Posición de su móvil" : e.locationName.trim();
+                ? "Posição do telemóvel" : e.locationName.trim();
 
         // Map
         TileMapView map = new TileMapView(a);
@@ -247,7 +247,7 @@ final class StatusScreen {
             if (validPoint(z.latitude, z.longitude)) circles.add(new double[]{z.latitude, z.longitude, z.radiusMeters});
         }
         map.setCircles(circles);
-        map.setContentDescription("Mapa con la posición de " + e.name + ": " + place + ". Toca para abrirlo en Mapas.");
+        map.setContentDescription("Mapa com a posição de " + e.name + ": " + place + ". Toca para o abrir no Maps.");
         FrameLayout mapFrame = mapWithAttribution(a, map, 210);
         Ui.makePressable(mapFrame, v -> openMaps(a, e.latitude, e.longitude, e.name));
         card.addView(mapFrame, Ui.matchWrap());
@@ -261,8 +261,8 @@ final class StatusScreen {
         LinearLayout col = Ui.vertical(a);
         col.addView(Ui.text(a, place, 15, Ui.TEXT, true));
         String caption;
-        if (!e.hasLiveLocation) caption = "Ubicación de ejemplo";
-        else caption = store.hasLiveData() ? "Posición que envió su móvil" : "Última posición que envió su móvil";
+        if (!e.hasLiveLocation) caption = "Localização de exemplo";
+        else caption = store.hasLiveData() ? "Posição que o telemóvel enviou" : "Última posição que o telemóvel enviou";
         col.addView(Ui.caption(a, caption));
         Models.Geofence inside = zoneContaining(zones, e.latitude, e.longitude);
         if (inside != null) {
@@ -272,7 +272,7 @@ final class StatusScreen {
             col.addView(pill, plp);
         }
         row.addView(col, Ui.weight1());
-        TextView open = Ui.secondaryButton(a, "Abrir en Mapas", Ui.PHOTOS_BLUE,
+        TextView open = Ui.secondaryButton(a, "Abrir no Maps", Ui.PHOTOS_BLUE,
                 v -> openMaps(a, e.latitude, e.longitude, e.name));
         open.setTextSize(14);
         LinearLayout.LayoutParams olp = Ui.wrap();
@@ -289,7 +289,7 @@ final class StatusScreen {
         TextView attr = Ui.text(a, "© OpenStreetMap", 11, 0xFF333333, false);
         attr.setPadding(Ui.dp(a, 6), Ui.dp(a, 2), Ui.dp(a, 6), Ui.dp(a, 2));
         attr.setBackground(Ui.rounded(0xCCFFFFFF, Ui.dp(a, 6)));
-        attr.setContentDescription("Datos del mapa de OpenStreetMap. Toca para ver la licencia.");
+        attr.setContentDescription("Dados de mapa do OpenStreetMap. Toca para ver a licença.");
         attr.setClickable(true);
         attr.setOnClickListener(v -> a.startExternal(new Intent(Intent.ACTION_VIEW,
                 Uri.parse("https://www.openstreetmap.org/copyright")), null));
@@ -311,7 +311,7 @@ final class StatusScreen {
         } catch (ActivityNotFoundException | SecurityException ex) {
             a.startExternal(new Intent(Intent.ACTION_VIEW,
                     Uri.parse("https://www.google.com/maps/search/?api=1&query=" + ll)),
-                    "No hay ninguna app de mapas ni navegador en este móvil.");
+                    "Não há nenhuma app de mapas nem navegador neste telemóvel.");
         }
     }
 
@@ -353,10 +353,10 @@ final class StatusScreen {
             char ch = phone.charAt(i);
             if (Character.isDigit(ch) || ch == '+') digits.append(ch);
         }
-        TextView call = Ui.primaryButton(a, "Llamar a " + e.name, Ui.CALL_GREEN, v -> {
+        TextView call = Ui.primaryButton(a, "Ligar a " + e.name, Ui.CALL_GREEN, v -> {
             if (digits.length() == 0) return;
             a.startExternal(new Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", digits.toString(), null)),
-                    "No hay ninguna app de teléfono en este móvil.");
+                    "Não há nenhuma app de telefone neste telemóvel.");
         });
         Drawable ic = a.getDrawable(R.drawable.ic_call);
         if (ic != null) {
@@ -370,12 +370,12 @@ final class StatusScreen {
         card.addView(call, Ui.matchWrap());
         if (digits.length() == 0) {
             Ui.setEnabled(call, false);
-            TextView hint = Ui.caption(a, "Añade su número en «Su móvil» para llamarle desde aquí.");
+            TextView hint = Ui.caption(a, "Adiciona o número em «O telemóvel» para lhe ligares daqui.");
             hint.setPadding(0, Ui.dp(a, 8), 0, 0);
             card.addView(hint);
         }
 
-        // "Espera al médico" open: say so here too, with a quick way to close it.
+        // "À espera do médico" open: say so here too, with a quick way to close it.
         if (e.blockUnknownCallers && e.doctorWindowOpen()) {
             LinearLayout r = Ui.row(a);
             r.setPadding(Ui.dp(a, 12), Ui.dp(a, 10), Ui.dp(a, 8), Ui.dp(a, 10));
@@ -384,8 +384,8 @@ final class StatusScreen {
             ilp.rightMargin = Ui.dp(a, 10);
             r.addView(Ui.icon(a, R.drawable.ic_clinic, Ui.PHOTOS_BLUE, 20), ilp);
             LinearLayout col = Ui.vertical(a);
-            col.addView(Ui.text(a, "Espera al médico", 15, Ui.TEXT, true));
-            col.addView(Ui.caption(a, "Entran desconocidos hasta las " + Models.hourMinute(e.doctorWindowUntil)));
+            col.addView(Ui.text(a, "À espera do médico", 15, Ui.TEXT, true));
+            col.addView(Ui.caption(a, "Entram desconhecidos até às " + Models.hourMinute(e.doctorWindowUntil)));
             r.addView(col, Ui.weight1());
             r.addView(Ui.secondaryButton(a, "Cerrar", Ui.PHOTOS_BLUE, v -> store.closeDoctorWindow(e.id)), Ui.wrap());
             LinearLayout.LayoutParams lp = Ui.matchWrap();
@@ -400,11 +400,11 @@ final class StatusScreen {
 
     private static View quietPlacesCard(MainActivity a, FamilyStore store, Models.Elder e, List<Models.Geofence> zones) {
         LinearLayout card = Ui.card(a);
-        card.addView(Ui.cardHeader(a, "Lugares en silencio",
-                "Al llegar, su móvil pasa a vibración. Al salir vuelve a sonar al máximo.",
+        card.addView(Ui.cardHeader(a, "Lugares em silêncio",
+                "Ao chegar, o telemóvel passa a vibração. Ao sair, volta a tocar no máximo.",
                 R.drawable.ic_bell_off, Ui.QUIET));
         if (zones.isEmpty()) {
-            TextView t = Ui.text(a, "Ningún lugar todavía. Por ejemplo, su iglesia o su centro de salud.",
+            TextView t = Ui.text(a, "Nenhum lugar ainda. Por exemplo, a igreja ou o centro de saúde.",
                     15, Ui.TEXT_SECONDARY, false);
             t.setPadding(0, Ui.dp(a, 12), 0, Ui.dp(a, 4));
             card.addView(t);
@@ -426,16 +426,16 @@ final class StatusScreen {
                 del.setContentDescription("Quitar " + z.name);
                 final String zoneId = z.id;
                 final String zoneName = z.name;
-                del.setOnClickListener(v -> Ui.confirm(a, "¿Quitar «" + zoneName + "»?", null,
-                        "Quitar este lugar", () -> store.deleteGeofence(zoneId)));
+                del.setOnClickListener(v -> Ui.confirm(a, "Tirar «" + zoneName + "»?", null,
+                        "Tirar este lugar", () -> store.deleteGeofence(zoneId)));
                 LinearLayout r = Ui.listRow(a, badge, z.name,
-                        z.kindLabel() + " · radio de " + Math.round(z.radiusMeters) + " m", del, null);
+                        z.kindLabel() + " · raio de " + Math.round(z.radiusMeters) + " m", del, null);
                 r.setPadding(0, Ui.dp(a, 8), 0, Ui.dp(a, 8));
                 list.addView(r);
             }
             card.addView(list, sp);
         }
-        LinearLayout add = Ui.linkButton(a, R.drawable.ic_add, "Añadir un lugar", Ui.QUIET,
+        LinearLayout add = Ui.linkButton(a, R.drawable.ic_add, "Adicionar um lugar", Ui.QUIET,
                 v -> showAddPlace(a, e.id));
         LinearLayout.LayoutParams alp = Ui.wrap();
         alp.topMargin = Ui.dp(a, 4);
@@ -477,13 +477,13 @@ final class StatusScreen {
         body.addView(nameCard);
 
         // Where
-        body.addView(Ui.sectionHeader(a, "Dónde está"));
+        body.addView(Ui.sectionHeader(a, "Onde está"));
         LinearLayout whereCard = Ui.card(a, 0);
-        android.widget.EditText coords = Ui.textField(a, "Coordenadas o enlace de Google Maps", "",
+        android.widget.EditText coords = Ui.textField(a, "Coordenadas ou ligação do Google Maps", "",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         if (canUseHere) {
             // Writing the text runs the watcher below, which sets the point.
-            LinearLayout here = Ui.linkButton(a, R.drawable.ic_location, "Usar dónde está " + elderName + " ahora",
+            LinearLayout here = Ui.linkButton(a, R.drawable.ic_location, "Usar onde está " + elderName + " agora",
                     Ui.QUIET, v -> coords.setText(String.format(Locale.US, "%.6f, %.6f", hereLat, hereLon)));
             here.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
             whereCard.addView(here, Ui.matchWrap());
@@ -499,7 +499,7 @@ final class StatusScreen {
         FrameLayout previewFrame = mapWithAttribution(a, preview, 180);
         whereCard.addView(previewFrame);
         whereCard.addView(Ui.divider(a, 16));
-        LinearLayout search = Ui.linkButton(a, R.drawable.ic_location, "Buscar el sitio en Mapas", Ui.PHOTOS_BLUE,
+        LinearLayout search = Ui.linkButton(a, R.drawable.ic_location, "Procurar o sítio no Maps", Ui.PHOTOS_BLUE,
                 v -> openMaps(a, validPoint(hereLat, hereLon) ? hereLat : 40.4168,
                         validPoint(hereLat, hereLon) ? hereLon : -3.7038, null));
         search.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
@@ -542,16 +542,16 @@ final class StatusScreen {
                 previewFrame.setVisibility(View.VISIBLE);
                 preview.setCenter(d.lat, d.lon);
                 preview.setCircles(Arrays.asList(new double[][]{{d.lat, d.lon, d.radius}}));
-                footer.setText("No pongas el círculo encima de su casa: allí el móvil dejaría de sonar.");
+                footer.setText("Não ponhas o círculo em cima da casa: aí o telemóvel deixaria de tocar.");
             } else {
                 String typed = coords.getText().toString().trim();
-                pointLabel.setText(typed.isEmpty() ? "Sin punto todavía."
+                pointLabel.setText(typed.isEmpty() ? "Sem ponto ainda."
                         : typed.contains("goo.gl") || typed.contains("app.goo")
-                        ? "Ese enlace corto no lleva las coordenadas. Abre el sitio en Google Maps, mantén pulsado y copia los números."
-                        : "No se entienden esas coordenadas. Ejemplo: 40.41530, -3.70740");
+                        ? "Essa ligação curta não traz as coordenadas. Abre o sítio no Google Maps, mantém premido e copia os números."
+                        : "Essas coordenadas não se entendem. Exemplo: 38.71690, -9.13990");
                 pointLabel.setTextColor(typed.isEmpty() ? Ui.TEXT_SECONDARY : Ui.ORANGE);
                 previewFrame.setVisibility(View.GONE);
-                footer.setText("Mantén pulsado el sitio en Google Maps, copia las coordenadas y pégalas aquí.");
+                footer.setText("Mantém premido o sítio no Google Maps, copia as coordenadas e cola-as aqui.");
             }
             boolean ok = d.hasPoint && !nameField.getText().toString().trim().isEmpty();
             sheet.setConfirmEnabled(ok);
@@ -861,7 +861,7 @@ final class StatusScreen {
                 text.setColor(Ui.TEXT_SECONDARY);
                 text.setTextSize(13 * getResources().getDisplayMetrics().scaledDensity);
                 text.setTypeface(Typeface.DEFAULT);
-                canvas.drawText("No se pudo cargar el mapa (¿sin conexión?)", w / 2f, h - 30 * density, text);
+                canvas.drawText("Não foi possível carregar o mapa (sem ligação?)", w / 2f, h - 30 * density, text);
                 text.setTypeface(Typeface.DEFAULT_BOLD);
             }
 

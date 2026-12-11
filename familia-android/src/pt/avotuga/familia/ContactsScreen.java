@@ -53,7 +53,7 @@ final class ContactsScreen {
         if (e == null || store.elders().isEmpty()) {
             LinearLayout card = Ui.card(a);
             card.addView(Ui.emptyState(a, R.drawable.ic_person, "Sin abuelos",
-                    "Cuando la nube tenga a algún abuelo, aquí podrás cambiar sus contactos.", null, null));
+                    "Quando a nuvem tiver algum avô, podes mudar-lhe aqui os contactos.", null, null));
             page.addView(card);
             return Ui.scroll(a, page);
         }
@@ -63,13 +63,13 @@ final class ContactsScreen {
         boolean ordering = e.id.equals(orderingFor);
 
         // 1. Speed-dial faces
-        page.addView(Ui.sectionHeader(a, "Así salen arriba en su pantalla"));
+        page.addView(Ui.sectionHeader(a, "Assim aparecem em cima no ecrã"));
         LinearLayout dialCard = Ui.card(a, 12);
         dialCard.addView(speedDialRow(a, store.speedDialFor(e.id)));
         LinearLayout.LayoutParams dialLp = Ui.matchWrap();
         dialLp.bottomMargin = 0;
         page.addView(dialCard, dialLp);
-        TextView dialFooter = Ui.footer(a, "Su móvil enseña los 3 primeros de la lista. Para cambiar el orden pulsa «Ordenar» y usa las flechas.");
+        TextView dialFooter = Ui.footer(a, "O telemóvel mostra os 3 primeiros da lista. Para mudar a ordem carrega em «Ordenar» e usa as setas.");
         page.addView(dialFooter);
         page.addView(Ui.vspace(a, 20));
 
@@ -83,7 +83,7 @@ final class ContactsScreen {
             toggle.setBackground(Ui.pressable(Color.TRANSPARENT, Ui.dp(a, 8)));
             toggle.setClickable(true);
             toggle.setFocusable(true);
-            toggle.setContentDescription(ordering ? "Hecho, terminar de ordenar" : "Ordenar los contactos");
+            toggle.setContentDescription(ordering ? "Feito, terminar de ordenar" : "Ordenar os contactos");
             toggle.setOnClickListener(v -> {
                 orderingFor = ordering ? null : e.id;
                 a.rebuild();
@@ -95,7 +95,7 @@ final class ContactsScreen {
         LinearLayout listCard = Ui.card(a, 0);
         if (list.isEmpty()) {
             listCard.addView(Ui.emptyState(a, R.drawable.ic_person, "Sin contactos",
-                    "Añade a las personas a las que más llama.", "Añadir contacto",
+                    "Adiciona as pessoas a quem liga mais.", "Adicionar contacto",
                     v -> openEditor(a, newContact(e), true)));
         } else {
             for (int i = 0; i < list.size(); i++) {
@@ -108,12 +108,12 @@ final class ContactsScreen {
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) listCard.getLayoutParams();
             lp.bottomMargin = 0;
             page.addView(Ui.footer(a, ordering
-                    ? "Usa las flechas para subir o bajar a cada persona. Los 3 primeros salen arriba en su pantalla."
-                    : "Toca un contacto para cambiarlo. Mantén pulsado para quitarlo."));
+                    ? "Usa as setas para subir ou descer cada pessoa. Os 3 primeiros aparecem em cima no ecrã."
+                    : "Toca num contacto para o mudar. Mantém premido para o tirar."));
         }
 
         ScrollView scroll = Ui.scroll(a, page);
-        return Ui.withFloatingButton(a, scroll, "Añadir contacto", v -> openEditor(a, newContact(e), true));
+        return Ui.withFloatingButton(a, scroll, "Adicionar contacto", v -> openEditor(a, newContact(e), true));
     }
 
     private static Models.Contact newContact(Models.Elder e) {
@@ -220,7 +220,7 @@ final class ContactsScreen {
             col.addView(s);
         }
         if (!c.approved) {
-            TextView why = Ui.caption(a, "Lo dictó por voz. Su móvil no lo usa hasta que lo apruebes.");
+            TextView why = Ui.caption(a, "Foi ditado por voz. O telemóvel não o usa até o aprovares.");
             why.setTextColor(Ui.ORANGE);
             why.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 6));
             col.addView(why);
@@ -298,10 +298,10 @@ final class ContactsScreen {
         return TextUtils.join(" · ", parts);
     }
 
-    /** "¿Quitar a X?" then deleteContacts; then runs afterOrNull (e.g. closes the editor). */
+    /** "Tirar X?" then deleteContacts; then runs afterOrNull (e.g. closes the editor). */
     private static void confirmDelete(MainActivity a, String id, String name, Runnable afterOrNull) {
         String who = name == null || name.trim().isEmpty() ? "este contacto" : name.trim();
-        Ui.confirm(a, "¿Quitar a " + who + "?", "Dejará de salir en su móvil.", "Quitar", () -> {
+        Ui.confirm(a, "Tirar " + who + "?", "Deixará de aparecer no telemóvel.", "Tirar", () -> {
             a.store().deleteContacts(Collections.singletonList(id));
             if (afterOrNull != null) afterOrNull.run();
         });
@@ -338,13 +338,13 @@ final class ContactsScreen {
 
         // Face photo
         FrameLayout avatarHolder = new FrameLayout(a);
-        avatarHolder.setContentDescription("Elegir foto de la cara");
+        avatarHolder.setContentDescription("Escolher foto da cara");
         avatarHolder.setClickable(true);
         avatarHolder.setFocusable(true);
         LinearLayout avatarRow = Ui.vertical(a);
         avatarRow.setGravity(Gravity.CENTER_HORIZONTAL);
         avatarRow.addView(avatarHolder, new LinearLayout.LayoutParams(Ui.dp(a, 112), Ui.dp(a, 112)));
-        TextView pickLabel = Ui.text(a, "Elegir foto de la cara", 15, Ui.ACCENT, true);
+        TextView pickLabel = Ui.text(a, "Escolher foto da cara", 15, Ui.ACCENT, true);
         pickLabel.setPadding(Ui.dp(a, 12), Ui.dp(a, 6), Ui.dp(a, 12), Ui.dp(a, 6));
         pickLabel.setBackground(Ui.pressable(Color.TRANSPARENT, Ui.dp(a, 8)));
         pickLabel.setClickable(true);
@@ -358,10 +358,10 @@ final class ContactsScreen {
 
         // Name, phone, relation
         LinearLayout fields = Ui.card(a, 0);
-        EditText nameField = Ui.textField(a, "Nombre que verá (p. ej. Carmen)", contact.name,
+        EditText nameField = Ui.textField(a, "Nome que vai ver (p. ex. Maria)", contact.name,
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         fields.addView(nameField);
-        TextView nameRule = Ui.caption(a, "Hasta " + FamilyLabels.MAX + " letras y sin emojis: es lo que cabe en su pantalla.");
+        TextView nameRule = Ui.caption(a, "Até " + FamilyLabels.MAX + " letras e sem emojis: é o que cabe no ecrã.");
         nameRule.setPadding(Ui.dp(a, 16), 0, Ui.dp(a, 16), Ui.dp(a, 10));
         fields.addView(nameRule);
         fields.addView(Ui.divider(a, 16));
@@ -398,7 +398,7 @@ final class ContactsScreen {
         LinearLayout.LayoutParams aclp = Ui.matchWrap();
         aclp.bottomMargin = 0;
         body.addView(answerCard, aclp);
-        body.addView(Ui.footer(a, "Cuando llame esta persona, su móvil lo anuncia en voz alta y descuelga a los 4 segundos en manos libres. Ideal para hijos y nietos."));
+        body.addView(Ui.footer(a, "Quando esta pessoa ligar, o telemóvel anuncia em voz alta e atende ao fim de 4 segundos em altifalante. Ideal para filhos e netos."));
         body.addView(Ui.vspace(a, 20));
 
         // Photo note (only when there is a photo)
@@ -415,11 +415,11 @@ final class ContactsScreen {
         photoCard.addView(photoRow, Ui.matchWrap());
         LinearLayout photoButtons = Ui.row(a);
         PhotoOutbox outbox = PhotoOutbox.get(a);
-        TextView sendButton = Ui.secondaryButton(a, "Mandarla a su móvil", Ui.PHOTOS_BLUE,
+        TextView sendButton = Ui.secondaryButton(a, "Enviá-la para o telemóvel", Ui.PHOTOS_BLUE,
                 v -> outbox.sendLocalOne(store, PhotoRules.KIND_CONTACTS, contact.id, contact.elderId));
         TextView retryButton = Ui.secondaryButton(a, "Reintentar", Ui.PHOTOS_BLUE,
                 v -> outbox.retryRow(store, PhotoRules.KIND_CONTACTS, contact.id));
-        TextView removePhotoButton = Ui.secondaryButton(a, "Quitar foto", Ui.DANGER, null);
+        TextView removePhotoButton = Ui.secondaryButton(a, "Tirar foto", Ui.DANGER, null);
         for (TextView b : new TextView[]{sendButton, retryButton, removePhotoButton}) {
             LinearLayout.LayoutParams pblp = Ui.wrap();
             pblp.rightMargin = Ui.dp(a, 8);
@@ -433,7 +433,7 @@ final class ContactsScreen {
         // Delete (existing contacts)
         if (!isNew) {
             body.addView(Ui.vspace(a, 8));
-            body.addView(Ui.destructiveRow(a, "Quitar contacto",
+            body.addView(Ui.destructiveRow(a, "Tirar contacto",
                     v -> confirmDelete(a, contact.id, contact.name, sheet::dismiss)));
         }
 
@@ -494,7 +494,7 @@ final class ContactsScreen {
         View.OnClickListener pick = v -> a.pickImage(img -> {
             if (!sheet.dialog.isShowing() || img == null) return;
             if (PhotoEncoder.isBlank(img)) {
-                a.onToast("Esta foto está casi negra. Su móvil no la enseñaría.", FamilyStore.TOAST_WARNING);
+                a.onToast("Esta foto está quase preta. O telemóvel não a mostraria.", FamilyStore.TOAST_WARNING);
                 return;
             }
             picked[0] = img;
@@ -503,8 +503,8 @@ final class ContactsScreen {
         removePhotoButton.setOnClickListener(v -> {
             String who = contact.name.trim().isEmpty() ? "este contacto" : contact.name.trim();
             String back = ArtImages.avatarResFor(contact.name) != 0
-                    ? "En su móvil volverá a salir su dibujo." : "En su móvil volverán a salir sus iniciales.";
-            Ui.confirm(a, "¿Quitar la foto de " + who + "?", back, "Quitar", () -> {
+                    ? "No telemóvel volta a aparecer o desenho." : "No telemóvel voltam a aparecer as iniciais.";
+            Ui.confirm(a, "Tirar a foto de " + who + "?", back, "Tirar", () -> {
                 if (store.contact(contact.id) != null) store.removePhoto(PhotoRules.KIND_CONTACTS, contact.id);
                 // The editor's copy too, or saving would bring the old photo back here.
                 picked[0] = null;

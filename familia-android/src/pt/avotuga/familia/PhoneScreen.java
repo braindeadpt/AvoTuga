@@ -32,7 +32,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * Tab "Su móvil" (iPhone PhoneTab.swift): live preview of the grandparent's home screen, the
+ * Tab "O telemóvel" (iPhone PhoneTab.swift): live preview of the grandparent's home screen, the
  * buttons it shows, call settings, the secret family word and the sync status of these settings.
  * Built from the store on every call; keeps no data between rebuilds.
  */
@@ -63,7 +63,7 @@ final class PhoneScreen {
         if (store.elders().isEmpty()) {
             LinearLayout card = Ui.card(a);
             card.addView(Ui.emptyState(a, R.drawable.ic_smartphone, "Sin abuelos",
-                    "Cuando la nube tenga a algún abuelo, aquí verás su pantalla y sus ajustes.", null, null));
+                    "Quando a nuvem tiver algum avô, vês aqui o ecrã e os ajustes.", null, null));
             page.addView(card);
             return Ui.scroll(a, page);
         }
@@ -74,7 +74,7 @@ final class PhoneScreen {
         plp.topMargin = Ui.dp(a, 4);
         page.addView(previewHolder, plp);
         renderPreview(a, elderId, previewHolder);
-        TextView previewFooter = Ui.footer(a, "Vista previa de su pantalla de inicio. Cambia los botones de abajo y mira cómo queda.");
+        TextView previewFooter = Ui.footer(a, "Antevisão do ecrã inicial. Muda os botões de baixo e vê como fica.");
         previewFooter.setGravity(Gravity.CENTER_HORIZONTAL);
         LinearLayout.LayoutParams pflp = Ui.matchWrap();
         pflp.bottomMargin = Ui.dp(a, 20);
@@ -90,13 +90,13 @@ final class PhoneScreen {
             Models.Elder now = a.store().elder(elderId);
             if (now != null && !text.equals(now.phone)) a.store().setElderField(elderId, "phone", text);
         }));
-        calls.addView(Ui.labeledField(a, "Su número", phone));
+        calls.addView(Ui.labeledField(a, "O número", phone));
         calls.addView(Ui.divider(a, 16));
         calls.addView(Ui.switchRow(a, R.drawable.ic_speaker, Ui.CALL_GREEN, "Manos libres al contestar", null,
                 e.autoSpeakerphone, (b, on) -> a.store().setElderField(elderId, "auto_speakerphone", on)));
         calls.addView(Ui.divider(a, 50));
         LinearLayout doctorBox = Ui.vertical(a);
-        calls.addView(Ui.switchRow(a, R.drawable.ic_call, Ui.DANGER, "Bloquear números desconocidos", null,
+        calls.addView(Ui.switchRow(a, R.drawable.ic_call, Ui.DANGER, "Bloquear números desconhecidos", null,
                 e.blockUnknownCallers, (b, on) -> {
                     a.store().setElderField(elderId, "block_unknown_callers", on);
                     doctorBox.setVisibility(on ? View.VISIBLE : View.GONE);
@@ -113,9 +113,9 @@ final class PhoneScreen {
                 fillDoctorRow(a, elderId, doctorBox);
             }
         });
-        section(a, page, "Llamadas", calls, "Con el bloqueo puesto, su móvil rechaza sin sonar las llamadas de números"
-                + " que no tiene en sus contactos (ni en los suyos ni en los de esta app) y las de número oculto."
-                + " «Espera al médico» las deja pasar 3 horas.");
+        section(a, page, "Chamadas", calls, "Com o bloqueio posto, o telemóvel rejeita sem tocar as chamadas de números"
+                + " que não estão nos contactos (nem nos dele nem nos desta app) e as de número privado."
+                + " «À espera do médico» deixa-as passar durante 3 horas.");
 
         // 4. Against scams -------------------------------------------------------------------
         LinearLayout scam = Ui.card(a, 0);
@@ -126,8 +126,8 @@ final class PhoneScreen {
             if (now != null && !text.equals(now.secretFamilyWord)) a.store().setElderField(elderId, "secret_family_word", text);
         }));
         scam.addView(word);
-        section(a, page, "Contra estafas", scam, "Si le llama un número que no está en sus contactos, su móvil le"
-                + " recuerda que pida esta palabra. Quien no la sepa, no es de la familia.");
+        section(a, page, "Contra estafas", scam, "Se lhe ligar um número que não está nos contactos, o telemóvel"
+                + " lembra-o de pedir esta palavra. Quem não a souber, não é da família.");
 
         // Apps of the phone -------------------------------------------------------------------
         page.addView(RemoteSection.buildAppsCard(a));
@@ -153,7 +153,7 @@ final class PhoneScreen {
         page.addView(f, flp);
     }
 
-    /** "Espera al médico" row: what the window does now and the button to open / close it. */
+    /** "À espera do médico" row: what the window does now and the button to open / close it. */
     private static void fillDoctorRow(MainActivity a, String elderId, LinearLayout box) {
         Models.Elder e = a.store().elder(elderId);
         if (e == null) return;
@@ -179,9 +179,9 @@ final class PhoneScreen {
         }
         button.setLayoutParams(Ui.wrap());
         String caption = open
-                ? "Entran desconocidos hasta las " + Models.hourMinute(e.doctorWindowUntil)
+                ? "Entram desconhecidos até às " + Models.hourMinute(e.doctorWindowUntil)
                 : "Deja pasar desconocidos 3 horas";
-        box.addView(Ui.listRow(a, Ui.icon(a, R.drawable.ic_clinic, Ui.PHOTOS_BLUE, 22), "Espera al médico",
+        box.addView(Ui.listRow(a, Ui.icon(a, R.drawable.ic_clinic, Ui.PHOTOS_BLUE, 22), "À espera do médico",
                 caption, button, null));
     }
 
@@ -195,19 +195,19 @@ final class PhoneScreen {
         if (!store.isCloudConfigured()) {
             icon = R.drawable.ic_cloud_off;
             color = Ui.ORANGE;
-            text = "Guardado en esta app. Llegará a su móvil cuando conectes la nube.";
+            text = "Guardado nesta app. Chega ao telemóvel quando ligares a nuvem.";
         } else if (last != null && last.kind == Models.Outcome.SENT) {
             icon = R.drawable.ic_check;
             color = Ui.CALL_GREEN;
-            text = "Enviado. Su móvil lo aplica en unos " + FamilyStore.PHONE_SYNC_MINUTES + " minutos.";
+            text = "Enviado. O telemóvel aplica-o em " + FamilyStore.PHONE_SYNC_MINUTES + " minutos.";
         } else if (last != null && last.isFailed()) {
             icon = R.drawable.ic_warning;
             color = Ui.DANGER;
-            text = "No se pudo enviar: " + (last.why == null ? "" : last.why);
+            text = "Não foi possível enviar: " + (last.why == null ? "" : last.why);
         } else {
             icon = R.drawable.ic_cloud;
             color = Ui.TEXT_SECONDARY;
-            text = "Los cambios se envían solos al dejar de escribir.";
+            text = "As alterações são enviadas sozinhas quando paras de escrever.";
         }
         LinearLayout card = Ui.card(a, 14);
         LinearLayout r = Ui.row(a);
@@ -358,7 +358,7 @@ final class PhoneScreen {
         date.setMaxLines(1);
         date.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(date);
-        TextView battery = dpText(c, (e.isCharging ? "Cargando " : "Batería ") + e.batteryPercent + " %", 10, 0xFF86EFAC);
+        TextView battery = dpText(c, (e.isCharging ? "A carregar " : "Bateria ") + e.batteryPercent + " %", 10, 0xFF86EFAC);
         battery.setTypeface(Typeface.DEFAULT_BOLD);
         battery.setMaxLines(1);
         col.addView(battery);

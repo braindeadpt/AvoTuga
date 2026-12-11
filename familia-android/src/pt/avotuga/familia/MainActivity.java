@@ -45,12 +45,12 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
     static final int TAB_REMINDERS = 2;
     static final int TAB_PHONE = 3;
 
-    private static final String[] TAB_TITLES = {"Estado", "Contactos", "Medicinas", "Su móvil"};
+    private static final String[] TAB_TITLES = {"Estado", "Contactos", "Medicinas", "O telemóvel"};
     private static final int[] TAB_ICONS = {R.drawable.ic_heart, R.drawable.ic_group, R.drawable.ic_pill, R.drawable.ic_smartphone};
     private static final long AUTO_REFRESH_MS = 60_000;
     private static final int REQ_PICK_IMAGE = 41;
     private static final int REQ_PICK_IMAGES = 42;
-    /** Even with no new data, redraw now and then so "hace 5 minutos" and late medicines stay true. */
+    /** Even with no new data, redraw now and then so "há 5 minutos" and late medicines stay true. */
     private static final long MAX_CONTENT_AGE_MS = 60_000;
     /** A rebuild waits this long after the last touch or scroll, so it never cuts a gesture short. */
     private static final long IDLE_MS = 400;
@@ -196,7 +196,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         return store;
     }
 
-    /** Opens "Conexión con los móviles". */
+    /** Opens "Ligação com os telemóveis". */
     void openCloudSettings() {
         CloudSettingsDialog.show(this);
     }
@@ -230,7 +230,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException | SecurityException e) {
-            onToast(failMessage != null ? failMessage : "No hay ninguna app en este móvil para abrir esto.",
+            onToast(failMessage != null ? failMessage : "Não há nenhuma app neste telemóvel para abrir isto.",
                     FamilyStore.TOAST_WARNING);
         }
     }
@@ -250,7 +250,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
             startActivityForResult(i, REQ_PICK_IMAGE);
         } catch (ActivityNotFoundException e) {
             pendingImage = null;
-            onToast("No hay ninguna galería de fotos en este móvil.", FamilyStore.TOAST_WARNING);
+            onToast("Não há nenhuma galeria de fotos neste telemóvel.", FamilyStore.TOAST_WARNING);
         }
     }
 
@@ -273,7 +273,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
             startActivityForResult(i, REQ_PICK_IMAGES);
         } catch (ActivityNotFoundException e) {
             pendingUris = null;
-            onToast("No hay ninguna galería de fotos en este móvil.", FamilyStore.TOAST_WARNING);
+            onToast("Não há nenhuma galeria de fotos neste telemóvel.", FamilyStore.TOAST_WARNING);
         }
     }
 
@@ -545,7 +545,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         labelView.setEllipsize(TextUtils.TruncateAt.END);
         labelView.setMaxWidth(Ui.dp(this, 150));
         cloudButton.addView(labelView);
-        cloudButton.setContentDescription(label + ". Abre la conexión con los móviles");
+        cloudButton.setContentDescription(label + ". Abre a ligação com os telemóveis");
         cloudButton.setBackground(Ui.pressable(Ui.withAlpha(color, 0.10f), Ui.dp(this, 18)));
     }
 
@@ -716,7 +716,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         LinearLayout page = Ui.page(this);
         LinearLayout card = Ui.card(this);
         card.addView(Ui.cardHeader(this, "Algo ha fallado al dibujar esta pantalla",
-                "Prueba otra pestaña o vuelve a abrir la app. (" + ex.getClass().getSimpleName() + ")",
+                "Experimenta outro separador ou volta a abrir a app. (" + ex.getClass().getSimpleName() + ")",
                 R.drawable.ic_warning, Ui.DANGER));
         page.addView(card);
         return Ui.scroll(this, page);

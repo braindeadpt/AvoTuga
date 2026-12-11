@@ -21,7 +21,7 @@ final class RemoteFamilyPanel {
     private RemoteFamilyPanel() {}
 
     static void add(Activity a, LinearLayout col, Runnable rerender) {
-        col.addView(header(a, "App de la familia (a distancia)"));
+        col.addView(header(a, "App da família (à distância)"));
         addPairing(a, col);
         addButtonsList(a, col, rerender);
         addRecentOrders(a, col);
@@ -32,7 +32,7 @@ final class RemoteFamilyPanel {
 
     private static void addCredits(Activity a, LinearLayout col) {
         col.addView(FamilyPanelViews.paragraph(a, AskWeather.CREDIT
-                + ". Noticias: titulares RSS de El Mundo, ABC o Europa Press."), FamilyPanelViews.params(a, 16));
+                + ". Notícias: títulos RSS da RTP, do Público ou do Observador."), FamilyPanelViews.params(a, 16));
     }
 
     // ---- Pairing code ----
@@ -45,7 +45,7 @@ final class RemoteFamilyPanel {
         box.setPadding(pad, pad, pad, pad);
         box.setBackground(Ui.rounded(a, R.color.attention_bg, 16));
 
-        TextView help = Ui.text(a, "En la app de la familia, toca «Vincular con su móvil» y escribe este código:",
+        TextView help = Ui.text(a, "Na app da família, toca em «Ligar ao telemóvel» e escreve este código:",
                 Ui.Type.CAPTION, R.color.attention_ink);
         box.addView(help);
         // The size comes from the autosize range below (18-34 dp), as before.
@@ -57,12 +57,12 @@ final class RemoteFamilyPanel {
         code.setTextIsSelectable(true);
         code.setPadding(0, Ui.dp(a, 12), 0, Ui.dp(a, 12));
         box.addView(code, matchWrap());
-        TextView note = FamilyPanelViews.paragraph(a, "Quien tenga este código puede mandar órdenes a este móvil. "
-                + "No lo compartas fuera de la familia.");
+        TextView note = FamilyPanelViews.paragraph(a, "Quem tiver este código pode mandar ordens a este telemóvel. "
+                + "Não o partilhes fora da família.");
         box.addView(note);
-        addBtn(a, box, "Generar un código nuevo", () -> confirmNewCode(a, code));
+        addBtn(a, box, "Gerar um código novo", () -> confirmNewCode(a, code));
 
-        addBtn(a, col, "Vincular la app de la familia", () -> {
+        addBtn(a, col, "Ligar a app da família", () -> {
             if (RemoteStore.pairingCode(a).isEmpty()) RemoteStore.regeneratePairingCode(a);
             code.setText(RemoteSigning.formatCode(RemoteStore.pairingCode(a)));
             box.setVisibility(box.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
@@ -75,10 +75,10 @@ final class RemoteFamilyPanel {
     private static void confirmNewCode(Activity a, TextView code) {
         FamilyActivity panel = a instanceof FamilyActivity ? (FamilyActivity) a : null;
         AlertDialog dialog = new AlertDialog.Builder(a)
-                .setTitle("¿Generar un código nuevo?")
-                .setMessage("La app de la familia dejará de poder mandar órdenes a este móvil "
-                        + "hasta que escribáis el código nuevo en ella.")
-                .setPositiveButton("Sí, generar", (d, w) -> {
+                .setTitle("Gerar um código novo?")
+                .setMessage("A app da família deixará de poder mandar ordens a este telemóvel "
+                        + "até escreverem o código novo nela.")
+                .setPositiveButton("Sim, gerar", (d, w) -> {
                     if (panel != null && !panel.panelOpen()) return;
                     RemoteStore.regeneratePairingCode(a);
                     code.setText(RemoteSigning.formatCode(RemoteStore.pairingCode(a)));
@@ -94,15 +94,15 @@ final class RemoteFamilyPanel {
 
     private static void addButtonsList(Activity a, LinearLayout col, Runnable rerender) {
         List<RemoteStore.CustomButton> buttons = RemoteStore.buttons(a);
-        col.addView(subHeader(a, "Botones propios en inicio (" + buttons.size() + " de "
+        col.addView(subHeader(a, "Botões próprios no início (" + buttons.size() + " de "
                 + RemoteStore.MAX_BUTTONS + "):"));
         if (buttons.isEmpty()) {
-            col.addView(FamilyPanelViews.paragraph(a, "Ninguno. La familia los pone desde su app."));
+            col.addView(FamilyPanelViews.paragraph(a, "Nenhum. A família põe-nos a partir da app."));
             return;
         }
         for (RemoteStore.CustomButton b : buttons) {
             String what = b.isWeb() ? b.url : PackageOps.appLabel(a, b.packageName);
-            addBtn(a, col, "Quitar «" + b.label + "» · " + what, () -> {
+            addBtn(a, col, "Tirar «" + b.label + "» · " + what, () -> {
                 RemoteStore.removeButton(a, b.itemId);
                 RemoteState.changed(a);
                 RemoteInventory.requestUploadIfChanged(a);
@@ -115,9 +115,9 @@ final class RemoteFamilyPanel {
 
     private static void addRecentOrders(Activity a, LinearLayout col) {
         List<RemoteStore.RecentOrder> orders = RemoteStore.recentOrders(a);
-        col.addView(subHeader(a, "Últimas órdenes recibidas:"));
+        col.addView(subHeader(a, "Últimas ordens recebidas:"));
         if (orders.isEmpty()) {
-            col.addView(FamilyPanelViews.paragraph(a, "Todavía ninguna."));
+            col.addView(FamilyPanelViews.paragraph(a, "Ainda nenhuma."));
             return;
         }
         SimpleDateFormat hm = new SimpleDateFormat("dd/MM HH:mm", new Locale("pt", "PT"));
@@ -141,7 +141,7 @@ final class RemoteFamilyPanel {
             case RemoteOrder.Outcome.REJECTED:
                 return "Rechazado";
             default:
-                return "No se pudo";
+                return "Não foi possível";
         }
     }
 
@@ -150,8 +150,8 @@ final class RemoteFamilyPanel {
             case "hide_app": return "Ocultar";
             case "show_app": return "Mostrar";
             case "open_app": return "Abrir";
-            case "add_button": return "Poner botón";
-            case "remove_button": return "Quitar botón";
+            case "add_button": return "Pôr botão";
+            case "remove_button": return "Tirar botão";
             case "refresh_apps": return "Actualizar lista";
             default: return kind;
         }

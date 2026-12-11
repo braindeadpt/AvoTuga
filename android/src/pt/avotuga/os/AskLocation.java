@@ -86,14 +86,14 @@ final class AskLocation {
         }
     }
 
-    /** "Estás en casa.", "Estás en la calle Mayor, 5, en Madrid." or null when it cannot tell. */
+    /** "Está em casa.", "Está na Rua Augusta, 5, em Lisboa." or null when it cannot tell. */
     static String describe(Context c, Spot s) {
         if (s == null || !s.real) return null;
         for (AbueloStore.GeofenceZone z : AbueloStore.geofences(c)) {
             float[] d = new float[1];
             Location.distanceBetween(s.lat, s.lon, z.lat, z.lon, d);
             if (d[0] <= Math.max(z.radiusMeters, 60f)) {
-                return "home".equals(z.kind) ? "Estás en casa." : "Estás en " + z.name + ".";
+                return "home".equals(z.kind) ? "Está em casa." : "Está em " + z.name + ".";
             }
         }
         Address a = address(c, s);
@@ -102,9 +102,9 @@ final class AskLocation {
         String number = a.getSubThoroughfare();
         String town = a.getLocality() != null ? a.getLocality() : a.getSubAdminArea();
         if (street == null && town == null) return null;
-        StringBuilder sb = new StringBuilder("Estás");
-        if (street != null) sb.append(" en ").append(street).append(number != null ? ", " + number : "");
-        if (town != null) sb.append(street != null ? ", en " : " en ").append(town);
+        StringBuilder sb = new StringBuilder("Está");
+        if (street != null) sb.append(" em ").append(street).append(number != null ? ", " + number : "");
+        if (town != null) sb.append(street != null ? ", em " : " em ").append(town);
         return sb.append('.').toString();
     }
 

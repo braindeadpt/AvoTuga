@@ -251,7 +251,7 @@ final class HomeV2 {
         NET.execute(() -> {
             CloudClient.Response r = CloudClient.request(url, key, "DELETE", path, null, null);
             MAIN.post(() -> {
-                if (!r.ok()) store.showToast("No se pudo quitar el aviso: " + RemoteCloud.reason(r), FamilyStore.TOAST_WARNING);
+                if (!r.ok()) store.showToast("Não foi possível tirar o aviso: " + RemoteCloud.reason(r), FamilyStore.TOAST_WARNING);
                 if (onDone != null) onDone.run();
             });
         });

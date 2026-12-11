@@ -304,9 +304,9 @@ final class PhotoRules {
     static String reason(String category) {
         if (category == null) return "no hay conexión";
         switch (category) {
-            case "NOT_READY": return "la nube todavía no está preparada para fotos";
+            case "NOT_READY": return "a nuvem ainda não está preparada para fotos";
             case "REFUSED":
-            case "FULL": return "su espacio de fotos está lleno";
+            case "FULL": return "o espaço de fotos está cheio";
             case "TOO_BIG": return "la foto es demasiado grande";
             case "BAD_KEY": return "la clave de la nube no es válida";
             default: return "no hay conexión";

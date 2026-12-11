@@ -4,7 +4,7 @@ import android.content.Context;
 
 /**
  * Pairing code per grandparent (docs/REMOTE_ORDERS.md §2): the 16 characters shown on the
- * phone in FAMILIA > Vincular la app de la familia. Kept only on this device, in this app's own
+ * phone in FAMILIA > Ligar la app de la familia. Kept only on this device, in this app's own
  * prefs keyed by elder id (allowBackup is off), normalized. It is the HMAC key of every order.
  */
 final class RemotePairing {
@@ -45,9 +45,9 @@ final class RemotePairing {
     static String whyInvalid(String typed) {
         if (RemoteSigning.normalizeCode(typed) != null) return null;
         String t = typed == null ? "" : typed.toUpperCase(java.util.Locale.ROOT).replaceAll("[\\s-]", "");
-        if (t.isEmpty()) return "Escribe el código que sale en su móvil.";
+        if (t.isEmpty()) return "Escreve o código que aparece no telemóvel.";
         if (t.length() != RemoteSigning.CODE_LENGTH) {
-            return "El código tiene 16 letras y números; has escrito " + t.length() + ".";
+            return "O código tem 16 letras e números; escreveste " + t.length() + ".";
         }
         return "Ese código no es válido: no lleva las letras I ni O ni los números 0 ni 1. Revísalo.";
     }

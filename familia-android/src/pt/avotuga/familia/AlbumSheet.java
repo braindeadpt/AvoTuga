@@ -20,8 +20,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * «Su álbum de fotos»: the photos sent to her FOTOS album (R4 rows plus this device's pending
- * sends), the signature, «Mandar fotos», and «Quitar». Full-screen sheet; the family app may scroll.
+ * «O álbum de fotos»: the photos sent to her FOTOS album (R4 rows plus this device's pending
+ * sends), the signature, «Enviar fotos», and «Quitar». Full-screen sheet; the family app may scroll.
  */
 final class AlbumSheet {
     private AlbumSheet() {}
@@ -46,7 +46,7 @@ final class AlbumSheet {
     }
 
     // ==========================================================================================
-    // «Mandar fotos» (card and sheet)
+    // «Enviar fotos» (card and sheet)
 
     /** Asks for the signature on the first send with an empty name, then opens the picker. */
     static void startSend(MainActivity a, String elderId) {
@@ -63,7 +63,7 @@ final class AlbumSheet {
         box.addView(helper);
         field.addTextChangedListener(new SimpleWatcher(s -> helper.setText(helperText(s))));
         new AlertDialog.Builder(a)
-                .setTitle("¿Con qué nombre las mandas?")
+                .setTitle("Com que nome as envias?")
                 .setView(box)
                 .setPositiveButton("Seguir", (d, w) -> {
                     o.setSenderName(field.getText().toString());
@@ -103,8 +103,8 @@ final class AlbumSheet {
 
     private static String helperText(String typed) {
         String name = PhotoRules.cleanSender(typed);
-        return name.isEmpty() ? "Si lo dejas vacío pondrá «Te la mandó tu familia»."
-                : "Máximo 10 letras. En su móvil pondrá «Te la mandó " + name + "».";
+        return name.isEmpty() ? "Se o deixares vazio, fica «Enviada pela família»."
+                : "Máximo de 10 letras. No telemóvel fica «Enviada por " + name + "».";
     }
 
     // ==========================================================================================
@@ -114,13 +114,13 @@ final class AlbumSheet {
         if (open != null && open.dialog.isShowing()) return;
         FamilyStore store = a.store();
         PhotoOutbox o = PhotoOutbox.get(a);
-        Ui.Sheet sheet = new Ui.Sheet(a, "Su álbum de fotos", null);
+        Ui.Sheet sheet = new Ui.Sheet(a, "O álbum de fotos", null);
         sheet.setCancelLabel("Hecho");
         open = sheet;
         LinearLayout body = sheet.body();
 
         LinearLayout signCard = Ui.card(a, 0);
-        TextView signLabel = Ui.text(a, "Tu nombre en las fotos", 15, Ui.TEXT, true);
+        TextView signLabel = Ui.text(a, "O teu nome nas fotos", 15, Ui.TEXT, true);
         signLabel.setPadding(Ui.dp(a, 16), Ui.dp(a, 12), Ui.dp(a, 16), 0);
         signCard.addView(signLabel);
         EditText field = signatureField(a, o.senderName());
@@ -138,14 +138,14 @@ final class AlbumSheet {
         LinearLayout.LayoutParams blp = Ui.matchWrap();
         blp.topMargin = Ui.dp(a, 14);
         blp.bottomMargin = Ui.dp(a, 8);
-        body.addView(Ui.primaryButton(a, "Mandar fotos", Ui.PHOTOS_BLUE, v -> startSend(a, elderId)), blp);
+        body.addView(Ui.primaryButton(a, "Enviar fotos", Ui.PHOTOS_BLUE, v -> startSend(a, elderId)), blp);
         TextView status = Ui.caption(a, "");
         status.setPadding(Ui.dp(a, 4), 0, Ui.dp(a, 4), Ui.dp(a, 8));
         body.addView(status);
         LinearLayout grid = Ui.vertical(a);
         body.addView(grid, Ui.matchWrap());
-        body.addView(Ui.footer(a, "Las verá de la más nueva a la más antigua. Sin wifi, cada foto gasta en su móvil como medio mega de datos."));
-        body.addView(Ui.footer(a, "Las fotos viajan sin la ubicación ni los datos de la cámara y se guardan en vuestra nube familiar. Manda solo fotos de personas que estén de acuerdo."));
+        body.addView(Ui.footer(a, "Vê-as da mais nova para a mais antiga. Sem wifi, cada foto gasta no telemóvel cerca de meio mega de dados."));
+        body.addView(Ui.footer(a, "As fotos viajam sem a localização nem os dados da câmara e ficam guardadas na vossa nuvem familiar. Envia só fotos de pessoas que concordem."));
 
         Runnable render = () -> renderGrid(a, store, o, elderId, grid, status);
         FamilyStore.Listener listener = render::run;
@@ -198,9 +198,9 @@ final class AlbumSheet {
             boolean offline = PhotoRules.Cat.OFFLINE.name().equals(j.error);
             if (j.isFinished() || (!j.error.isEmpty() && !offline)) {
                 t.failed = true;
-                t.caption = "No se pudo enviar. Toca para reintentar.";
+                t.caption = "Não foi possível enviar. Toca para tentar outra vez.";
             } else {
-                t.caption = offline ? "Esperando conexión" : "Enviando…";
+                t.caption = offline ? "À espera de ligação" : "Enviando…";
             }
             tiles.add(t);
         }
@@ -216,9 +216,9 @@ final class AlbumSheet {
                 tiles.add(t);
             }
         }
-        if (st != null && st.cat == PhotoRules.Cat.NOT_READY) status.setText("La nube todavía no está preparada para fotos.");
-        else if (PhotoRules.albumFull(shown)) status.setText("Su álbum ya tiene 60 fotos. Quita alguna para mandar más.");
-        else if (st != null && st.cat == PhotoRules.Cat.OK) status.setText(shown == 0 ? "Todavía no le has mandado fotos." : shown + " de 60 fotos en su álbum");
+        if (st != null && st.cat == PhotoRules.Cat.NOT_READY) status.setText("A nuvem ainda não está preparada para fotos.");
+        else if (PhotoRules.albumFull(shown)) status.setText("O álbum já tem 60 fotos. Tira alguma para enviares mais.");
+        else if (st != null && st.cat == PhotoRules.Cat.OK) status.setText(shown == 0 ? "Ainda não lhe enviaste fotos." : shown + " de 60 fotos no álbum");
         else status.setText("");
 
         LinearLayout row = null;
@@ -278,8 +278,8 @@ final class AlbumSheet {
     }
 
     private static void confirmRemove(MainActivity a, FamilyStore store, PhotoOutbox o, String elderId, String uuid) {
-        Ui.confirm(a, "¿Quitar esta foto de su móvil?", "Desaparecerá de su álbum la próxima vez que su móvil se conecte.",
-                "Quitar", () -> o.removeAlbum(store, elderId, uuid));
+        Ui.confirm(a, "Tirar esta foto do telemóvel?", "Desaparece do álbum da próxima vez que o telemóvel se ligar.",
+                "Tirar", () -> o.removeAlbum(store, elderId, uuid));
     }
 
     /** «Pilar · 8 dic», or «8 dic» with no name. */

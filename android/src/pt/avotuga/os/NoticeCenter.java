@@ -69,7 +69,7 @@ public final class NoticeCenter {
      * Stored as senderName when there is no number or sender, for readers of the raw field (the old
      * home banner, the assistant). The screens use senderLabel, which turns them into «NÚMERO OCULTO».
      */
-    static final String HIDDEN_NAME = "Número oculto";
+    static final String HIDDEN_NAME = "Número privado";
     static final String NO_SENDER_NAME = "Aviso";
 
     public static final String ACTION_NOTICES_CHANGED = "pt.avotuga.os.NOTICES_CHANGED";

@@ -16,18 +16,18 @@ final class PhotoCopy {
 
     /** Estado card queue line when every queued photo waits for the network. */
     static String waiting(int n) {
-        return n == 1 ? "1 foto esperando conexión. Se enviará sola."
-                : String.format(Locale.ROOT, "%d fotos esperando conexión. Se enviarán solas.", n);
+        return n == 1 ? "1 foto à espera de ligação. É enviada sozinha."
+                : String.format(Locale.ROOT, "%d fotos à espera de ligação. São enviadas sozinhas.", n);
     }
 
     /** Estado card backfill line: face or box photos kept only on this device. */
     static String backfill(int n) {
-        return n == 1 ? "Tienes 1 foto de una cara o de una caja guardada solo en este móvil."
-                : String.format(Locale.ROOT, "Tienes %d fotos de caras o cajas guardadas solo en este móvil.", n);
+        return n == 1 ? "Tens 1 foto de uma cara ou de uma caixa guardada só neste telemóvel."
+                : String.format(Locale.ROOT, "Tens %d fotos de caras ou caixas guardadas só neste telemóvel.", n);
     }
 
     /** The backfill button. */
     static String backfillButton(int n) {
-        return n == 1 ? "Mandarla a su móvil" : "Mandarlas a su móvil";
+        return n == 1 ? "Enviá-la para o telemóvel" : "Enviá-las para o telemóvel";
     }
 }

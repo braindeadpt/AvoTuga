@@ -75,10 +75,10 @@ final class CloudClient {
             try {
                 url = new URL(baseUrl + "/rest/v1/" + path);
                 if (!"https".equals(url.getProtocol()) && !"http".equals(url.getProtocol())) {
-                    return new Response(0, "", "la dirección de la nube no es válida.");
+                    return new Response(0, "", "o endereço da nuvem não é válido.");
                 }
             } catch (java.net.MalformedURLException e) {
-                return new Response(0, "", "la dirección de la nube no es válida.");
+                return new Response(0, "", "o endereço da nuvem não é válido.");
             }
             conn = (HttpURLConnection) url.openConnection();
             conn.setConnectTimeout(TIMEOUT_MS);

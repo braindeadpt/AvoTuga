@@ -394,7 +394,7 @@ final class Ui {
         return b;
     }
 
-    /** Text-only button (links, "Añadir un lugar"). iconRes 0 = no icon. */
+    /** Text-only button (links, "Adicionar um lugar"). iconRes 0 = no icon. */
     static LinearLayout linkButton(Context c, int iconRes, String label, int color, View.OnClickListener l) {
         LinearLayout r = row(c);
         r.setPadding(0, dp(c, 8), dp(c, 8), dp(c, 8));
@@ -412,7 +412,7 @@ final class Ui {
         return r;
     }
 
-    /** Destructive full-width row button for the bottom of editors ("Quitar contacto"). */
+    /** Destructive full-width row button for the bottom of editors ("Tirar contacto"). */
     static View destructiveRow(Context c, String label, View.OnClickListener l) {
         LinearLayout card = card(c, 0);
         TextView t = text(c, label, 16, DANGER, false);
@@ -638,7 +638,7 @@ final class Ui {
     }
 
     // ---- Dialogs -------------------------------------------------------------------------
-    /** Confirmation with a red action ("Quitar") and "Cancelar". message may be null. */
+    /** Confirmation with a red action ("Tirar") and "Cancelar". message may be null. */
     static void confirm(Context c, String title, String message, String destructiveLabel, Runnable onConfirm) {
         AlertDialog.Builder b = new AlertDialog.Builder(c).setTitle(title)
                 .setPositiveButton(destructiveLabel, (d, w) -> onConfirm.run())

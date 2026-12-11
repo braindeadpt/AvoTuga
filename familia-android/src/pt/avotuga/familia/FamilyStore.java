@@ -413,7 +413,7 @@ final class FamilyStore {
                 // never for NULL
             }
         }
-        showToast("La persona elegida para Urgencia ya no está en sus contactos. Urgencia llamará a la cara 1.",
+        showToast("A pessoa escolhida para Urgência já não está nos contactos. Urgência ligará à cara 1.",
                 TOAST_WARNING);
     }
 
@@ -495,7 +495,7 @@ final class FamilyStore {
         return set;
     }
 
-    /** Lets unknown callers through for some hours ("Espera al médico"). */
+    /** Lets unknown callers through for some hours ("À espera do médico"). */
     void openDoctorWindow(String elderId, int hours) {
         Models.Elder e = elder(elderId);
         if (e == null) return;
@@ -503,7 +503,7 @@ final class FamilyStore {
         e.doctorWindowUntil = until;
         changed();
         sendDoctorWindow(e, Models.isoUtc(until),
-                "Ventana para el médico abierta hasta las " + Models.hourMinute(until));
+                "Janela para o médico aberta até às " + Models.hourMinute(until));
     }
 
     void closeDoctorWindow(String elderId) {
@@ -511,7 +511,7 @@ final class FamilyStore {
         if (e == null) return;
         e.doctorWindowUntil = 0;
         changed();
-        sendDoctorWindow(e, null, "Ventana para el médico cerrada");
+        sendDoctorWindow(e, null, "Janela para o médico fechada");
     }
 
     private void sendDoctorWindow(Models.Elder e, String iso, String what) {
@@ -612,7 +612,7 @@ final class FamilyStore {
         deleteRemote(T_CONTACTS, remote,
                 removed.size() == 1 ? "Contacto «" + removed.get(0).name + "» quitado" : "Contactos quitados",
                 nameOf(elderId),
-                lastOne ? "Su móvil conservará sus contactos hasta que añadas otro." : null);
+                lastOne ? "O telemóvel conservará os contactos até adicionares outro." : null);
     }
 
     /** Moves the contact at position `from` of contactsFor(elderId) to position `to` (final index). */
@@ -669,7 +669,7 @@ final class FamilyStore {
         for (int k = 0; k < reminders.size(); k++) if (reminders.get(k).id.equals(r.id)) i = k;
         if (i >= 0) reminders.set(i, r); else reminders.add(r);
         changed();
-        upsertRow(T_REMINDERS, r.id, payloadOrNull(r), "Aviso de las " + r.timeHm + " guardado", nameOf(r.elderId), true);
+        upsertRow(T_REMINDERS, r.id, payloadOrNull(r), "Aviso das " + r.timeHm + " guardado", nameOf(r.elderId), true);
     }
 
     /** Removes reminders here; in the cloud they are switched off (active=false), the phone drops them. */
@@ -689,9 +689,9 @@ final class FamilyStore {
         changed();
         boolean lastOne = remindersFor(elderId).isEmpty();
         deleteRemote(T_REMINDERS, remote,
-                removed.size() == 1 ? "Aviso de las " + removed.get(0).timeHm + " quitado" : "Avisos quitados",
+                removed.size() == 1 ? "Aviso das " + removed.get(0).timeHm + " quitado" : "Avisos quitados",
                 nameOf(elderId),
-                lastOne ? "Ojo: su móvil seguirá avisando hasta que añadas otra medicina." : null);
+                lastOne ? "Atenção: o telemóvel continuará a avisar até adicionares outro remédio." : null);
     }
 
     // ==========================================================================================
@@ -761,7 +761,7 @@ final class FamilyStore {
     private void upsertRow(String table, String id, JSONObject payload, String what, String elderName,
                            boolean report, Done<Models.Outcome> then) {
         if (!isCloudConfigured() || payload == null) {
-            Models.Outcome o = payload == null ? Models.Outcome.failed("datos no válidos.") : Models.Outcome.LOCAL_ONLY;
+            Models.Outcome o = payload == null ? Models.Outcome.failed("dados inválidos.") : Models.Outcome.LOCAL_ONLY;
             if (report) report(o, what, elderName);
             if (then != null) then.done(o);
             return;
@@ -803,7 +803,7 @@ final class FamilyStore {
             }
             changed();
             if (worst.isFailed()) {
-                showToast(what + " en esta app, pero la nube no lo aceptó: " + worst.why + " Se reintentará.", TOAST_WARNING);
+                showToast(what + " nesta app, mas a nuvem não o aceitou: " + worst.why + " Vai tentar-se outra vez.", TOAST_WARNING);
             } else if (lastOneWarning != null) {
                 showToast(what + ". " + lastOneWarning, TOAST_INFO);
             } else {
@@ -833,7 +833,7 @@ final class FamilyStore {
         if (r.status == 401 || r.status == 403) return Models.Outcome.failed("sin permiso (HTTP " + r.status + ").");
         if (r.status < 200 || r.status >= 300) return Models.Outcome.failed("HTTP " + r.status + cloudMessage(r) + ".");
         if (mustMatch && r.rows().length() == 0) {
-            return Models.Outcome.failed("la nube no encontró a esta persona (¿reglas de acceso?).");
+            return Models.Outcome.failed("a nuvem não encontrou esta pessoa (regras de acesso?).");
         }
         return Models.Outcome.OK;
     }
@@ -858,17 +858,17 @@ final class FamilyStore {
     /** Tells the family honestly where a change ended up. */
     private void report(Models.Outcome outcome, String what, String elderName) {
         if (what == null) return;
-        String who = elderName == null || elderName.isEmpty() ? "su móvil" : "el móvil de " + elderName;
-        String whoCap = elderName == null || elderName.isEmpty() ? "Su móvil" : "El móvil de " + elderName;
+        String who = elderName == null || elderName.isEmpty() ? "o telemóvel" : "o telemóvel de " + elderName;
+        String whoCap = elderName == null || elderName.isEmpty() ? "O telemóvel" : "O telemóvel de " + elderName;
         switch (outcome.kind) {
             case Models.Outcome.LOCAL:
-                showToast(what + " en esta app. Aún no llega " + (who.startsWith("el ") ? "al " + who.substring(3) : "a " + who) + ": falta conectar la nube.", TOAST_INFO);
+                showToast(what + " nesta app. Ainda não chega " + (who.startsWith("el ") ? "al " + who.substring(3) : "a " + who) + ": falta ligar a nuvem.", TOAST_INFO);
                 break;
             case Models.Outcome.SENT:
-                showToast(what + ". " + whoCap + " lo recoge en unos " + PHONE_SYNC_MINUTES + " minutos.", TOAST_SUCCESS);
+                showToast(what + ". " + whoCap + " apanha-o dentro de " + PHONE_SYNC_MINUTES + " minutos.", TOAST_SUCCESS);
                 break;
             default:
-                showToast(what + " en esta app, pero la nube no lo aceptó: " + outcome.why, TOAST_WARNING);
+                showToast(what + " nesta app, mas a nuvem não o aceitou: " + outcome.why, TOAST_WARNING);
         }
     }
 
@@ -941,9 +941,9 @@ final class FamilyStore {
             } else if (r.error != null) {
                 setFailed(r.error);
             } else if (r.status == 401 || r.status == 403) {
-                setFailed("la clave no es válida (HTTP " + r.status + ").");
+                setFailed("a chave não é válida (HTTP " + r.status + ").");
             } else if (r.status == 404) {
-                setFailed("no existe la tabla «elders»: falta aplicar la migración.");
+                setFailed("não existe a tabela «elders»: falta aplicar a migração.");
             } else if (r.status < 200 || r.status >= 300) {
                 setFailed("HTTP " + r.status + cloudMessage(r) + ".");
             } else {
@@ -953,7 +953,7 @@ final class FamilyStore {
                     if (!id.isEmpty()) ids.add(id);
                 }
                 if (ids.isEmpty()) {
-                    setFailed("conecta, pero no ve a ningún abuelo. Faltan las reglas de acceso (RLS) en Supabase.");
+                    setFailed("liga, mas não vê nenhum avô. Faltam as regras de acesso (RLS) no Supabase.");
                 } else {
                     setOk();
                 }
@@ -1034,13 +1034,13 @@ final class FamilyStore {
             }
             changed();
             if (failures > 0) {
-                showToast("Conectado, pero " + failures + (failures == 1 ? " cosa no se pudo" : " cosas no se pudieron")
-                        + " subir. Revisa las reglas de acceso de Supabase.", TOAST_WARNING);
+                showToast("Ligado, mas " + failures + (failures == 1 ? " coisa não se pôde" : " coisas não se puderam")
+                        + " enviar. Revê as regras de acesso do Supabase.", TOAST_WARNING);
             } else if (droppedCount > 0) {
-                showToast("Conectado. Se quitaron los datos de ejemplo, también lo que añadiste a los abuelos "
-                        + "de ejemplo, que no existen en la nube.", TOAST_INFO);
+                showToast("Ligado. Os dados de exemplo foram tirados, incluindo o que adicionaste aos avós "
+                        + "de exemplo, que não existem na nuvem.", TOAST_INFO);
             } else {
-                showToast("Conectado. Se quitaron los datos de ejemplo y se subió lo que añadiste.", TOAST_SUCCESS);
+                showToast("Ligado. Os dados de exemplo foram tirados e o que adicionaste foi enviado.", TOAST_SUCCESS);
             }
             if (then != null) then.run();
         });
@@ -1174,11 +1174,11 @@ final class FamilyStore {
             return res;
         }
         if (res.elders.status == 401 || res.elders.status == 403) {
-            res.error = "la clave no es válida (HTTP " + res.elders.status + ").";
+            res.error = "a chave não é válida (HTTP " + res.elders.status + ").";
             return res;
         }
         if (!res.elders.ok()) {
-            res.error = "HTTP " + res.elders.status + " al leer los abuelos.";
+            res.error = "HTTP " + res.elders.status + " ao ler os avós.";
             return res;
         }
         JSONArray rows = res.elders.rows();
@@ -1187,7 +1187,7 @@ final class FamilyStore {
             if (!id.isEmpty()) res.ids.add(id);
         }
         if (res.ids.isEmpty()) {
-            res.error = "conecta, pero no ve a ningún abuelo. Faltan las reglas de acceso (RLS) en Supabase.";
+            res.error = "liga, mas não vê nenhum avô. Faltam as regras de acesso (RLS) no Supabase.";
             return res;
         }
         StringBuilder in = new StringBuilder("in.(");
@@ -1210,10 +1210,10 @@ final class FamilyStore {
         // Voice assistant alerts not yet marked seen (a missing table just means none).
         res.alerts = CloudClient.request(url, key, "GET",
                 "elder_alerts?elder_id=" + ids + "&seen_at=is.null&order=created_at.desc&limit=20", null, null);
-        if (!res.telemetry.ok()) res.error = "HTTP " + res.telemetry.status + " al leer el estado.";
-        else if (!res.reminders.ok()) res.error = listError(res.reminders, "las medicinas");
-        else if (!res.contacts.ok()) res.error = listError(res.contacts, "los contactos");
-        else if (!res.geofences.ok()) res.error = listError(res.geofences, "los lugares");
+        if (!res.telemetry.ok()) res.error = "HTTP " + res.telemetry.status + " ao ler o estado.";
+        else if (!res.reminders.ok()) res.error = listError(res.reminders, "os remédios");
+        else if (!res.contacts.ok()) res.error = listError(res.contacts, "os contactos");
+        else if (!res.geofences.ok()) res.error = listError(res.geofences, "os lugares");
         return res;
     }
 
@@ -1350,7 +1350,7 @@ final class FamilyStore {
         if (!row.isNull("latitude") && !row.isNull("longitude") && row.has("latitude") && row.has("longitude")) {
             e.latitude = row.optDouble("latitude", e.latitude);
             e.longitude = row.optDouble("longitude", e.longitude);
-            e.locationName = "Última posición de su móvil";
+            e.locationName = "Última posição do telemóvel";
             e.hasLiveLocation = true;
         } else {
             // The phone clears its position when it has none from the last 30 minutes.
@@ -1521,7 +1521,7 @@ final class FamilyStore {
 
     /**
      * An editor's copy brings the photo fields it had when it opened; the store's are newer (a
-     * send, an adoption or «Quitar foto» may have happened meanwhile), so they win.
+     * send, an adoption or «Tirar foto» may have happened meanwhile), so they win.
      */
     private static void keepStorePhotoFields(Models.Contact edited, Models.Contact live) {
         if (live == null) return;
@@ -1604,7 +1604,7 @@ final class FamilyStore {
         changed();
     }
 
-    /** «Quitar foto»: removed here now, and from the cloud and her phone through the outbox. */
+    /** «Tirar foto»: removed here now, and from the cloud and her phone through the outbox. */
     void removePhoto(String kind, String rowId) {
         String elderId;
         String oldPath;
@@ -1771,19 +1771,19 @@ final class FamilyStore {
         loadSample();
         lastElderSync = null;
         changed();
-        showToast("Datos de ejemplo restaurados", TOAST_INFO);
+        showToast("Dados de exemplo restaurados", TOAST_INFO);
     }
 
-    /** "dentro de / hace" text for an epoch ms, in Spanish ("ahora mismo", "hace 5 minutos"...). */
+    /** "dentro de / há" text for an epoch ms, in Spanish ("agora mesmo", "há 5 minutos"...). */
     static String relative(long ms) {
         long diff = System.currentTimeMillis() - ms;
-        if (diff < 45_000) return "ahora mismo";
+        if (diff < 45_000) return "agora mesmo";
         long min = diff / 60_000;
-        if (min < 1) return "hace menos de un minuto";
-        if (min < 60) return min == 1 ? "hace 1 minuto" : String.format(Locale.ROOT, "hace %d minutos", min);
+        if (min < 1) return "há menos de um minuto";
+        if (min < 60) return min == 1 ? "há 1 minuto" : String.format(Locale.ROOT, "há %d minutos", min);
         long h = min / 60;
-        if (h < 24) return h == 1 ? "hace 1 hora" : String.format(Locale.ROOT, "hace %d horas", h);
+        if (h < 24) return h == 1 ? "há 1 hora" : String.format(Locale.ROOT, "há %d horas", h);
         long d = h / 24;
-        return d == 1 ? "hace 1 día" : String.format(Locale.ROOT, "hace %d días", d);
+        return d == 1 ? "há 1 dia" : String.format(Locale.ROOT, "há %d dias", d);
     }
 }

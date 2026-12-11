@@ -8,8 +8,8 @@ import java.util.TimeZone;
 
 /**
  * The one line of an expired notice in «Avisos que ya no ve»: who, what and when, never the text
- * of a message (the cloud does not keep it). «Mensaje de Pilar · ayer 10:32»,
- * «Llamada perdida de Manolo (2 veces) · hoy 9:05», «Mensaje de número desconocido · lunes 8 dic, 18:40».
+ * of a message (the cloud does not keep it). «Mensaje de Pilar · ontem 10:32»,
+ * «Chamada perdida de Manolo (2 veces) · hoy 9:05», «Mensaje de número desconocido · lunes 8 dic, 18:40».
  * Anyone not in her contacts is only «número desconocido», even if an older cloud row still
  * carries a number or a sender name (privacy text, 2026-12-09).
  * Plain Java, so tools/HomeV2SelfTest runs it on a JVM.
@@ -43,11 +43,11 @@ final class NoticeText {
 
     static String title(boolean isCall, boolean known, String sender, String phone, int count) {
         String who = who(known, sender, phone);
-        return isCall ? "Llamada perdida de " + who + (count > 1 ? " (" + count + " veces)" : "")
+        return isCall ? "Chamada perdida de " + who + (count > 1 ? " (" + count + " veces)" : "")
                 : "Mensaje de " + who;
     }
 
-    /** «hoy 9:05», «ayer 10:32», «lunes 8 dic, 18:40»; "" when the time is unknown. */
+    /** «hoy 9:05», «ontem 10:32», «lunes 8 dic, 18:40»; "" when the time is unknown. */
     static String when(long atMs, long nowMs, TimeZone tz) {
         if (atMs <= 0) return "";
         SimpleDateFormat hm = new SimpleDateFormat("H:mm", ES);
@@ -55,7 +55,7 @@ final class NoticeText {
         String time = hm.format(new Date(atMs));
         long days = dayIndex(nowMs, tz) - dayIndex(atMs, tz);
         if (days == 0) return "hoy " + time;
-        if (days == 1) return "ayer " + time;
+        if (days == 1) return "ontem " + time;
         SimpleDateFormat day = new SimpleDateFormat("EEEE d MMM", ES);
         day.setTimeZone(tz);
         return day.format(new Date(atMs)).replace(".", "") + ", " + time;

@@ -32,7 +32,7 @@ final class RemindersScreen {
 
     /** Same quick suggestions as the iPhone editor. */
     private static final List<String> SUGGESTIONS = Arrays.asList(
-            "Pastilla de la tensión", "Pastilla del azúcar", "Sintrom", "Gotas de los ojos", "Análisis de sangre");
+            "Comprimido da tensão", "Comprimido do açúcar", "Sintrom", "Gotas para os olhos", "Análises ao sangue");
 
     /** The editor sheet while it is open, so a double tap does not open two. UI state only. */
     private static Ui.Sheet openSheet;
@@ -58,7 +58,7 @@ final class RemindersScreen {
             LinearLayout empty = Ui.page(a);
             LinearLayout card = Ui.card(a);
             card.addView(Ui.emptyState(a, R.drawable.ic_pill, "Sin abuelos",
-                    "Cuando la nube tenga a algún abuelo, aquí podrás ponerle sus medicinas.", null, null));
+                    "Quando a nuvem tiver algum avô, podes pôr-lhe aqui os remédios.", null, null));
             empty.addView(card);
             return Ui.scroll(a, empty);
         }
@@ -83,10 +83,10 @@ final class RemindersScreen {
             lp.rightMargin = Ui.dp(a, 14);
             row.addView(lead, lp);
             LinearLayout col = Ui.vertical(a);
-            col.addView(Ui.title(a, list.size() == 1 ? "1 aviso al día" : list.size() + " avisos al día"));
+            col.addView(Ui.title(a, list.size() == 1 ? "1 aviso por dia" : list.size() + " avisos por dia"));
             TextView sub = Ui.caption(a, live
-                    ? taken + " de " + list.size() + " tomas confirmadas en su móvil"
-                    : "Cuando su móvil esté conectado verás aquí si las confirma");
+                    ? taken + " de " + list.size() + " tomas confirmadas no telemóvel"
+                    : "Quando o telemóvel estiver ligado, vês aqui se as confirma");
             sub.setPadding(0, Ui.dp(a, 2), 0, 0);
             col.addView(sub);
             row.addView(col, Ui.weight1());
@@ -98,7 +98,7 @@ final class RemindersScreen {
         if (list.isEmpty()) {
             LinearLayout card = Ui.card(a);
             card.addView(Ui.emptyState(a, R.drawable.ic_pill, "Sin avisos",
-                    "Su móvil le avisará a pantalla completa y en voz alta a la hora de cada medicina.", null, null));
+                    "O telemóvel avisa-o em ecrã inteiro e em voz alta à hora de cada remédio.", null, null));
             page.addView(card);
         } else {
             page.addView(Ui.sectionHeader(a, "Avisos de " + e.name));
@@ -108,14 +108,14 @@ final class RemindersScreen {
                 card.addView(reminderRow(a, list.get(i), live && !list.get(i).isSample));
             }
             page.addView(card);
-            TextView foot = Ui.footer(a, "Toca un aviso para cambiarlo. Mantén pulsado para quitarlo.");
+            TextView foot = Ui.footer(a, "Toca num aviso para o mudar. Mantém premido para o tirar.");
             LinearLayout.LayoutParams flp = Ui.matchWrap();
             flp.bottomMargin = Ui.dp(a, 12);
             page.addView(foot, flp);
         }
 
         ScrollView scroll = Ui.scroll(a, page);
-        return Ui.withFloatingButton(a, scroll, "Añadir medicina", v -> {
+        return Ui.withFloatingButton(a, scroll, "Adicionar remédio", v -> {
             Models.Reminder r = new Models.Reminder();
             r.elderId = e.id;
             r.timeHm = "09:00";
@@ -144,7 +144,7 @@ final class RemindersScreen {
         LinearLayout pills = Ui.row(a);
         int count = 0;
         if (r.isFastingAlert) {
-            addPill(a, pills, Ui.pill(a, 0, "En ayunas", Ui.ORANGE), count++);
+            addPill(a, pills, Ui.pill(a, 0, "Em jejum", Ui.ORANGE), count++);
         }
         if (showStatus) {
             switch (r.status()) {
@@ -152,7 +152,7 @@ final class RemindersScreen {
                     addPill(a, pills, Ui.pill(a, R.drawable.ic_check, "Tomada", Ui.CALL_GREEN), count++);
                     break;
                 case Models.STATUS_LATE:
-                    addPill(a, pills, Ui.pill(a, R.drawable.ic_warning, "Sin confirmar", Ui.DANGER), count++);
+                    addPill(a, pills, Ui.pill(a, R.drawable.ic_warning, "Por confirmar", Ui.DANGER), count++);
                     break;
                 default:
                     addPill(a, pills, Ui.pill(a, R.drawable.ic_clock, "Pendiente", Ui.TEXT_SECONDARY), count++);
@@ -171,7 +171,7 @@ final class RemindersScreen {
             ImageView iv = new ImageView(a);
             iv.setImageBitmap(box);
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setContentDescription("Foto de la caja");
+            iv.setContentDescription("Foto da caixa");
             final float radius = Ui.dp(a, 10);
             iv.setOutlineProvider(new ViewOutlineProvider() {
                 @Override
@@ -192,11 +192,11 @@ final class RemindersScreen {
             if (current != null) openEditor(a, current.copy(), false);
         });
         row.setOnLongClickListener(v -> {
-            Ui.confirm(a, "¿Quitar el aviso de las " + timeHm + "?", null, "Quitar",
+            Ui.confirm(a, "Tirar o aviso das " + timeHm + "?", null, "Tirar",
                     () -> a.store().deleteReminders(Collections.singletonList(id)));
             return true;
         });
-        row.setContentDescription(r.timeHm + ", " + r.title + (r.isFastingAlert ? ", en ayunas" : ""));
+        row.setContentDescription(r.timeHm + ", " + r.title + (r.isFastingAlert ? ", em jejum" : ""));
         row.setLayoutParams(Ui.matchWrap());
         return row;
     }
@@ -299,16 +299,16 @@ final class RemindersScreen {
             tp.show();
         };
         Ui.makePressable(timeView, pickTime);
-        timeView.setContentDescription("Hora del aviso, toca para cambiarla");
+        timeView.setContentDescription("Hora do aviso, toca para a mudar");
         timeCard.addView(timeView, Ui.wrap());
         LinearLayout.LayoutParams blp = Ui.wrap();
         blp.topMargin = Ui.dp(a, 6);
-        timeCard.addView(Ui.secondaryButton(a, "Cambiar la hora", Ui.ACCENT, pickTime), blp);
+        timeCard.addView(Ui.secondaryButton(a, "Mudar a hora", Ui.ACCENT, pickTime), blp);
         body.addView(timeCard);
 
         // What to take
         LinearLayout titleCard = Ui.card(a, 0);
-        EditText field = Ui.textField(a, "¿Qué tiene que tomar?", r.title,
+        EditText field = Ui.textField(a, "O que tem de tomar?", r.title,
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         field.setSingleLine(false);
         field.setMinLines(1);
@@ -326,12 +326,12 @@ final class RemindersScreen {
         LinearLayout.LayoutParams tlp = Ui.matchWrap();
         tlp.bottomMargin = 0;
         body.addView(titleCard, tlp);
-        body.addView(footerWithGap(a, "Escríbelo como se lo dirías tú: «la pastilla de la caja azul». Su móvil se lo leerá en voz alta."));
+        body.addView(footerWithGap(a, "Escreve-o como lho dirias: «o comprimido da caixa azul». O telemóvel lê-lho em voz alta."));
 
         // Fasting
         LinearLayout fastCard = Ui.card(a, 0);
         TextView fastFooter = Ui.footer(a, fastingFooter(r.isFastingAlert));
-        fastCard.addView(Ui.switchRow(a, 0, Ui.ORANGE, "Es en ayunas", null, r.isFastingAlert, (btn, on) -> {
+        fastCard.addView(Ui.switchRow(a, 0, Ui.ORANGE, "É em jejum", null, r.isFastingAlert, (btn, on) -> {
             r.isFastingAlert = on;
             fastFooter.setText(fastingFooter(on));
         }));
@@ -373,11 +373,11 @@ final class RemindersScreen {
         photoStatus.addView(photoNote, Ui.matchWrap());
         LinearLayout photoButtons = Ui.row(a);
         PhotoOutbox outbox = PhotoOutbox.get(a);
-        TextView sendButton = Ui.secondaryButton(a, "Mandarla a su móvil", Ui.PHOTOS_BLUE,
+        TextView sendButton = Ui.secondaryButton(a, "Enviá-la para o telemóvel", Ui.PHOTOS_BLUE,
                 v -> outbox.sendLocalOne(store, PhotoRules.KIND_REMINDERS, r.id, r.elderId));
         TextView retryButton = Ui.secondaryButton(a, "Reintentar", Ui.PHOTOS_BLUE,
                 v -> outbox.retryRow(store, PhotoRules.KIND_REMINDERS, r.id));
-        TextView removePhotoButton = Ui.secondaryButton(a, "Quitar foto", Ui.DANGER, null);
+        TextView removePhotoButton = Ui.secondaryButton(a, "Tirar foto", Ui.DANGER, null);
         for (TextView b : new TextView[]{sendButton, retryButton, removePhotoButton}) {
             LinearLayout.LayoutParams pblp = Ui.wrap();
             pblp.rightMargin = Ui.dp(a, 8);
@@ -391,8 +391,8 @@ final class RemindersScreen {
             Models.Reminder shown = live != null ? live : r;
             Bitmap img = picked[0] != null ? picked[0] : store.boxPhoto(shown);
             boolean has = img != null || shown.hasBoxPhoto;
-            photoLabel.setText(has ? "Cambiar foto de la caja" : "Foto de la caja");
-            photoRow.setContentDescription(has ? "Cambiar foto de la caja" : "Elegir foto de la caja");
+            photoLabel.setText(has ? "Mudar foto da caixa" : "Foto da caixa");
+            photoRow.setContentDescription(has ? "Mudar foto da caixa" : "Escolher foto da caixa");
             thumb.setImageBitmap(img);
             thumb.setVisibility(img != null ? View.VISIBLE : View.GONE);
             PhotoOutbox.Note note = outbox.note(store, PhotoRules.KIND_REMINDERS, r.id, r.elderId,
@@ -406,14 +406,14 @@ final class RemindersScreen {
         Ui.makePressable(photoRow, v -> a.pickImage(img -> {
             if (!sheet.dialog.isShowing() || img == null) return;
             if (PhotoEncoder.isBlank(img)) {
-                a.onToast("Esta foto está casi negra. Su móvil no la enseñaría.", FamilyStore.TOAST_WARNING);
+                a.onToast("Esta foto está quase preta. O telemóvel não a mostraria.", FamilyStore.TOAST_WARNING);
                 return;
             }
             picked[0] = img;
             refreshPhoto.run();
         }));
-        removePhotoButton.setOnClickListener(v -> Ui.confirm(a, "¿Quitar la foto de la caja?",
-                "Su móvil dejará de enseñarla.", "Quitar", () -> {
+        removePhotoButton.setOnClickListener(v -> Ui.confirm(a, "Tirar a foto da caixa?",
+                "O telemóvel deixará de a mostrar.", "Tirar", () -> {
                     if (store.reminder(r.id) != null) store.removePhoto(PhotoRules.KIND_REMINDERS, r.id);
                     // The editor's copy too, or saving would bring the old photo back here.
                     picked[0] = null;
@@ -429,12 +429,12 @@ final class RemindersScreen {
         LinearLayout.LayoutParams alp = Ui.matchWrap();
         alp.bottomMargin = 0;
         body.addView(aidsCard, alp);
-        body.addView(footerWithGap(a, "La foto de la caja se envía a su móvil y sale cuando toca tomarla."));
+        body.addView(footerWithGap(a, "A foto da caixa é enviada para o telemóvel e aparece na hora de a tomar."));
 
         // Delete
         if (!isNew) {
-            body.addView(Ui.destructiveRow(a, "Quitar este aviso", v ->
-                    Ui.confirm(a, "¿Quitar el aviso de las " + originalTime + "?", null, "Quitar", () -> {
+            body.addView(Ui.destructiveRow(a, "Tirar este aviso", v ->
+                    Ui.confirm(a, "Tirar o aviso das " + originalTime + "?", null, "Tirar", () -> {
                         store.deleteReminders(Collections.singletonList(r.id));
                         sheet.dismiss();
                     })));
@@ -461,8 +461,8 @@ final class RemindersScreen {
 
     private static String fastingFooter(boolean on) {
         return on
-                ? "Su móvil le dirá «HOY NO DESAYUNES» todas las mañanas mientras este aviso exista. Quítalo después del análisis."
-                : "Para análisis: su móvil le dirá «No desayunes».";
+                ? "O telemóvel dir-lhe-á «HOJE NÃO COMA NADA» todas as manhãs enquanto este aviso existir. Tira-o depois das análises."
+                : "Para análises: o telemóvel dir-lhe-á «Não coma nada».";
     }
 
     private static TextView footerWithGap(Context c, String s) {

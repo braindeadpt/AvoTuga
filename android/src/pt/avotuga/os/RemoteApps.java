@@ -68,15 +68,15 @@ final class RemoteApps {
     }
 
     static RemoteOrder.Outcome invalidPackage() {
-        return RemoteOrder.Outcome.rejected("El nombre de la app no es válido.");
+        return RemoteOrder.Outcome.rejected("O nome da aplicação não é válido.");
     }
 
     static RemoteOrder.Outcome protectedPackage(String pkg) {
-        return RemoteOrder.Outcome.rejected("No se puede: " + pkg + " es imprescindible para el móvil.");
+        return RemoteOrder.Outcome.rejected("Não é possível: " + pkg + " é indispensável para o telemóvel.");
     }
 
     static RemoteOrder.Outcome notOwner() {
-        return RemoteOrder.Outcome.failed("No se pudo: AvôTuga no es el administrador de este móvil.");
+        return RemoteOrder.Outcome.failed("Não foi possível: o AvôTuga não é o administrador deste telemóvel.");
     }
 
     // ---- hide_app / show_app ----
@@ -86,16 +86,16 @@ final class RemoteApps {
         if (!isValidPackage(pkg)) return invalidPackage();
         if (isProtected(c, pkg)) return protectedPackage(pkg);
         if (!PackageOps.isDeviceOwner(c)) return notOwner();
-        if (!PackageOps.existsOnPhone(c, pkg)) return RemoteOrder.Outcome.failed("No está instalada en su móvil.");
+        if (!PackageOps.existsOnPhone(c, pkg)) return RemoteOrder.Outcome.failed("Não está instalada no telemóvel.");
         String name = PackageOps.appLabel(c, pkg);
         forget(c, pkg);
         if (!PackageOps.setHidden(c, pkg, true) && !PackageOps.isHidden(c, pkg)) {
             RemoteState.changed(c);
-            return RemoteOrder.Outcome.failed("No se pudo ocultar " + name + ".");
+            return RemoteOrder.Outcome.failed("Não foi possível ocultar " + name + ".");
         }
         RemoteStore.setHidden(c, pkg, true);
         RemoteState.changed(c);
-        return RemoteOrder.Outcome.done("Ocultada " + name);
+        return RemoteOrder.Outcome.done(name + " ocultada");
     }
 
     static RemoteOrder.Outcome show(Context c, RemoteOrder cmd) {
@@ -112,11 +112,11 @@ final class RemoteApps {
         RemoteStore.setHidden(c, pkg, false);
         approve(c, pkg);
         RemoteState.changed(c);
-        return RemoteOrder.Outcome.done("Visible y permitida " + PackageOps.appLabel(c, pkg));
+        return RemoteOrder.Outcome.done(PackageOps.appLabel(c, pkg) + " visível e permitida");
     }
 
     static RemoteOrder.Outcome kioskEscape() {
-        return RemoteOrder.Outcome.rejected("Por seguridad, esa app no se abre ni se permite a distancia.");
+        return RemoteOrder.Outcome.rejected("Por segurança, essa aplicação não se abre nem se permite à distância.");
     }
 
     // ---- open_app ----
@@ -130,10 +130,10 @@ final class RemoteApps {
         if (!isValidPackage(pkg)) return invalidPackage();
         if (neverInKiosk(c, pkg)) return kioskEscape();
         if (isInCall(c)) {
-            return RemoteOrder.Outcome.failed("Está hablando por teléfono; no se abre nada durante una llamada.");
+            return RemoteOrder.Outcome.failed("Está a falar ao telefone; não se abre nada durante uma chamada.");
         }
         Intent launch = PackageOps.isInstalled(c, pkg) ? PackageOps.launchIntent(c, pkg) : null;
-        if (launch == null) return RemoteOrder.Outcome.failed("No está instalada en su móvil (o no se puede abrir).");
+        if (launch == null) return RemoteOrder.Outcome.failed("Não está instalada no telemóvel (ou não se consegue abrir).");
         if (approve) {
             approve(c, pkg); // in the lock-task list before the launch, or the kiosk blocks it
             RemoteState.changed(c);
@@ -144,9 +144,9 @@ final class RemoteApps {
             c.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED));
         } catch (RuntimeException e) {
             Log.w(TAG, "open_app launch refused: " + e.getClass().getSimpleName());
-            return RemoteOrder.Outcome.failed("No se pudo abrir " + name + ".");
+            return RemoteOrder.Outcome.failed("Não foi possível abrir " + name + ".");
         }
-        return RemoteOrder.Outcome.done("Abierta " + name + " en su móvil");
+        return RemoteOrder.Outcome.done(name + " aberta no telemóvel");
     }
 
     @SuppressWarnings("MissingPermission")
@@ -181,35 +181,35 @@ final class RemoteApps {
         if (target.toLowerCase(Locale.ROOT).startsWith("https://")) {
             Uri u = Uri.parse(target);
             if (u.getHost() == null || u.getHost().isEmpty() || target.length() > 2048) {
-                return RemoteOrder.Outcome.rejected("El enlace no es válido.");
+                return RemoteOrder.Outcome.rejected("A ligação não é válida.");
             }
             String label = cmd.label.trim().isEmpty() ? "INTERNET" : cmd.label;
             String itemId = existingWebId(c, target);
             button = new RemoteStore.CustomButton(itemId, "web", trimLabel(label), emoji, "", target);
         } else if (target.contains("://")) {
-            return RemoteOrder.Outcome.rejected("Los enlaces tienen que empezar por https://");
+            return RemoteOrder.Outcome.rejected("As ligações têm de começar por https://");
         } else {
             if (!isValidPackage(target)) return invalidPackage();
             if (neverInKiosk(c, target)) return kioskEscape();
             if (PackageOps.launchIntent(c, target) == null) {
-                return RemoteOrder.Outcome.failed("No está instalada en su móvil (o no se puede abrir).");
+                return RemoteOrder.Outcome.failed("Não está instalada no telemóvel (ou não se consegue abrir).");
             }
             String label = cmd.label.trim().isEmpty() ? PackageOps.appLabel(c, target) : cmd.label;
             button = new RemoteStore.CustomButton(target, "app", trimLabel(label), emoji, target, "");
         }
         RemoteStore.CustomButton previous = RemoteStore.findButton(c, button.itemId);
         if (!RemoteStore.putButton(c, button)) {
-            return RemoteOrder.Outcome.rejected("Ya tiene " + RemoteStore.MAX_BUTTONS
-                    + " botones propios. Quita uno antes de poner otro.");
+            return RemoteOrder.Outcome.rejected("Já tem " + RemoteStore.MAX_BUTTONS
+                    + " botões próprios. Tire um antes de pôr outro.");
         }
         if (previous == null && !isOnHomeGrid(c, button.itemId)) {
             RemoteStore.removeButton(c, button.itemId);
-            return RemoteOrder.Outcome.rejected("Su pantalla de inicio ya está llena ("
-                    + Tile.MAX_TILES + " botones). Quita un botón propio antes de poner otro.");
+            return RemoteOrder.Outcome.rejected("O ecrã inicial já está cheio ("
+                    + Tile.MAX_TILES + " botões). Tire um botão próprio antes de pôr outro.");
         }
         if (!button.isWeb()) approve(c, button.packageName);
         RemoteState.changed(c);
-        return RemoteOrder.Outcome.done("Botón «" + button.label + "» puesto en inicio");
+        return RemoteOrder.Outcome.done("Botão «" + button.label + "» posto no início");
     }
 
     /** Whether the home grid (capped at Tile.MAX_TILES) really draws this button. */
@@ -228,10 +228,10 @@ final class RemoteApps {
     static RemoteOrder.Outcome removeButton(Context c, RemoteOrder cmd) {
         RemoteStore.CustomButton b = RemoteStore.findButton(c, cmd.target.trim());
         if (b == null || !RemoteStore.removeButton(c, b.itemId)) {
-            return RemoteOrder.Outcome.failed("Ese botón ya no está en su móvil.");
+            return RemoteOrder.Outcome.failed("Esse botão já não está no telemóvel.");
         }
         RemoteState.changed(c);
-        return RemoteOrder.Outcome.done("Quitado el botón «" + b.label + "»");
+        return RemoteOrder.Outcome.done("Botão «" + b.label + "» tirado");
     }
 
     // ---- Kiosk list and home buttons ----

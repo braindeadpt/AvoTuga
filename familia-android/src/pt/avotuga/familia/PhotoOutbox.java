@@ -73,7 +73,7 @@ final class PhotoOutbox {
     private final Map<String, String[]> holds = new HashMap<>();
     /** elderId → album photos being decoded and encoded right now («Preparando…»). */
     private final Map<String, Integer> preparing = new HashMap<>();
-    /** elderIds with an album photo landed and «Fotos enviadas a su móvil.» not said yet. */
+    /** elderIds with an album photo landed and «Fotos enviadas para o telemóvel.» not said yet. */
     private final Set<String> sentOwed = new HashSet<>();
     private boolean kickRunning;
     private boolean kickAgain;
@@ -330,7 +330,7 @@ final class PhotoOutbox {
         kick(store);
     }
 
-    /** «Quitar foto» (A8 removePhoto): R1 null, then S3 of oldPath. */
+    /** «Tirar foto» (A8 removePhoto): R1 null, then S3 of oldPath. */
     void clearPhoto(FamilyStore store, String kind, String rowId, String elderId, String oldPath) {
         if (!eligible(store, elderId)) return;
         enqueue(PhotoJob.clear(kind, rowId, elderId, oldPath, System.currentTimeMillis()));
@@ -344,7 +344,7 @@ final class PhotoOutbox {
         clearPhoto(store, kind, rowId, elderId, path);
     }
 
-    /** «Mandarla a su móvil» for one legacy photo kept only on this device. */
+    /** «Enviá-la para o telemóvel» for one legacy photo kept only on this device. */
     void sendLocalOne(FamilyStore store, String kind, String rowId, String elderId) {
         if (!eligible(store, elderId)) return;
         String path = PhotoRules.objectPath(elderId, kind, PhotoRules.newUuid());
@@ -356,7 +356,7 @@ final class PhotoOutbox {
         kick(store);
     }
 
-    /** «Mandarlas a su móvil»: every face and box photo of this elder kept only on this device. */
+    /** «Enviá-las para o telemóvel»: every face and box photo of this elder kept only on this device. */
     void sendLocalOnly(FamilyStore store, String elderId) {
         for (Models.Contact c : store.contactsFor(elderId)) {
             if (isLocalOnly(store, PhotoRules.KIND_CONTACTS, c.id, c.hasPhoto, c.photoObject)) {
@@ -469,7 +469,7 @@ final class PhotoOutbox {
     }
 
     /**
-     * «Mandar fotos»: each picked photo is decoded, checked and encoded, one at a time, then sent.
+     * «Enviar fotos»: each picked photo is decoded, checked and encoded, one at a time, then sent.
      * This runs at once on its own short-lived thread, not on the executor: the picker's read grant
      * (ACTION_GET_CONTENT, API 26-32) ends with the activity, and on the executor the decodes would
      * wait behind uploads and thumbnail downloads.
@@ -487,7 +487,7 @@ final class PhotoOutbox {
                     refusal = prepareAlbum(elderId, uri, sender);
                 } catch (RuntimeException e) {
                     // A provider that throws must not leave «Preparando…» forever or end the thread.
-                    refusal = "No se pudo abrir esa foto.";
+                    refusal = "Não foi possível abrir essa foto.";
                 }
                 String shown = refusal;
                 main.post(() -> {
@@ -508,22 +508,22 @@ final class PhotoOutbox {
     /** Pick thread. Returns the refusal copy, or null when the photo was queued. */
     private String prepareAlbum(String elderId, Uri uri, String sender) {
         Bitmap b = PhotoEncoder.decode(app.getContentResolver(), uri, ALBUM_DECODE_PX);
-        if (b == null) return "No se pudo abrir esa foto.";
+        if (b == null) return "Não foi possível abrir essa foto.";
         try {
-            if (PhotoEncoder.isBlank(b)) return "Esta foto está casi negra. Su móvil no la enseñaría.";
+            if (PhotoEncoder.isBlank(b)) return "Esta foto está quase preta. O telemóvel não a mostraria.";
             byte[] jpeg = PhotoEncoder.album(b);
-            if (jpeg == null) return "La foto es demasiado grande.";
+            if (jpeg == null) return "A foto é grande demais.";
             String path = PhotoRules.objectPath(elderId, PhotoRules.KIND_ALBUM, PhotoRules.newUuid());
-            if (path.isEmpty()) return "No se pudo abrir esa foto.";
+            if (path.isEmpty()) return "Não foi possível abrir essa foto.";
             PhotoJob job = PhotoJob.albumAdd(elderId, path, sender, System.currentTimeMillis());
-            if (!writeAtomically(bytesFile(job.jobId), jpeg)) return "No se pudo abrir esa foto.";
+            if (!writeAtomically(bytesFile(job.jobId), jpeg)) return "Não foi possível abrir essa foto.";
             // Queued before its thumbnail is written, so a thumbnail clean-up never sees an unknown uuid.
             enqueue(job);
             Bitmap thumb = FamilyStore.scaleToFit(b, PhotoRules.THUMB_PX);
             writeAtomically(sentThumbFile(job.uuid()), PhotoEncoder.jpeg(thumb, 80));
             return null;
         } catch (OutOfMemoryError e) {
-            return "La foto es demasiado grande.";
+            return "A foto é grande demais.";
         }
     }
 
@@ -770,7 +770,7 @@ final class PhotoOutbox {
         sentOwed.addAll(res.albumAddedFor);
         announceSent(store);
         if (res.removedOk > 0) store.showToast("Foto quitada.", FamilyStore.TOAST_SUCCESS);
-        else if (res.removedOffline > 0) store.showToast("Sin conexión. Se quitará sola cuando vuelva.", FamilyStore.TOAST_INFO);
+        else if (res.removedOffline > 0) store.showToast("Sem ligação. É tirada sozinha quando voltar.", FamilyStore.TOAST_INFO);
         store.photosChanged();
         if (kickAgain) {
             kickAgain = false;
@@ -790,7 +790,7 @@ final class PhotoOutbox {
         persist();
     }
 
-    /** «Fotos enviadas a su móvil.» once, when an owed grandparent has nothing left preparing or queued. */
+    /** «Fotos enviadas para o telemóvel.» once, when an owed grandparent has nothing left preparing or queued. */
     private void announceSent(FamilyStore store) {
         boolean say = false;
         for (String elderId : new ArrayList<>(sentOwed)) {
@@ -798,7 +798,7 @@ final class PhotoOutbox {
             sentOwed.remove(elderId);
             say = true;
         }
-        if (say) store.showToast("Fotos enviadas a su móvil.", FamilyStore.TOAST_SUCCESS);
+        if (say) store.showToast("Fotos enviadas para o telemóvel.", FamilyStore.TOAST_SUCCESS);
     }
 
     private int pendingAlbumAdds(String elderId) {
@@ -886,33 +886,33 @@ final class PhotoOutbox {
     Note note(FamilyStore store, String kind, String rowId, String elderId, boolean hasPhoto,
               String photoObject, boolean pickedUnsaved) {
         boolean box = PhotoRules.KIND_REMINDERS.equals(kind);
-        String it = box ? "la foto de la caja" : "la foto";
-        String It = box ? "La foto de la caja" : "La foto";
+        String it = box ? "a foto da caixa" : "a foto";
+        String It = box ? "A foto da caixa" : "A foto";
         boolean cloud = eligible(store, elderId);
         if (pickedUnsaved) {
-            if (!cloud) return new Note(It + " se queda en este móvil. Cuando conectes la nube podrás mandarla a su móvil.", false, false);
-            return new Note(box ? "Al guardar, la foto de la caja se enviará a su móvil y saldrá cuando toque tomarla."
-                    : "Al guardar, la foto se enviará a su móvil y saldrá en su botón de llamada y en la agenda.", false, false);
+            if (!cloud) return new Note(It + " fica neste telemóvel. Quando ligares a nuvem, podes enviá-la para o telemóvel.", false, false);
+            return new Note(box ? "Ao guardar, a foto da caixa é enviada para o telemóvel e aparece na hora de a tomar."
+                    : "Ao guardar, a foto é enviada para o telemóvel e aparece no botão de chamada e na lista.", false, false);
         }
         PhotoJob job = rowJob(kind, rowId);
         if (job != null && PhotoJob.OP_SET.equals(job.op)) {
             boolean offline = PhotoRules.Cat.OFFLINE.name().equals(job.error);
             if (PhotoJob.FAILED.equals(job.state) || (!job.error.isEmpty() && !offline)) {
-                return new Note("No se pudo enviar " + it + ": " + PhotoRules.reason(job.error) + ".", false, true);
+                return new Note("Não foi possível enviar " + it + ": " + PhotoRules.reason(job.error) + ".", false, true);
             }
-            if (offline) return new Note("Sin conexión. " + It + " se enviará sola cuando vuelva.", false, false);
-            return new Note("Enviando " + it + " a su móvil…", false, false);
+            if (offline) return new Note("Sem ligação. " + It + " é enviada sozinha quando voltar.", false, false);
+            return new Note("A enviar " + it + " para o telemóvel…", false, false);
         }
         if (photoObject != null && !photoObject.isEmpty()) {
-            String text = box ? "Foto de la caja enviada a su móvil." : "Foto enviada a su móvil.";
+            String text = box ? "Foto da caixa enviada para o telemóvel." : "Foto enviada para o telemóvel.";
             Long linked = linkedAt.get(rowKey(kind, rowId));
             Models.Elder e = store.elder(elderId);
-            if (linked != null && e != null && e.telemetryUpdatedAt < linked) text += " La verá cuando su móvil se conecte.";
+            if (linked != null && e != null && e.telemetryUpdatedAt < linked) text += " Vai vê-la quando o telemóvel se ligar.";
             return new Note(text, false, false);
         }
         if (!hasPhoto) return null;
-        if (!cloud) return new Note(It + " se queda en este móvil. Cuando conectes la nube podrás mandarla a su móvil.", false, false);
-        return new Note(box ? "Esta foto de la caja solo está en este móvil." : "Esta foto solo está en este móvil.", true, false);
+        if (!cloud) return new Note(It + " fica neste telemóvel. Quando ligares a nuvem, podes enviá-la para o telemóvel.", false, false);
+        return new Note(box ? "Esta foto da caixa só está neste telemóvel." : "Esta foto só está neste telemóvel.", true, false);
     }
 
     static String shortId(String uuid) {

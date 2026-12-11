@@ -213,7 +213,7 @@ public final class AbueloInCallService extends InCallService {
             // answers with the green button. Checked again at answer time: quiet can start meanwhile.
             if (contact != null && contact.autoAnswer && !AbueloStore.isTemporaryQuietActive(this)) {
                 announcing = call; // cut if the caller hangs up during the notice
-                VoiceSpeaker.speak(this, "Llamada de " + contact.name + ". Conectando en manos libres.");
+                VoiceSpeaker.speak(this, "Chamada de " + contact.name + ". A ligar em altifalante.");
                 handler.postDelayed(() -> {
                     if (activeCall == call && call.getState() == Call.STATE_RINGING
                             && !AbueloStore.isTemporaryQuietActive(this)) {

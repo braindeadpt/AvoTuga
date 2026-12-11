@@ -319,7 +319,7 @@ final class FamilyRules {
     // ---- Expired notices for the cloud ------------------------------------------------------------
 
     /** What the family sees for anyone who is not in her contacts (privacy text, 2026-12-09). */
-    static final String UNKNOWN_SENDER = "número desconocido";
+    static final String UNKNOWN_SENDER = "número desconhecido";
 
     /** The known flag an expired-notice row uploads: the sender is in her contacts and has a name to show. */
     static boolean uploadKnown(boolean contact, String label) {

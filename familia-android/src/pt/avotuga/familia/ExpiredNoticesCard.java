@@ -14,7 +14,7 @@ import java.util.TimeZone;
  * Estado card «Avisos que ya no ve» (spec D27): missed calls and messages that left her screens
  * in the last 7 days. Her phone hides a notice after 12-48 h, or 2 h after she opened it; a
  * message from a clinic she does not have in her contacts would otherwise be lost for good.
- * Each row says who and when («Mensaje de Pilar · ayer 10:32»), never the text: the cloud does not
+ * Each row says who and when («Mensaje de Pilar · ontem 10:32»), never the text: the cloud does not
  * keep it. Tap a contact's row to call them from this phone; hold a row to remove it from this list.
  */
 final class ExpiredNoticesCard {
@@ -50,7 +50,7 @@ final class ExpiredNoticesCard {
         String error = HomeV2.noticesError(elderId);
         card.setVisibility(list == null && error == null ? View.GONE : View.VISIBLE);
         card.addView(Ui.cardHeader(a, "Avisos que ya no ve",
-                "Llamadas perdidas y mensajes que ya se quitaron de su pantalla (últimos 7 días).",
+                "Chamadas perdidas e mensagens que já saíram do ecrã (últimos 7 dias).",
                 R.drawable.ic_bell, Ui.ORANGE));
         if (error != null) {
             line(a, card, "No se pudieron leer: " + error);
@@ -87,14 +87,14 @@ final class ExpiredNoticesCard {
         String digits = NoticeText.dialable(n.known, n.phone);
         if (!digits.isEmpty()) {
             Ui.makePressable(r, v -> a.startExternal(new Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", digits, null)),
-                    "No hay ninguna app de teléfono en este móvil."));
+                    "Não há nenhuma app de telefone neste telemóvel."));
         }
         r.setOnLongClickListener(v -> {
-            Ui.confirm(a, "¿Quitar este aviso de la lista?", "Se quita de esta lista en todos los móviles de la familia. En su móvil no cambia nada.",
-                    "Quitar", () -> HomeV2.deleteNotice(store, elderId, n.id, () -> refill(elderId)));
+            Ui.confirm(a, "Tirar este aviso da lista?", "Sai desta lista em todos os telemóveis da família. No telemóvel dele nada muda.",
+                    "Tirar", () -> HomeV2.deleteNotice(store, elderId, n.id, () -> refill(elderId)));
             return true;
         });
-        r.setContentDescription(title + ". " + meta + (digits.isEmpty() ? "" : ". Toca para llamar."));
+        r.setContentDescription(title + ". " + meta + (digits.isEmpty() ? "" : ". Toca para ligar."));
         r.setLayoutParams(Ui.matchWrap());
         return r;
     }

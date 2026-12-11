@@ -122,7 +122,7 @@ final class PhotoJob {
      *
      * A new set or clear also takes over the file it must delete after its link: the path a set
      * linked in this kick (done, but the model does not show it yet), or else, when the model gave
-     * it none, the old path of the job it replaces (a «Quitar foto» still waiting, then a new photo).
+     * it none, the old path of the job it replaces (a «Tirar foto» still waiting, then a new photo).
      */
     static List<PhotoJob> supersede(List<PhotoJob> jobs, PhotoJob newJob, long now) {
         List<PhotoJob> out = new ArrayList<>();

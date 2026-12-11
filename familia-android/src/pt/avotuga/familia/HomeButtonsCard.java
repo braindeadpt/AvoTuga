@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * "Su móvil" › the buttons of her home (spec §6.1, §6.3, D15): which buttons she has, URGENCIA
+ * "O telemóvel" › the buttons of her home (spec §6.1, §6.3, D15): which buttons she has, URGENCIA
  * and who it calls, their order on page 1 and on «MÁS COSAS», and the demo profile switch.
  * Redraws itself in place, so a change is seen at once even while the page is not rebuilt.
  */
@@ -73,10 +73,10 @@ final class HomeButtonsCard {
             }
         }
         String footer = v2
-                ? "Llamar, Preguntar, Fotos, Cámara y Lupa están siempre. WhatsApp sale encendido. Urgencia"
-                + " cuenta 3 segundos y llama a quien elijas (si no eliges, a la cara 1)."
-                : "Llamar, Preguntar, Fotos y Cámara están siempre. WhatsApp viene puesto en su móvil y sale encendido.";
-        section(a, box, "Botones de su pantalla", tiles, footer);
+                ? "Ligar, Perguntar, Fotos, Câmara e Lupa estão sempre. O WhatsApp aparece ligado. Urgência"
+                + " conta 3 segundos e liga a quem escolheres (se não escolheres, à cara 1)."
+                : "Ligar, Perguntar, Fotos e Câmara estão sempre. O WhatsApp vem posto no telemóvel e aparece ligado.";
+        section(a, box, "Botões do ecrã", tiles, footer);
         if (!v2) return;
 
         // 2. Order ---------------------------------------------------------------------------
@@ -88,21 +88,21 @@ final class HomeButtonsCard {
         }
         if (!HomeV2.savedOrder(e).isEmpty()) {
             list.addView(Ui.divider(a, 16));
-            list.addView(Ui.linkButton(a, R.drawable.ic_refresh, "Volver al orden de siempre", Ui.PHOTOS_BLUE, v -> {
+            list.addView(Ui.linkButton(a, R.drawable.ic_refresh, "Voltar à ordem de sempre", Ui.PHOTOS_BLUE, v -> {
                 a.store().setElderField(elderId, HomeV2.COL_TILE_ORDER, new org.json.JSONArray());
                 redraw.run();
             }));
         }
-        section(a, box, "Orden de los botones", list, "Su pantalla enseña 6 botones. Si tiene más, el sexto es"
-                + " MÁS COSAS y los demás van dentro. Caben " + HomeOrder.MAX_TILES + " en total. Los nombres"
-                + " largos se cortan a " + FamilyLabels.MAX + " letras.");
+        section(a, box, "Ordem dos botões", list, "O ecrã mostra 6 botões. Se tiver mais, o sexto é"
+                + " MAIS COISAS e os outros vão lá dentro. Cabem " + HomeOrder.MAX_TILES + " no total. Os nomes"
+                + " compridos são cortados em " + FamilyLabels.MAX + " letras.");
 
         // 3. Demo profile --------------------------------------------------------------------
         LinearLayout demo = Ui.card(a, 0);
-        demo.addView(Ui.switchRow(a, R.drawable.ic_person, Ui.QUIET, "Perfil de demostración", null,
+        demo.addView(Ui.switchRow(a, R.drawable.ic_person, Ui.QUIET, "Perfil de demonstração", null,
                 HomeV2.isDemo(e), (b, on) -> setFlag(a, elderId, HomeV2.COL_DEMO, on, redraw)));
-        section(a, box, "Demostración", demo, "Márcalo solo en un perfil inventado, con contactos y fotos de"
-                + " ejemplo, para enseñar la app o grabar un vídeo. Nunca en el móvil de una persona real.");
+        section(a, box, "Demonstração", demo, "Marca-o apenas num perfil inventado, com contactos e fotos de"
+                + " exemplo, para mostrar a app ou gravar um vídeo. Nunca no telemóvel de uma pessoa real.");
     }
 
     private interface OnToggle {
@@ -134,11 +134,11 @@ final class HomeButtonsCard {
         for (Models.Contact c : choices) if (c.id.equals(chosen)) who = c;
         String subtitle;
         if (who != null) subtitle = FamilyLabels.forDisplay(who.name) + " · " + who.phone;
-        else if (!choices.isEmpty()) subtitle = "La cara 1: " + faceOneName(a.store(), e.id);
-        else subtitle = "Todavía no tiene contactos";
-        LinearLayout row = Ui.listRow(a, Ui.icon(a, R.drawable.ic_call, Ui.DANGER, 22), "Urgencia llama a",
+        else if (!choices.isEmpty()) subtitle = "A cara 1: " + faceOneName(a.store(), e.id);
+        else subtitle = "Ainda não tem contactos";
+        LinearLayout row = Ui.listRow(a, Ui.icon(a, R.drawable.ic_call, Ui.DANGER, 22), "Urgência liga a",
                 subtitle, Ui.chevron(a), v -> pickUrgent(a, e.id, redraw));
-        row.setContentDescription("Urgencia llama a " + subtitle + ". Toca para cambiar.");
+        row.setContentDescription("Urgência liga a " + subtitle + ". Toca para mudar.");
         return row;
     }
 
@@ -168,16 +168,16 @@ final class HomeButtonsCard {
     private static void pickUrgent(MainActivity a, String elderId, Runnable redraw) {
         List<Models.Contact> choices = callable(a.store(), elderId);
         if (choices.isEmpty()) {
-            Ui.alert(a, "Sin contactos", "Añade primero sus contactos en la pestaña Contactos.");
+            Ui.alert(a, "Sin contactos", "Adiciona primeiro os contactos no separador Contactos.");
             return;
         }
         String[] names = new String[choices.size() + 1];
-        names[0] = "La cara 1 (" + faceOneName(a.store(), elderId) + ")";
+        names[0] = "A cara 1 (" + faceOneName(a.store(), elderId) + ")";
         for (int i = 0; i < choices.size(); i++) {
             Models.Contact c = choices.get(i);
             names[i + 1] = FamilyLabels.forDisplay(c.name) + " · " + c.phone;
         }
-        new AlertDialog.Builder(a).setTitle("¿A quién llama Urgencia?")
+        new AlertDialog.Builder(a).setTitle("A quem liga Urgência?")
                 .setItems(names, (d, which) -> {
                     Object value = which == 0 ? JSONObject.NULL : choices.get(which - 1).id;
                     a.store().setElderField(elderId, HomeV2.COL_URGENT, value);
@@ -193,7 +193,7 @@ final class HomeButtonsCard {
         String key = order.get(index);
         Models.HomeTile t = Models.homeTile(elderId, key);
         int page = HomeOrder.pageOf(index, order.size());
-        String where = page == 1 ? "Pantalla de inicio" : page == 2 ? "Dentro de MÁS COSAS" : "No cabe: no se verá";
+        String where = page == 1 ? "Ecrã inicial" : page == 2 ? "Dentro de MAIS COISAS" : "Não cabe: não se verá";
 
         LinearLayout r = Ui.row(a);
         r.setPadding(Ui.dp(a, 16), Ui.dp(a, 8), Ui.dp(a, 8), Ui.dp(a, 8));

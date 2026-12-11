@@ -122,7 +122,7 @@ final class Header {
         return Ui.dp(c, 120, 108);
     }
 
-    /** "Son las cinco y cuarto de la tarde. Hoy es martes, 8 de diciembre." */
+    /** "São cinco e um quarto da tarde. Hoje é terça-feira, 8 de dezembro." */
     static String spokenNow(Calendar now) {
         return SpokenTime.now(now);
     }

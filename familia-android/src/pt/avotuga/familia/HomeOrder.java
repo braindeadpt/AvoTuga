@@ -34,7 +34,7 @@ final class HomeOrder {
     /** A family button: custom:&lt;item_id of elder_apps&gt;. */
     static final String CUSTOM_PREFIX = "custom:";
 
-    /** Default order (spec D15): page 1 LLAMAR, WHATSAPP, FOTOS, PREGUNTAR, RADIO; page 2 the rest. */
+    /** Default order (spec D15): page 1 LIGAR, WHATSAPP, FOTOS, PREGUNTAR, RADIO; page 2 the rest. */
     static final List<String> DEFAULT = Collections.unmodifiableList(Arrays.asList(
             PHONE, WHATSAPP, PHOTOS, ASK, RADIO, CAMERA, LUPA, BANK, SOS));
 

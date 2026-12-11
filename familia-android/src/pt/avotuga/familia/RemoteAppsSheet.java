@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * "Apps de su móvil": full-screen sheet to manage the apps of the grandparent's phone from here
+ * "Apps do telemóvel": full-screen sheet to manage the apps of the grandparent's phone from here
  * (docs/REMOTE_ORDERS.md). Reads elder_apps / elder_commands every 5 s while open and redraws only
  * the parts whose data changed, so the forms keep what is being typed. Sections: status and
  * pairing, buttons on the home screen, the app list (RemoteAppsList), the web button form
@@ -96,24 +96,24 @@ final class RemoteAppsSheet {
         this.a = a;
         this.elderId = elderId;
         Models.Elder e = a.store().elder(elderId);
-        this.name = e != null ? e.name : "su móvil";
-        sheet = new Ui.Sheet(a, "Apps de su móvil", null);
+        this.name = e != null ? e.name : "o telemóvel";
+        sheet = new Ui.Sheet(a, "Apps do telemóvel", null);
         sheet.setCancelLabel("Hecho");
         list = new RemoteAppsList(this);
         LinearLayout body = sheet.body();
         statusBox = box(body);
-        body.addView(Ui.sectionHeader(a, "En su pantalla de inicio"));
+        body.addView(Ui.sectionHeader(a, "No ecrã inicial"));
         homeBox = box(body);
         body.addView(Ui.sectionHeader(a, "Sus apps"));
         appsBox = box(body);
         RemoteWebButtonForm.addWebSection(this, body);
-        body.addView(Ui.sectionHeader(a, "Últimas órdenes"));
+        body.addView(Ui.sectionHeader(a, "Últimas ordens"));
         ordersBox = box(body);
         LinearLayout.LayoutParams rlp = Ui.matchWrap();
         rlp.topMargin = Ui.dp(a, 4);
         rlp.bottomMargin = Ui.dp(a, 24);
         body.addView(Ui.primaryButton(a, "Actualizar lista", Ui.ACCENT, v -> sendFrom((TextView) v, "refresh_apps", "",
-                "", "{}", "Pedido a su móvil que vuelva a enviar sus apps.", null)), rlp);
+                "", "{}", "Pedido ao telemóvel para enviar as apps outra vez.", null)), rlp);
         renderAll();
         sheet.dialog.setOnDismissListener(d -> {
             if (current == this) current = null;
@@ -143,7 +143,7 @@ final class RemoteAppsSheet {
         if (!open || paused) return;
         RemoteCloud.Creds creds = RemoteCloud.Creds.of(a.store());
         if (creds == null) {
-            loadError = "Conecta la nube en «Conexión con los móviles» para ver y manejar sus apps.";
+            loadError = "Liga a nuvem em «Ligação com os telemóveis» para veres e gerires as apps.";
             renderAll();
             return;
         }
@@ -241,8 +241,8 @@ final class RemoteAppsSheet {
         String code = RemotePairing.code(a, elderId);
         int apps = 0;
         if (data != null) for (RemoteCloud.AppItem it : data.apps) if (!it.isWeb()) apps++;
-        String sub = (code != null ? "Vinculado" : "Sin vincular") + (data != null ? " · " + apps + " apps" : "");
-        card.addView(Ui.cardHeader(a, "Móvil de " + name, sub, R.drawable.ic_smartphone,
+        String sub = (code != null ? "Ligado" : "Por ligar") + (data != null ? " · " + apps + " apps" : "");
+        card.addView(Ui.cardHeader(a, "Telemóvel de " + name, sub, R.drawable.ic_smartphone,
                 code != null ? Ui.CALL_GREEN : Ui.ORANGE));
         if (loadError != null) {
             TextView err = Ui.text(a, loadError, 14, Ui.DANGER, false);
@@ -256,13 +256,13 @@ final class RemoteAppsSheet {
     }
 
     private void fillPaired(LinearLayout card, String code) {
-        TextView t = Ui.caption(a, "Código de vinculación: " + RemotePairing.masked(code)
-                + ". Las órdenes van firmadas con él y su móvil solo hace caso a las que coinciden.");
+        TextView t = Ui.caption(a, "Código de ligação: " + RemotePairing.masked(code)
+                + ". As ordens vão assinadas com ele e o telemóvel só obedece às que coincidem.");
         t.setPadding(0, Ui.dp(a, 10), 0, Ui.dp(a, 4));
         card.addView(t, Ui.matchWrap());
-        card.addView(Ui.linkButton(a, R.drawable.ic_close, "Desvincular", Ui.DANGER, v -> Ui.confirm(a,
-                "¿Desvincular el móvil de " + name + "?",
-                "Esta app dejará de poder mandarle órdenes hasta que vuelvas a escribir el código.", "Desvincular",
+        card.addView(Ui.linkButton(a, R.drawable.ic_close, "Desligar", Ui.DANGER, v -> Ui.confirm(a,
+                "Desligar o telemóvel de " + name + "?",
+                "Esta app deixará de lhe poder mandar ordens até voltares a escrever o código.", "Desligar",
                 () -> {
                     RemotePairing.unpair(a, elderId);
                     renderAll();
@@ -270,8 +270,8 @@ final class RemoteAppsSheet {
     }
 
     private void fillPairing(LinearLayout card) {
-        TextView how = Ui.body(a, "En su móvil: mantén pulsada 4 segundos la fecha de arriba para abrir la"
-                + " pantalla FAMILIA, toca «Vincular la app de la familia» y escribe aquí el código que sale.");
+        TextView how = Ui.body(a, "No telemóvel: mantém premida 4 segundos a data de cima para abrir o"
+                + " ecrã FAMÍLIA, toca em «Ligar a app da família» e escreve aqui o código que aparece.");
         how.setPadding(0, Ui.dp(a, 10), 0, Ui.dp(a, 4));
         card.addView(how, Ui.matchWrap());
         EditText field = Ui.textField(a, "ABCD-EFGH-JKLM-NPQR", "", InputType.TYPE_CLASS_TEXT
@@ -283,7 +283,7 @@ final class RemoteAppsSheet {
         card.addView(msg, Ui.matchWrap());
         LinearLayout.LayoutParams lp = Ui.matchWrap();
         lp.topMargin = Ui.dp(a, 8);
-        card.addView(Ui.primaryButton(a, "Vincular", Ui.CALL_GREEN, v -> {
+        card.addView(Ui.primaryButton(a, "Ligar", Ui.CALL_GREEN, v -> {
             String typed = field.getText().toString();
             String why = RemotePairing.whyInvalid(typed);
             if (why != null) {
@@ -292,8 +292,8 @@ final class RemoteAppsSheet {
             }
             RemotePairing.pair(a, elderId, typed);
             renderAll();
-            // The first order checks the code: if it does not match, it comes back «Rechazada».
-            send("refresh_apps", "", "", "{}", "Vinculado. Su móvil enviará su lista de apps enseguida.");
+            // The first order checks the code: if it does not match, it comes back «Rejeitada».
+            send("refresh_apps", "", "", "{}", "Ligado. O telemóvel enviará a lista de apps de imediato.");
         }), lp);
     }
 
@@ -310,7 +310,7 @@ final class RemoteAppsSheet {
     private void fillOrders() {
         LinearLayout card = Ui.card(a, 0);
         if (data == null || data.orders.isEmpty()) {
-            TextView t = Ui.caption(a, data == null ? "Cargando…" : "Todavía no has mandado ninguna orden.");
+            TextView t = Ui.caption(a, data == null ? "A carregar…" : "Ainda não mandaste nenhuma ordem.");
             t.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
             card.addView(t, Ui.matchWrap());
             ordersBox.addView(card);
@@ -323,8 +323,8 @@ final class RemoteAppsSheet {
             card.addView(orderRow(o));
         }
         ordersBox.addView(card);
-        ordersBox.addView(Ui.footer(a, "Su móvil recoge las órdenes en unos segundos si tiene la pantalla"
-                + " encendida, y en un minuto si está apagada."));
+        ordersBox.addView(Ui.footer(a, "O telemóvel apanha as ordens em alguns segundos se tiver o ecrã"
+                + " ligado, e num minuto se estiver desligado."));
     }
 
     private View orderRow(RemoteCloud.Order o) {
@@ -358,11 +358,11 @@ final class RemoteAppsSheet {
         if (creds == null) return;
         RemoteCloud.cancelOrder(creds, o.id, (ok, error) -> {
             if (error != null) {
-                say("No se pudo cancelar: " + error, FamilyStore.TOAST_WARNING);
+                say("Não foi possível cancelar: " + error, FamilyStore.TOAST_WARNING);
             } else if (!ok) {
-                say("Su móvil ya la había recogido; no se puede cancelar.", FamilyStore.TOAST_INFO);
+                say("O telemóvel já a tinha apanhado; não se pode cancelar.", FamilyStore.TOAST_INFO);
             } else {
-                say("Orden cancelada.", FamilyStore.TOAST_SUCCESS);
+                say("Ordem cancelada.", FamilyStore.TOAST_SUCCESS);
             }
             pollNow();
         });
@@ -390,18 +390,18 @@ final class RemoteAppsSheet {
     void sendFrom(TextView button, String kind, String target, String label, String args, String okText,
                   Runnable onSent) {
         if (sending) {
-            say("Espera un momento: todavía se está enviando la orden anterior.", FamilyStore.TOAST_INFO);
+            say("Espera um momento: a ordem anterior ainda está a ser enviada.", FamilyStore.TOAST_INFO);
             return;
         }
         RemoteCloud.Creds creds = RemoteCloud.Creds.of(a.store());
         if (creds == null) {
-            Ui.alert(a, "Falta conectar la nube", "Conecta la nube en «Conexión con los móviles» y vuelve a intentarlo.");
+            Ui.alert(a, "Falta ligar a nuvem", "Liga a nuvem em «Ligação com os telemóveis» e tenta outra vez.");
             return;
         }
         String code = RemotePairing.code(a, elderId);
         if (code == null) {
-            Ui.alert(a, "Falta vincular su móvil", "Arriba del todo tienes cómo hacerlo: escribe el código que"
-                    + " sale en su móvil, en la pantalla FAMILIA › «Vincular la app de la familia».");
+            Ui.alert(a, "Falta ligar o telemóvel", "No topo tens como fazê-lo: escreve o código que"
+                    + " aparece no telemóvel, no ecrã FAMÍLIA › «Ligar a app da família».");
             return;
         }
         sending = true;
@@ -417,7 +417,7 @@ final class RemoteAppsSheet {
                 Ui.setEnabled(button, true);
             }
             if (error != null) {
-                say("No se pudo enviar la orden: " + error, FamilyStore.TOAST_WARNING);
+                say("Não foi possível enviar a ordem: " + error, FamilyStore.TOAST_WARNING);
                 return;
             }
             say(okText, FamilyStore.TOAST_SUCCESS);

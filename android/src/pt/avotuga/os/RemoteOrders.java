@@ -147,8 +147,8 @@ final class RemoteOrders {
         if (id.isEmpty()) return true;
         String status = f.optString("status", "");
         RemoteOrder.Outcome out = status.isEmpty()
-                ? RemoteOrder.Outcome.failed("El móvil se reinició mientras lo hacía. "
-                        + "Comprueba cómo quedó y envíala otra vez si hace falta.")
+                ? RemoteOrder.Outcome.failed("O telemóvel reiniciou-se a meio. "
+                        + "Vê como ficou e envia-a outra vez se for preciso.")
                 : RemoteOrder.Outcome.of(status, f.optString("result", ""));
         if (!report(c, id, out)) return false;
         RemoteStore.setInFlightOrder(c, "", "", "");
@@ -205,7 +205,7 @@ final class RemoteOrders {
                 out = dispatch(c, cmd);
             } catch (RuntimeException e) {
                 Log.w(TAG, cmd.kind + " crashed: " + e.getClass().getSimpleName());
-                out = RemoteOrder.Outcome.failed("No se pudo: el móvil tuvo un error inesperado.");
+                out = RemoteOrder.Outcome.failed("Não foi possível: o telemóvel teve um erro inesperado.");
             }
         }
         Log.i(TAG, "order " + cmd.kind + " -> " + out.status);
@@ -218,23 +218,23 @@ final class RemoteOrders {
     static RemoteOrder.Outcome verify(Context c, RemoteOrder cmd, long nowMs) {
         String code = RemoteStore.pairingCode(c);
         if (code.isEmpty()) {
-            return RemoteOrder.Outcome.rejected("Este móvil aún no está vinculado con la app de la familia.");
+            return RemoteOrder.Outcome.rejected("Este telemóvel ainda não está ligado à app da família.");
         }
         if (!cmd.elderId.equals(AbueloStore.elderId(c))) {
-            return RemoteOrder.Outcome.rejected("Esta orden es para otro móvil.");
+            return RemoteOrder.Outcome.rejected("Esta ordem é para outro telemóvel.");
         }
         String expected = RemoteSigning.sign(code, cmd.id, cmd.elderId, cmd.kind, cmd.target, cmd.label,
                 cmd.args, cmd.issuedAt);
         if (!RemoteSigning.signatureMatches(expected, cmd.sig)) {
             return RemoteOrder.Outcome.rejected(
-                    "La firma no coincide. Vuelve a vincular la app con el código del móvil.");
+                    "A assinatura não coincide. Volta a ligar a app com o código do telemóvel.");
         }
         if (!RemoteSigning.isFresh(cmd.issuedAt, nowMs)) {
             return RemoteOrder.Outcome.rejected(
-                    "La orden está caducada o tiene la hora mal. Envíala otra vez.");
+                    "A ordem expirou ou tem a hora mal. Envia-a outra vez.");
         }
         if (cmd.id.isEmpty() || RemoteStore.wasExecuted(c, cmd.id)) {
-            return RemoteOrder.Outcome.rejected("Esta orden ya se hizo antes; no se repite.");
+            return RemoteOrder.Outcome.rejected("Esta ordem já foi feita antes; não se repete.");
         }
         return null; // kind rules and protected packages are checked by each kind (step 6)
     }
@@ -253,10 +253,10 @@ final class RemoteOrders {
                 return RemoteApps.removeButton(c, cmd);
             case "refresh_apps":
                 return RemoteInventory.uploadIfChanged(c, true)
-                        ? RemoteOrder.Outcome.done("Lista de apps actualizada")
-                        : RemoteOrder.Outcome.failed("No se pudo subir la lista de apps; se reintentará.");
+                        ? RemoteOrder.Outcome.done("Lista de aplicações atualizada")
+                        : RemoteOrder.Outcome.failed("Não foi possível enviar a lista de aplicações; vai tentar-se outra vez.");
             default:
-                return RemoteOrder.Outcome.rejected("Orden desconocida: este móvil no sabe hacer eso.");
+                return RemoteOrder.Outcome.rejected("Ordem desconhecida: este telemóvel não sabe fazer isso.");
         }
     }
 }

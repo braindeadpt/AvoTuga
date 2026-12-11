@@ -14,7 +14,7 @@ import android.widget.TextView;
 import java.util.Locale;
 
 /**
- * The two lists of the "Apps de su móvil" sheet, from elder_apps: the custom buttons on the home
+ * The two lists of the "Apps do telemóvel" sheet, from elder_apps: the custom buttons on the home
  * screen ("En su pantalla de inicio") and every app of the phone with its actions (open, button,
  * hide/show). Also turns an order into a Spanish line for "Últimas órdenes".
  */
@@ -116,20 +116,20 @@ final class RemoteAppsList {
                 if (n++ > 0) card.addView(Ui.divider(a, 68));
                 String title = it.buttonLabel.isEmpty() ? it.title() : FamilyLabels.forDisplay(it.buttonLabel);
                 String sub = it.isWeb() ? "Enlace: " + it.url : "Abre " + it.title();
-                TextView quitar = Ui.secondaryButton(a, "Quitar", Ui.DANGER, v -> Ui.confirm(a,
-                        "¿Quitar el botón «" + title + "»?", "Dejará de salir en su pantalla de inicio.", "Quitar",
-                        () -> s.send("remove_button", it.itemId, "", "{}", "Pedido quitar el botón «" + title + "».")));
+                TextView quitar = Ui.secondaryButton(a, "Tirar", Ui.DANGER, v -> Ui.confirm(a,
+                        "Tirar o botão «" + title + "»?", "Deixará de aparecer no ecrã inicial.", "Tirar",
+                        () -> s.send("remove_button", it.itemId, "", "{}", "Pedido para tirar o botão «" + title + "».")));
                 card.addView(Ui.listRow(a, leading(it), title, sub, quitar, null));
             }
         }
         if (n == 0) {
-            TextView t = Ui.caption(a, s.data == null ? "Cargando…"
-                    : "Ningún botón propio todavía. Puedes poner una de sus apps o un enlace web.");
+            TextView t = Ui.caption(a, s.data == null ? "A carregar…"
+                    : "Nenhum botão próprio ainda. Podes pôr uma das aplicações ou uma ligação web.");
             t.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
             card.addView(t, Ui.matchWrap());
         }
         box.addView(card);
-        box.addView(Ui.footer(a, "Salen en su inicio debajo de los botones fijos. Como mucho "
+        box.addView(Ui.footer(a, "Aparecem no início, por baixo dos botões fixos. No máximo "
                 + RemoteAppsSheet.MAX_HOME_BUTTONS + " botones propios."));
     }
 
@@ -148,15 +148,15 @@ final class RemoteAppsList {
             }
         }
         if (n == 0) {
-            String msg = s.data == null ? "Cargando…" : "Su móvil todavía no ha enviado sus apps. Pulsa"
-                    + " «Actualizar lista» abajo (hace falta tenerlo vinculado).";
+            String msg = s.data == null ? "A carregar…" : "O telemóvel ainda não enviou as aplicações. Carrega em"
+                    + " «Atualizar lista» em baixo (é preciso estar ligado).";
             TextView t = Ui.caption(a, msg);
             t.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 14));
             card.addView(t, Ui.matchWrap());
         }
         box.addView(card);
-        box.addView(Ui.footer(a, "Toca una app para ver qué puedes hacer con ella. Las que apruebas las puede"
-                + " abrir su móvil."));
+        box.addView(Ui.footer(a, "Toca numa app para veres o que podes fazer com ela. As que aprovares, o telemóvel"
+                + " pode abrir."));
     }
 
     private View appRow(RemoteCloud.AppItem it) {
@@ -164,7 +164,7 @@ final class RemoteAppsList {
         LinearLayout badges = Ui.row(a);
         if (it.approved) badge(badges, Ui.pill(a, R.drawable.ic_check, "Aprobada", Ui.CALL_GREEN));
         if (it.hidden) badge(badges, Ui.pill(a, 0, "Oculta", Ui.TEXT_SECONDARY));
-        if (it.onHome) badge(badges, Ui.pill(a, R.drawable.ic_smartphone, "En inicio", Ui.PHOTOS_BLUE));
+        if (it.onHome) badge(badges, Ui.pill(a, R.drawable.ic_smartphone, "No início", Ui.PHOTOS_BLUE));
         LinearLayout row = Ui.listRow(a, leading(it), it.title(), it.packageName,
                 it.itemId.equals(expanded) ? Ui.icon(a, R.drawable.ic_expand_less, Ui.TEXT_TERTIARY, 20) : Ui.chevron(a),
                 v -> {
@@ -214,29 +214,29 @@ final class RemoteAppsList {
         LinearLayout box = Ui.vertical(a);
         box.setPadding(Ui.dp(a, 68), 0, Ui.dp(a, 16), Ui.dp(a, 12));
         if (!kiosk) {
-            TextView open = Ui.secondaryButton(a, "Abrir ahora en su móvil", Ui.CALL_GREEN, v -> s.send("open_app",
-                    pkg, "", "{}", "Pedido abrir " + title + " en su móvil."));
+            TextView open = Ui.secondaryButton(a, "Abrir agora no telemóvel", Ui.CALL_GREEN, v -> s.send("open_app",
+                    pkg, "", "{}", "Pedido abrir " + title + " no telemóvel."));
             Ui.setEnabled(open, !it.hidden);
             addAction(box, open);
         }
         if (it.onHome) {
-            addAction(box, Ui.secondaryButton(a, "Quitar botón de su inicio", Ui.PHOTOS_BLUE, v -> s.send(
-                    "remove_button", it.itemId, "", "{}", "Pedido quitar el botón de " + title + ".")));
+            addAction(box, Ui.secondaryButton(a, "Tirar botão do início", Ui.PHOTOS_BLUE, v -> s.send(
+                    "remove_button", it.itemId, "", "{}", "Pedido para tirar o botão de " + title + ".")));
         } else if (!kiosk) {
-            addAction(box, Ui.secondaryButton(a, "Poner botón en su inicio", Ui.PHOTOS_BLUE, v -> askButton(it)));
+            addAction(box, Ui.secondaryButton(a, "Pôr botão no início", Ui.PHOTOS_BLUE, v -> askButton(it)));
         }
         if (it.hidden && !kiosk) {
             addAction(box, Ui.secondaryButton(a, "Mostrar", Ui.ACCENT, v -> s.send("show_app", pkg, "", "{}",
-                    "Pedido mostrar " + title + " en su móvil.")));
+                    "Pedido mostrar " + title + " no telemóvel.")));
         } else if (!it.hidden && !locked) {
-            addAction(box, Ui.secondaryButton(a, "Ocultar", Ui.ACCENT, v -> Ui.confirm(a, "¿Ocultar " + title + "?",
-                    "Dejará de verse en su móvil hasta que la vuelvas a mostrar. No se borra nada.", "Ocultar",
+            addAction(box, Ui.secondaryButton(a, "Ocultar", Ui.ACCENT, v -> Ui.confirm(a, "Esconder " + title + "?",
+                    "Deixará de se ver no telemóvel até a voltares a mostrar. Não se apaga nada.", "Ocultar",
                     () -> s.send("hide_app", pkg, "", "{}", "Pedido ocultar " + title + "."))));
         }
         if (locked) {
-            TextView t = Ui.caption(a, kiosk ? "Es una app del sistema que le sacaría de su pantalla sencilla: desde"
-                    + " aquí no se abre, ni se le pone botón, ni se oculta."
-                    : "Es una app del sistema: no se puede ocultar.");
+            TextView t = Ui.caption(a, kiosk ? "É uma app do sistema que o tiraria do ecrã simples: daqui"
+                    + " não se abre, nem se lhe põe botão, nem se esconde."
+                    : "É uma app do sistema: não se pode esconder.");
             t.setPadding(0, Ui.dp(a, 6), 0, 0);
             box.addView(t, Ui.matchWrap());
         }
@@ -251,17 +251,17 @@ final class RemoteAppsList {
 
     private void askButton(RemoteCloud.AppItem it) {
         if (s.homeButtonCount() >= RemoteAppsSheet.MAX_HOME_BUTTONS) {
-            Ui.alert(a, "Ya tiene " + RemoteAppsSheet.MAX_HOME_BUTTONS + " botones propios",
-                    "Quita uno en «En su pantalla de inicio» antes de poner otro.");
+            Ui.alert(a, "Já tem " + RemoteAppsSheet.MAX_HOME_BUTTONS + " botones propios",
+                    "Tira um em «No ecrã inicial» antes de pôr outro.");
             return;
         }
         EditText field = labelField(a, suggestedLabel(it.packageName, it.title()));
-        new AlertDialog.Builder(a).setTitle("Texto del botón").setView(field)
-                .setPositiveButton("Poner botón", (d, w) -> {
+        new AlertDialog.Builder(a).setTitle("Texto do botão").setView(field)
+                .setPositiveButton("Pôr botão", (d, w) -> {
                     String label = FamilyLabels.clean(field.getText().toString());
                     if (label.isEmpty()) label = suggestedLabel(it.packageName, it.title());
                     String pkg = it.packageName.isEmpty() ? it.itemId : it.packageName;
-                    s.send("add_button", pkg, label, "{}", "Pedido poner el botón «" + label + "» en su inicio.");
+                    s.send("add_button", pkg, label, "{}", "Pedido para pôr o botão «" + label + "» no início.");
                 })
                 .setNegativeButton("Cancelar", null).show();
     }
@@ -282,16 +282,16 @@ final class RemoteAppsList {
         return describe(o, s.data == null ? null : s.data.apps);
     }
 
-    /** "Abrir YouTube", "Poner botón «RADIO»"… apps (may be null) gives the app names. */
+    /** "Abrir YouTube", "Pôr botão «RADIO»"… apps (may be null) gives the app names. */
     static String describe(RemoteCloud.Order o, java.util.List<RemoteCloud.AppItem> apps) {
         String app = appName(o.target, apps);
         switch (o.kind) {
             case "open_app": return "Abrir " + app;
-            case "add_button": return "Poner botón «" + o.label + "»";
-            case "remove_button": return "Quitar botón de " + app;
+            case "add_button": return "Pôr botão «" + o.label + "»";
+            case "remove_button": return "Tirar botão de " + app;
             case "hide_app": return "Ocultar " + app;
             case "show_app": return "Mostrar " + app;
-            case "refresh_apps": return "Actualizar la lista de apps";
+            case "refresh_apps": return "Atualizar a lista de apps";
             default: break;
         }
         return "Orden: " + o.kind;
@@ -301,10 +301,10 @@ final class RemoteAppsList {
     static String statusText(String status) {
         switch (status) {
             case "pending": return "Pendiente";
-            case "running": return "En marcha";
+            case "running": return "A caminho";
             case "done": return "Hecha";
             case "failed": return "Falló";
-            case "rejected": return "Rechazada";
+            case "rejected": return "Rejeitada";
             case "cancelled": return "Cancelada";
             default: return status;
         }
