@@ -163,7 +163,7 @@ final class PhoneScreen {
         box.addView(Ui.divider(a, 50));
         TextView button;
         if (open) {
-            button = Ui.secondaryButton(a, "Cerrar", Ui.PHOTOS_BLUE, v -> {
+            button = Ui.secondaryButton(a, "Fechar", Ui.PHOTOS_BLUE, v -> {
                 a.store().closeDoctorWindow(elderId);
                 fillDoctorRow(a, elderId, box);
             });
@@ -180,7 +180,7 @@ final class PhoneScreen {
         button.setLayoutParams(Ui.wrap());
         String caption = open
                 ? "Entram desconhecidos até às " + Models.hourMinute(e.doctorWindowUntil)
-                : "Deja pasar desconocidos 3 horas";
+                : "Deixa passar desconhecidos durante 3 horas";
         box.addView(Ui.listRow(a, Ui.icon(a, R.drawable.ic_clinic, Ui.PHOTOS_BLUE, 22), "À espera do médico",
                 caption, button, null));
     }

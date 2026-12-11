@@ -45,7 +45,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
     static final int TAB_REMINDERS = 2;
     static final int TAB_PHONE = 3;
 
-    private static final String[] TAB_TITLES = {"Estado", "Contactos", "Medicinas", "O telemóvel"};
+    private static final String[] TAB_TITLES = {"Estado", "Contactos", "Medicamentos", "O telemóvel"};
     private static final int[] TAB_ICONS = {R.drawable.ic_heart, R.drawable.ic_group, R.drawable.ic_pill, R.drawable.ic_smartphone};
     private static final long AUTO_REFRESH_MS = 60_000;
     private static final int REQ_PICK_IMAGE = 41;
@@ -204,7 +204,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
     /** Pulls from the cloud now (the spinner in the top bar shows while it runs). */
     void refreshNow() {
         store.refresh();
-        // Shows "Actualizando…" on the button that was tapped; redrawn again when it ends.
+        // Shows "A atualizar…" on the button that was tapped; redrawn again when it ends.
         if (!hasFocusedTextField()) rebuildContent();
     }
 

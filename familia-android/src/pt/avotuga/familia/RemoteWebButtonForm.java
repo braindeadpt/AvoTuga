@@ -32,7 +32,7 @@ final class RemoteWebButtonForm {
                 return;
             }
             if (u == null) {
-                Ui.alert(a, "Enlace no válido", "Tiene que ser un enlace seguro que empiece por https://.");
+                Ui.alert(a, "Enlace no válido", "Tem de ser uma ligação segura que comece por https://.");
                 return;
             }
             if (!buttonRoom(s)) return;

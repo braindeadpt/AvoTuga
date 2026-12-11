@@ -137,7 +137,7 @@ final class RemoteFamilyPanel {
     private static String statusWord(String status) {
         switch (status) {
             case RemoteOrder.Outcome.DONE:
-                return "Hecho";
+                return "Feito";
             case RemoteOrder.Outcome.REJECTED:
                 return "Rechazado";
             default:
@@ -152,7 +152,7 @@ final class RemoteFamilyPanel {
             case "open_app": return "Abrir";
             case "add_button": return "Pôr botão";
             case "remove_button": return "Tirar botão";
-            case "refresh_apps": return "Actualizar lista";
+            case "refresh_apps": return "Atualizar a lista";
             default: return kind;
         }
     }

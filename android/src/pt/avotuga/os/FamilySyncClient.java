@@ -182,7 +182,7 @@ public final class FamilySyncClient {
                     if (mine != null && mine.confirmedDate.compareTo(confirmed) > 0) confirmed = mine.confirmedDate;
                     list.add(new AbueloStore.ReminderItem(
                             id, timeHm,
-                            o.optString("title", "Medicina"),
+                            o.optString("title", "Medicamento"),
                             FamilyPhotos.boxPhoto(c, o),
                             mine != null ? mine.voicePath : "",
                             fasting, confirmed,

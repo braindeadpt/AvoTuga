@@ -112,7 +112,7 @@ final class StatusScreen {
         row.addView(Ui.icon(a, failed ? R.drawable.ic_cloud_off : R.drawable.ic_info, Ui.ORANGE, 26), ilp);
 
         LinearLayout col = Ui.vertical(a);
-        col.addView(Ui.title(a, "Modo prueba"));
+        col.addView(Ui.title(a, "Modo de demonstração"));
         String msg;
         if (failed) {
             String why = store.cloudError() == null ? "" : store.cloudError().trim();
@@ -169,10 +169,10 @@ final class StatusScreen {
             tiles.addView(Ui.hspace(a, 10));
             boolean awake = e.morningCheckinDone();
             tiles.addView(Ui.statTile(a, awake ? R.drawable.ic_sun : R.drawable.ic_moon,
-                    awake ? "Despierto" : "Ainda não", "Hoy", awake ? Ui.CALL_GREEN : Ui.ORANGE), Ui.weight1());
+                    awake ? "Já acordou" : "Ainda não", "Hoje", awake ? Ui.CALL_GREEN : Ui.ORANGE), Ui.weight1());
             tiles.addView(Ui.hspace(a, 10));
             tiles.addView(Ui.statTile(a, e.inQuietMode ? R.drawable.ic_bell_off : R.drawable.ic_bell,
-                    e.inQuietMode ? "Vibração" : "Suena", "Timbre",
+                    e.inQuietMode ? "Vibração" : "Toca", "Toque",
                     e.inQuietMode ? Ui.QUIET : Ui.PHOTOS_BLUE), Ui.weight1());
             LinearLayout.LayoutParams lp = Ui.matchWrap();
             lp.topMargin = Ui.dp(a, 14);
@@ -182,16 +182,16 @@ final class StatusScreen {
                     + ". " + (e.inQuietMode ? "O telemóvel está em vibração" : "O telemóvel toca"));
         }
 
-        // Freshness line (+ "Actualizar" when there is a cloud to ask).
+        // Freshness line (+ "Atualizar" when there is a cloud to ask).
         String fresh;
         if (!live) fresh = "Dados de exemplo";
         else if (e.telemetryUpdatedAt <= 0) fresh = "Recebido do telemóvel";
-        else fresh = "Actualizado " + FamilyStore.relative(e.telemetryUpdatedAt);
+        else fresh = "Atualizado " + FamilyStore.relative(e.telemetryUpdatedAt);
         LinearLayout foot = Ui.row(a);
         foot.addView(iconLine(a, live ? R.drawable.ic_clock : R.drawable.ic_info, fresh, 13), Ui.weight1());
         if (store.isCloudConfigured()) {
             boolean busy = store.isRefreshing();
-            LinearLayout refresh = Ui.linkButton(a, R.drawable.ic_refresh, busy ? "Actualizando…" : "Actualizar",
+            LinearLayout refresh = Ui.linkButton(a, R.drawable.ic_refresh, busy ? "A atualizar…" : "Atualizar",
                     Ui.PHOTOS_BLUE, v -> a.refreshNow());
             refresh.setPadding(Ui.dp(a, 8), Ui.dp(a, 6), Ui.dp(a, 4), Ui.dp(a, 6));
             if (busy) Ui.setEnabled(refresh, false);
@@ -387,7 +387,7 @@ final class StatusScreen {
             col.addView(Ui.text(a, "À espera do médico", 15, Ui.TEXT, true));
             col.addView(Ui.caption(a, "Entram desconhecidos até às " + Models.hourMinute(e.doctorWindowUntil)));
             r.addView(col, Ui.weight1());
-            r.addView(Ui.secondaryButton(a, "Cerrar", Ui.PHOTOS_BLUE, v -> store.closeDoctorWindow(e.id)), Ui.wrap());
+            r.addView(Ui.secondaryButton(a, "Fechar", Ui.PHOTOS_BLUE, v -> store.closeDoctorWindow(e.id)), Ui.wrap());
             LinearLayout.LayoutParams lp = Ui.matchWrap();
             lp.topMargin = Ui.dp(a, 12);
             card.addView(r, lp);
@@ -467,7 +467,7 @@ final class StatusScreen {
 
         // Name + kind
         LinearLayout nameCard = Ui.card(a, 0);
-        android.widget.EditText nameField = Ui.textField(a, "Nombre (p. ej. Parroquia San Pedro)", "",
+        android.widget.EditText nameField = Ui.textField(a, "Nome (p. ex. Igreja de São Pedro)", "",
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         nameCard.addView(nameField);
         nameCard.addView(Ui.divider(a, 16));

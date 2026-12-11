@@ -212,7 +212,7 @@ final class HomeButtonsCard {
 
         r.addView(arrow(a, R.drawable.ic_expand_less, "Subir " + t.label, index > 0,
                 () -> move(a, elderId, order, index, index - 1, redraw)));
-        r.addView(arrow(a, R.drawable.ic_expand_more, "Bajar " + t.label, index < order.size() - 1,
+        r.addView(arrow(a, R.drawable.ic_expand_more, "Descer " + t.label, index < order.size() - 1,
                 () -> move(a, elderId, order, index, index + 1, redraw)));
         r.setContentDescription((index + 1) + ", " + t.label + ", " + where);
         r.setLayoutParams(Ui.matchWrap());

@@ -34,7 +34,7 @@ final class ContactsScreen {
     private static final int GREY = 0xFF8E8E93;
 
     private static final String[] RELATIONS = {
-            "Hija", "Hijo", "Hijos", "Nieta", "Nieto", "Nietos", "Hermana", "Hermano", "Vecina", "Médico", "Casa"};
+            "Filha", "Filho", "Filhos", "Neta", "Neto", "Netos", "Irmã", "Irmão", "Vizinha", "Médico", "Casa"};
 
     /** Elder id whose list is in "Ordenar" mode; null = not ordering. Changing grandparent ends it. */
     private static String orderingFor;
@@ -78,7 +78,7 @@ final class ContactsScreen {
         TextView header = Ui.sectionHeader(a, "Todos sus contactos (" + list.size() + ")");
         headerRow.addView(header, Ui.weight1());
         if (list.size() > 1 || ordering) {
-            TextView toggle = Ui.text(a, ordering ? "Hecho" : "Ordenar", 15, Ui.ACCENT, true);
+            TextView toggle = Ui.text(a, ordering ? "Feito" : "Ordenar", 15, Ui.ACCENT, true);
             toggle.setPadding(Ui.dp(a, 12), Ui.dp(a, 4), Ui.dp(a, 12), Ui.dp(a, 6));
             toggle.setBackground(Ui.pressable(Color.TRANSPARENT, Ui.dp(a, 8)));
             toggle.setClickable(true);
@@ -174,7 +174,7 @@ final class ContactsScreen {
         }
         face.addView(circle, new LinearLayout.LayoutParams(size, size));
 
-        String label = (i + 1) + " · " + (c != null ? FamilyLabels.forDisplay(c.name) : "Libre");
+        String label = (i + 1) + " · " + (c != null ? FamilyLabels.forDisplay(c.name) : "Livre");
         TextView t = Ui.text(a, label, 14, c == null ? Ui.TEXT_SECONDARY : Ui.TEXT, true);
         t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setSingleLine(true);
@@ -224,7 +224,7 @@ final class ContactsScreen {
             why.setTextColor(Ui.ORANGE);
             why.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 6));
             col.addView(why);
-            TextView approve = Ui.primaryButton(a, "Aprobar", Ui.CALL_GREEN,
+            TextView approve = Ui.primaryButton(a, "Aprovar", Ui.CALL_GREEN,
                     v -> a.store().approveContact(c.id));
             col.addView(approve, Ui.wrap());
         }
@@ -250,7 +250,7 @@ final class ContactsScreen {
         if (ordering) {
             r.addView(arrowButton(a, R.drawable.ic_expand_less, "Subir a " + c.name, index > 0,
                     () -> a.store().moveContact(e.id, index, index - 1)));
-            r.addView(arrowButton(a, R.drawable.ic_expand_more, "Bajar a " + c.name, index < list.size() - 1,
+            r.addView(arrowButton(a, R.drawable.ic_expand_more, "Descer " + c.name, index < list.size() - 1,
                     () -> a.store().moveContact(e.id, index, index + 1)));
         } else {
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(Ui.dp(a, 20), Ui.dp(a, 20));
@@ -417,7 +417,7 @@ final class ContactsScreen {
         PhotoOutbox outbox = PhotoOutbox.get(a);
         TextView sendButton = Ui.secondaryButton(a, "Enviá-la para o telemóvel", Ui.PHOTOS_BLUE,
                 v -> outbox.sendLocalOne(store, PhotoRules.KIND_CONTACTS, contact.id, contact.elderId));
-        TextView retryButton = Ui.secondaryButton(a, "Reintentar", Ui.PHOTOS_BLUE,
+        TextView retryButton = Ui.secondaryButton(a, "Tentar de novo", Ui.PHOTOS_BLUE,
                 v -> outbox.retryRow(store, PhotoRules.KIND_CONTACTS, contact.id));
         TextView removePhotoButton = Ui.secondaryButton(a, "Tirar foto", Ui.DANGER, null);
         for (TextView b : new TextView[]{sendButton, retryButton, removePhotoButton}) {

@@ -342,7 +342,7 @@ final class Models {
             r.id = o.optString("id", r.id);
             r.elderId = o.optString("elder_id", "");
             r.timeHm = o.optString("time_hm", "--:--");
-            r.title = o.optString("title", "Medicina");
+            r.title = o.optString("title", "Medicamento");
             r.isFastingAlert = o.optBoolean("is_fasting_alert", false);
             r.hasBoxPhoto = o.optBoolean("has_box_photo", false);
             r.photoObject = o.isNull("photo_object") ? "" : o.optString("photo_object", "");

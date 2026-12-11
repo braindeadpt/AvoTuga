@@ -1388,7 +1388,7 @@ final class FamilyStore {
             }
             r.elderId = eid;
             r.timeHm = str(row, "time_hm", "--:--");
-            r.title = str(row, "title", "Medicina");
+            r.title = str(row, "title", "Medicamento");
             r.isFastingAlert = row.optBoolean("is_fasting_alert", false);
             r.confirmedDate = confirmed;
             r.isSample = false;

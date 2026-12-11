@@ -82,7 +82,7 @@ final class AlbumSheet {
     }
 
     private static EditText signatureField(MainActivity a, String value) {
-        EditText f = Ui.textField(a, "Por ejemplo, Pilar", value,
+        EditText f = Ui.textField(a, "Por exemplo, Rosa", value,
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PERSON_NAME | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         // Only what her phone can show: letters, space, . ' - and at most 10 of them.
         f.addTextChangedListener(new TextWatcher() {
@@ -115,7 +115,7 @@ final class AlbumSheet {
         FamilyStore store = a.store();
         PhotoOutbox o = PhotoOutbox.get(a);
         Ui.Sheet sheet = new Ui.Sheet(a, "O álbum de fotos", null);
-        sheet.setCancelLabel("Hecho");
+        sheet.setCancelLabel("Feito");
         open = sheet;
         LinearLayout body = sheet.body();
 

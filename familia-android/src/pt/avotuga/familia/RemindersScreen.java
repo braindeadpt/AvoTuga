@@ -26,7 +26,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** Tab "Medicinas" (iPhone RemindersTab.swift): daily reminders of the selected grandparent. */
+/** Tab "Medicamentos" (iPhone RemindersTab.swift): daily reminders of the selected grandparent. */
 final class RemindersScreen {
     private RemindersScreen() {}
 
@@ -155,7 +155,7 @@ final class RemindersScreen {
                     addPill(a, pills, Ui.pill(a, R.drawable.ic_warning, "Por confirmar", Ui.DANGER), count++);
                     break;
                 default:
-                    addPill(a, pills, Ui.pill(a, R.drawable.ic_clock, "Pendiente", Ui.TEXT_SECONDARY), count++);
+                    addPill(a, pills, Ui.pill(a, R.drawable.ic_clock, "Pendente", Ui.TEXT_SECONDARY), count++);
                     break;
             }
         }
@@ -375,7 +375,7 @@ final class RemindersScreen {
         PhotoOutbox outbox = PhotoOutbox.get(a);
         TextView sendButton = Ui.secondaryButton(a, "Enviá-la para o telemóvel", Ui.PHOTOS_BLUE,
                 v -> outbox.sendLocalOne(store, PhotoRules.KIND_REMINDERS, r.id, r.elderId));
-        TextView retryButton = Ui.secondaryButton(a, "Reintentar", Ui.PHOTOS_BLUE,
+        TextView retryButton = Ui.secondaryButton(a, "Tentar de novo", Ui.PHOTOS_BLUE,
                 v -> outbox.retryRow(store, PhotoRules.KIND_REMINDERS, r.id));
         TextView removePhotoButton = Ui.secondaryButton(a, "Tirar foto", Ui.DANGER, null);
         for (TextView b : new TextView[]{sendButton, retryButton, removePhotoButton}) {

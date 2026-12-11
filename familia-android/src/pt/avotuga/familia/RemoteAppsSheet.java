@@ -20,7 +20,7 @@ import java.util.Map;
  * (docs/REMOTE_ORDERS.md). Reads elder_apps / elder_commands every 5 s while open and redraws only
  * the parts whose data changed, so the forms keep what is being typed. Sections: status and
  * pairing, buttons on the home screen, the app list (RemoteAppsList), the web button form
- * (RemoteWebButtonForm), latest orders and "Actualizar lista".
+ * (RemoteWebButtonForm), latest orders and "Atualizar a lista".
  */
 final class RemoteAppsSheet {
     static final long POLL_MS = 5_000;
@@ -98,7 +98,7 @@ final class RemoteAppsSheet {
         Models.Elder e = a.store().elder(elderId);
         this.name = e != null ? e.name : "o telemóvel";
         sheet = new Ui.Sheet(a, "Apps do telemóvel", null);
-        sheet.setCancelLabel("Hecho");
+        sheet.setCancelLabel("Feito");
         list = new RemoteAppsList(this);
         LinearLayout body = sheet.body();
         statusBox = box(body);
@@ -112,7 +112,7 @@ final class RemoteAppsSheet {
         LinearLayout.LayoutParams rlp = Ui.matchWrap();
         rlp.topMargin = Ui.dp(a, 4);
         rlp.bottomMargin = Ui.dp(a, 24);
-        body.addView(Ui.primaryButton(a, "Actualizar lista", Ui.ACCENT, v -> sendFrom((TextView) v, "refresh_apps", "",
+        body.addView(Ui.primaryButton(a, "Atualizar a lista", Ui.ACCENT, v -> sendFrom((TextView) v, "refresh_apps", "",
                 "", "{}", "Pedido ao telemóvel para enviar as apps outra vez.", null)), rlp);
         renderAll();
         sheet.dialog.setOnDismissListener(d -> {

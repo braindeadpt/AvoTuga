@@ -309,8 +309,8 @@ public final class AbueloStore {
             } catch (JSONException ignored) {}
         }
         if (list.isEmpty()) {
-            list.add(new ContactItem(c, "1", "Hijos", "Familia", "", "", 0, true, false));
-            list.add(new ContactItem(c, "2", "Nietos", "Familia", "", "", 1, true, false));
+            list.add(new ContactItem(c, "1", "Filhos", "Familia", "", "", 0, true, false));
+            list.add(new ContactItem(c, "2", "Netos", "Familia", "", "", 1, true, false));
             list.add(new ContactItem(c, "3", "Casa", "Familia", "", "", 2, true, false));
         }
         return list;
@@ -375,7 +375,7 @@ public final class AbueloStore {
                     list.add(new ReminderItem(
                             o.optString("id", String.valueOf(i)),
                             o.optString("timeHm", "15:00"),
-                            o.optString("title", "Medicina"),
+                            o.optString("title", "Medicamento"),
                             o.optString("boxPhotoPath", ""),
                             o.optString("voicePath", ""),
                             o.optBoolean("fastingAlert", false),

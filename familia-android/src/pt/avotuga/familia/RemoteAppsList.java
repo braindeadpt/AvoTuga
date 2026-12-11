@@ -162,7 +162,7 @@ final class RemoteAppsList {
     private View appRow(RemoteCloud.AppItem it) {
         LinearLayout col = Ui.vertical(a);
         LinearLayout badges = Ui.row(a);
-        if (it.approved) badge(badges, Ui.pill(a, R.drawable.ic_check, "Aprobada", Ui.CALL_GREEN));
+        if (it.approved) badge(badges, Ui.pill(a, R.drawable.ic_check, "Aprovada", Ui.CALL_GREEN));
         if (it.hidden) badge(badges, Ui.pill(a, 0, "Oculta", Ui.TEXT_SECONDARY));
         if (it.onHome) badge(badges, Ui.pill(a, R.drawable.ic_smartphone, "No início", Ui.PHOTOS_BLUE));
         LinearLayout row = Ui.listRow(a, leading(it), it.title(), it.packageName,
@@ -300,9 +300,9 @@ final class RemoteAppsList {
     /** Spanish status word of an order. */
     static String statusText(String status) {
         switch (status) {
-            case "pending": return "Pendiente";
+            case "pending": return "Pendente";
             case "running": return "A caminho";
-            case "done": return "Hecha";
+            case "done": return "Feita";
             case "failed": return "Falló";
             case "rejected": return "Rejeitada";
             case "cancelled": return "Cancelada";

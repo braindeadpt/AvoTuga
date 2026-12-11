@@ -13,7 +13,7 @@ import android.widget.TextView;
 
 /**
  * "Ligação com os telemóveis": the Supabase address and public key (iPhone CloudSettingsView).
- * Status card, URL + key fields, "Guardar e verificar", "Desconectar" and "Volver a los datos de
+ * Status card, URL + key fields, "Guardar e verificar", "Desligar" and "Volver a los datos de
  * ejemplo". The key is only ever shown masked and is never logged or put in a toast.
  */
 final class CloudSettingsDialog {
@@ -23,7 +23,7 @@ final class CloudSettingsDialog {
     static void show(MainActivity a) {
         FamilyStore store = a.store();
         Ui.Sheet s = new Ui.Sheet(a, "Ligação com os telemóveis", null);
-        s.setCancelLabel("Hecho");
+        s.setCancelLabel("Feito");
         LinearLayout body = s.body();
         final boolean[] busy = {false};
 
@@ -101,7 +101,7 @@ final class CloudSettingsDialog {
         });
 
         // ---- Disconnect (only when configured) ---------------------------------------------
-        View disconnect = Ui.destructiveRow(a, "Desconectar", v -> {
+        View disconnect = Ui.destructiveRow(a, "Desligar", v -> {
             store.disconnectCloud();
             url.setText("");
             key.setText("");

@@ -295,7 +295,7 @@ final class Ui {
         return l;
     }
 
-    /** Card with a light tinted background (e.g. the orange "Modo prueba" notice). */
+    /** Card with a light tinted background (e.g. the orange "Modo de demonstração" notice). */
     static LinearLayout tintedCard(Context c, int tint) {
         LinearLayout l = card(c);
         l.setBackground(rounded(withAlpha(tint, 0.10f), dp(c, 18)));
@@ -649,9 +649,9 @@ final class Ui {
         d.show();
     }
 
-    /** Simple message with "Vale". */
+    /** Simple message with "Está bem". */
     static void alert(Context c, String title, String message) {
-        new AlertDialog.Builder(c).setTitle(title).setMessage(message).setPositiveButton("Vale", null).show();
+        new AlertDialog.Builder(c).setTitle(title).setMessage(message).setPositiveButton("Está bem", null).show();
     }
 
     /**
@@ -761,7 +761,7 @@ final class Ui {
             onConfirm = r;
         }
 
-        /** Renames the left action (default "Cancelar"), e.g. "Hecho" for settings sheets. */
+        /** Renames the left action (default "Cancelar"), e.g. "Feito" for settings sheets. */
         void setCancelLabel(String label) {
             cancelView.setText(label);
         }
