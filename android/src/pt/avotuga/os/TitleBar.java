@@ -26,7 +26,7 @@ import java.util.Locale;
  * turns the left side into a key («VOLVER A LA» / «LLAMADA»...), and the right block never moves.
  */
 public final class TitleBar extends LinearLayout {
-    private static final Locale SPANISH = new Locale("es", "ES");
+    private static final Locale SPANISH = new Locale("pt", "PT");
     private static final int RIGHT_BLOCK_DP = 140;
     private static final int RULE_DP = 2;
 

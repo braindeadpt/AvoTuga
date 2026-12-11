@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared UI kit strings (es-ES). Every name starts with kit_ so no screen group collides with them. -->
+<!-- Shared UI kit strings (pt-PT). Every name starts with kit_ so no screen group collides with them. -->
 <resources>
-    <string name="kit_home">VOLVER AL INICIO</string>
+    <string name="kit_home">VOLTAR AO INÍCIO</string>
 
     <!-- Pager -->
     <string name="kit_prev">ANTERIOR</string>
-    <string name="kit_next">VER MÁS</string>
-    <string name="kit_first_page_spoken">Es la primera.</string>
-    <string name="kit_no_more_spoken">No hay más.</string>
+    <string name="kit_next">VER MAIS</string>
+    <string name="kit_first_page_spoken">É a primeira.</string>
+    <string name="kit_no_more_spoken">Não há mais.</string>
     <string name="kit_page_of">PÁGINA %1$d DE %2$d</string>
     <string name="kit_count_of">%1$d DE %2$d</string>
 
     <!-- Title bar: battery number and the spoken right block -->
-    <string name="kit_battery_pct">%1$d %%</string>
-    <string name="kit_you_are_in">Estás en %1$s. %2$s</string>
-    <string name="kit_battery_spoken">Ponlo a cargar.</string>
+    <string name="kit_battery_pct">%1$d %%</string>
+    <string name="kit_you_are_in">Está em %1$s. %2$s</string>
+    <string name="kit_battery_spoken">Ponha a carregar.</string>
 
     <!-- Title-bar takeovers: two lines each -->
-    <string name="kit_takeover_call_1">VOLVER A LA</string>
-    <string name="kit_takeover_call_2">LLAMADA</string>
-    <string name="kit_takeover_notice_1">TIENES UN</string>
+    <string name="kit_takeover_call_1">VOLTAR À</string>
+    <string name="kit_takeover_call_2">CHAMADA</string>
+    <string name="kit_takeover_notice_1">TEM UM</string>
     <string name="kit_takeover_notice_2">AVISO</string>
-    <string name="kit_takeover_battery_1">PONLO A</string>
-    <string name="kit_takeover_battery_2">CARGAR</string>
+    <string name="kit_takeover_battery_1">PONHA A</string>
+    <string name="kit_takeover_battery_2">CARREGAR</string>
 
     <!-- Toggle states for TalkBack (Ui.setState) -->
-    <string name="kit_state_on">activado</string>
-    <string name="kit_state_off">desactivado</string>
+    <string name="kit_state_on">ligado</string>
+    <string name="kit_state_off">desligado</string>
 
     <!-- Sheets -->
-    <string name="kit_retry">PROBAR OTRA VEZ</string>
-    <string name="kit_countdown_lead">VOY A LLAMAR A</string>
-    <string name="kit_countdown_hint">Si no quieres, toca el botón rojo.</string>
-    <string name="kit_countdown_cancel">NO LLAMAR</string>
-    <string name="kit_countdown_spoken">Voy a llamar a %1$s. Si no quieres, toca el botón rojo.</string>
-    <string name="kit_countdown_cancel_spoken">Vale, no llamo.</string>
+    <string name="kit_retry">TENTAR OUTRA VEZ</string>
+    <string name="kit_countdown_lead">VOU LIGAR A</string>
+    <string name="kit_countdown_hint">Se não quiser, toque no botão vermelho.</string>
+    <string name="kit_countdown_cancel">NÃO LIGAR</string>
+    <string name="kit_countdown_spoken">Vou ligar a %1$s. Se não quiser, toque no botão vermelho.</string>
+    <string name="kit_countdown_cancel_spoken">Está bem, não ligo.</string>
 </resources>

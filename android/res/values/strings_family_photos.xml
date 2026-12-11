@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- FOTOS caption line 1 under a photo the family sent: the sender's name, at most 10 letters. -->
-    <string name="photos_from_sender">Te la mandó %1$s</string>
+    <string name="photos_from_sender">Enviada por %1$s</string>
 </resources>

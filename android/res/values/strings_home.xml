@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Inicio and Más cosas (G8). Every name starts with home_. -->
+<!-- Início and Mais coisas (G8), pt-PT. Every name starts with home_. -->
 <resources>
     <!-- Tiles -->
     <string name="home_tile_lupa">LUPA</string>
-    <string name="home_tile_more">MÁS COSAS</string>
-    <string name="home_chip_playing">SUENA</string>
+    <string name="home_tile_more">MAIS COISAS</string>
+    <string name="home_chip_playing">A DAR</string>
 
     <!-- Page 2 -->
-    <string name="home_more_title">MÁS COSAS</string>
-    <string name="home_more_spoken">Aquí tienes más cosas.</string>
+    <string name="home_more_title">MAIS COISAS</string>
+    <string name="home_more_spoken">Aqui tem mais coisas.</string>
 
     <!-- Faces -->
-    <string name="home_face_call">Llamar a %1$s</string>
-    <string name="home_no_faces_1">PIDE A TU FAMILIA</string>
-    <string name="home_no_faces_2">SUS TELÉFONOS</string>
-    <string name="home_no_faces_spoken">Pide a tu familia que ponga sus teléfonos.</string>
+    <string name="home_face_call">Ligar a %1$s</string>
+    <string name="home_no_faces_1">PEÇA À FAMÍLIA</string>
+    <string name="home_no_faces_2">OS TELEMÓVEIS</string>
+    <string name="home_no_faces_spoken">Peça à família que ponha os telemóveis.</string>
 
     <!-- Status slot -->
-    <string name="home_slot_talking">HABLANDO CON</string>
-    <string name="home_slot_calling">LLAMANDO A</string>
-    <string name="home_slot_ringing">TE LLAMA</string>
-    <string name="home_slot_call_1">ESTÁS EN UNA</string>
-    <string name="home_slot_call_2">LLAMADA</string>
-    <string name="home_call_elsewhere_spoken">Estás hablando por otra aplicación, como WhatsApp. Para volver a esa llamada, toca su botón.</string>
-    <string name="home_hidden_number">NÚMERO OCULTO</string>
-    <string name="home_notice_call">LLAMADA PERDIDA</string>
-    <string name="home_notice_sms">MENSAJE</string>
-    <string name="home_notice_unknown">DESCONOCIDO</string>
-    <string name="home_maintenance_1">TU FAMILIA ESTÁ CON</string>
-    <string name="home_maintenance_2">EL MÓVIL</string>
-    <string name="home_maintenance_3">TOCA AQUÍ AL ACABAR</string>
-    <string name="home_maintenance_done_title">LISTO</string>
-    <string name="home_maintenance_done">El móvil vuelve a estar como siempre.</string>
+    <string name="home_slot_talking">A FALAR COM</string>
+    <string name="home_slot_calling">A LIGAR A</string>
+    <string name="home_slot_ringing">ESTÁ A LIGAR-LHE</string>
+    <string name="home_slot_call_1">ESTÁ NUMA</string>
+    <string name="home_slot_call_2">CHAMADA</string>
+    <string name="home_call_elsewhere_spoken">Está a falar noutra aplicação, como o WhatsApp. Para voltar a essa chamada, toque no botão dela.</string>
+    <string name="home_hidden_number">NÚMERO PRIVADO</string>
+    <string name="home_notice_call">CHAMADA PERDIDA</string>
+    <string name="home_notice_sms">MENSAGEM</string>
+    <string name="home_notice_unknown">DESCONHECIDO</string>
+    <string name="home_maintenance_1">A FAMÍLIA ESTÁ COM</string>
+    <string name="home_maintenance_2">O TELEMÓVEL</string>
+    <string name="home_maintenance_3">TOQUE AQUI NO FIM</string>
+    <string name="home_maintenance_done_title">ESTÁ PRONTO</string>
+    <string name="home_maintenance_done">O telemóvel voltou a estar como sempre.</string>
 
-    <!-- URGENCIA -->
-    <string name="home_urgent_nobody_title">NADIE PARA LLAMAR</string>
-    <string name="home_urgent_nobody">Pide a tu familia que ponga un número.</string>
-    <string name="home_urgent_112">LLAMAR AL 112</string>
-    <string name="home_urgent_in_call">Ya estás en una llamada. Si necesitas ayuda, cuelga y toca Urgencia otra vez.</string>
-    <string name="home_urgent_in_other_call">Ya estás en una llamada de otra aplicación, como WhatsApp. Si necesitas ayuda, cuélgala allí y toca Urgencia otra vez.</string>
+    <!-- URGÊNCIA -->
+    <string name="home_urgent_nobody_title">NINGUÉM PARA LIGAR</string>
+    <string name="home_urgent_nobody">Peça à família que ponha um número.</string>
+    <string name="home_urgent_112">LIGAR PARA O 112</string>
+    <string name="home_urgent_in_call">Já está numa chamada. Se precisar de ajuda, desligue e toque em Urgência outra vez.</string>
+    <string name="home_urgent_in_other_call">Já está numa chamada noutra aplicação, como o WhatsApp. Se precisar de ajuda, desligue-a lá e toque em Urgência outra vez.</string>
 
     <!-- Messages and voice -->
-    <string name="home_vishing_block">Ahora no. Estás en una llamada. Nadie del banco te pide entrar aquí por teléfono.</string>
-    <string name="home_app_missing">%1$s no está en este móvil. Avisa a tu familia.</string>
+    <string name="home_vishing_block">Agora não. Está numa chamada. Ninguém do banco lhe pede para entrar aqui por telefone.</string>
+    <string name="home_app_missing">%1$s não está neste telemóvel. Avise a família.</string>
     <string name="home_whatsapp_name">WhatsApp</string>
-    <string name="home_external_hint">Para volver, toca el círculo de abajo.</string>
-    <string name="home_radio_on">La radio sigue puesta. Para apagarla, toca Radio.</string>
-    <string name="home_family_in_call">Ahora no se puede, estás en una llamada.</string>
+    <string name="home_external_hint">Para voltar, toque no círculo de baixo.</string>
+    <string name="home_radio_on">O rádio continua ligado. Para o desligar, toque em Rádio.</string>
+    <string name="home_family_in_call">Agora não pode ser, está numa chamada.</string>
 </resources>

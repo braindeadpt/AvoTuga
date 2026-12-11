@@ -567,7 +567,7 @@ public final class InCallActivity extends Activity {
 
     private void buildEnded(Call call, String number, AbueloStore.ContactItem contact) {
         TelecomHelper.EndKind kind = endKindOf(call);
-        String who = contact != null ? contact.name.toUpperCase(new Locale("es", "ES")) : "";
+        String who = contact != null ? contact.name.toUpperCase(new Locale("pt", "PT")) : "";
         boolean named = !who.isEmpty();
         String title;
         switch (kind) {

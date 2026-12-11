@@ -343,7 +343,7 @@ final class AskScreen {
 
     /** A green «LLAMAR A PACO» key for an offer row (the name falls back to «LLAMAR» if too long). */
     Key callKey(AbueloStore.ContactItem who, Runnable onPress) {
-        String name = NoticeCenter.titleCase(who.name).toUpperCase(new Locale("es", "ES"));
+        String name = NoticeCenter.titleCase(who.name).toUpperCase(new Locale("pt", "PT"));
         Key k = Ui.key(a, Key.Kind.GO, Key.Size.SECONDARY_2LINE, R.drawable.ic_call,
                 a.getString(R.string.ask_call_to, name), null, onPress);
         k.setFallbackLabel(a.getString(R.string.ask_call_verb));

@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Preguntar and the family web tile (WebButtonActivity), G10.
+<!-- Preguntar and the family web tile (WebButtonActivity), G10, pt-PT.
      Every name starts with ask_ or web_. -->
 <resources>
     <!-- Keys -->
-    <string name="ask_talk">TOCA Y HABLA</string>
-    <string name="ask_q_weather">EL TIEMPO</string>
-    <string name="ask_q_news">NOTICIAS</string>
-    <string name="ask_q_day">QUÉ DÍA ES</string>
-    <string name="ask_q_help_1">QUÉ PUEDO</string>
-    <string name="ask_q_help_2">PEDIRTE</string>
-    <string name="ask_q_help_spoken">Qué puedo pedirte</string>
-    <string name="ask_light_off">APAGAR LA LUZ</string>
-    <string name="ask_call_to">LLAMAR A %1$s</string>
-    <string name="ask_call_verb">LLAMAR</string>
-    <string name="ask_call_112">LLAMAR AL 112</string>
+    <string name="ask_talk">TOQUE E FALE</string>
+    <string name="ask_q_weather">O TEMPO</string>
+    <string name="ask_q_news">NOTÍCIAS</string>
+    <string name="ask_q_day">QUE DIA É</string>
+    <string name="ask_q_help_1">O QUE POSSO</string>
+    <string name="ask_q_help_2">PEDIR-LHE</string>
+    <string name="ask_q_help_spoken">O que posso pedir-lhe</string>
+    <string name="ask_light_off">DESLIGAR A LUZ</string>
+    <string name="ask_call_to">LIGAR A %1$s</string>
+    <string name="ask_call_verb">LIGAR</string>
+    <string name="ask_call_112">LIGAR PARA O 112</string>
 
     <!-- The answer card -->
-    <string name="ask_kicker">TE RESPONDO</string>
+    <string name="ask_kicker">EU RESPONDO</string>
     <string name="ask_page">Página %1$d de %2$d</string>
     <string name="ask_degrees">%1$d°</string>
-    <string name="ask_greeting">Hola, %1$s. Toca el botón verde y pregúntame lo que quieras.</string>
-    <string name="ask_greeting_no_name">Hola. Toca el botón verde y pregúntame lo que quieras.</string>
-    <string name="ask_listening">Te escucho… toca el botón verde cuando acabes.</string>
-    <string name="ask_thinking">Pensando…</string>
-    <string name="ask_thinking_spoken">Estoy pensando. Espera un momento.</string>
-    <string name="ask_not_heard">No te he oído bien. Toca el botón verde y dímelo otra vez.</string>
-    <string name="ask_no_mic">Ahora no puedo oírte. Toca uno de los botones de abajo y te lo cuento.</string>
-    <string name="ask_offline">Ahora no hay internet. Prueba dentro de un rato.</string>
-    <string name="ask_confused">Perdona, me he liado. Pídemelo otra vez.</string>
-    <string name="ask_call_tap">Si quieres llamar, toca el botón verde.</string>
-    <string name="ask_in_call">Ahora no. Estás en una llamada.</string>
-    <string name="ask_light_is_off">Linterna apagada.</string>
+    <string name="ask_greeting">Olá, %1$s. Toque no botão verde e pergunte-me o que quiser.</string>
+    <string name="ask_greeting_no_name">Olá. Toque no botão verde e pergunte-me o que quiser.</string>
+    <string name="ask_listening">Estou a ouvi-lo… toque no botão verde quando acabar.</string>
+    <string name="ask_thinking">A pensar…</string>
+    <string name="ask_thinking_spoken">Estou a pensar. Espere um momento.</string>
+    <string name="ask_not_heard">Não o ouvi bem. Toque no botão verde e diga-me outra vez.</string>
+    <string name="ask_no_mic">Agora não consigo ouvi-lo. Toque num dos botões de baixo e eu conto-lhe.</string>
+    <string name="ask_offline">Agora não há internet. Tente daqui a pouco.</string>
+    <string name="ask_confused">Desculpe, baralhei-me. Peça-me outra vez.</string>
+    <string name="ask_call_tap">Se quiser ligar, toque no botão verde.</string>
+    <string name="ask_in_call">Agora não. Está numa chamada.</string>
+    <string name="ask_light_is_off">Lanterna desligada.</string>
 
     <!-- Family web tile -->
     <string name="web_default_title">INTERNET</string>
     <string name="web_offline_1">ESTA PÁGINA</string>
-    <string name="web_offline_2">NO CARGA</string>
-    <string name="web_offline_s1">Mira si hay wifi</string>
-    <string name="web_offline_s2">y prueba otra vez.</string>
-    <string name="web_bad_link_1">ESTE ENLACE</string>
-    <string name="web_bad_link_2">NO SE ABRE</string>
-    <string name="web_bad_link_s1">Avisa a tu familia</string>
-    <string name="web_bad_link_s2">para que lo arregle.</string>
+    <string name="web_offline_2">NÃO ABRE</string>
+    <string name="web_offline_s1">Veja se há wifi</string>
+    <string name="web_offline_s2">e tente outra vez.</string>
+    <string name="web_bad_link_1">ESTA LIGAÇÃO</string>
+    <string name="web_bad_link_2">NÃO ABRE</string>
+    <string name="web_bad_link_s1">Avise a família</string>
+    <string name="web_bad_link_s2">para a arranjar.</string>
 </resources>

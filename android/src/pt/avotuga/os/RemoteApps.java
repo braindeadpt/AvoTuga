@@ -24,7 +24,7 @@ final class RemoteApps {
     static final int MAX_LABEL = 18;
     private static final int MAX_EMOJI_CHARS = 8;
     private static final long WAKE_MS = 10_000L;
-    private static final Locale ES = new Locale("es", "ES");
+    private static final Locale ES = new Locale("pt", "PT");
 
     /** Never hidden (docs/REMOTE_ORDERS.md §3), plus every dialer and the factory home screen. */
     private static final Set<String> PROTECTED = new HashSet<>(Arrays.asList(

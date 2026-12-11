@@ -1,60 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Radio screen (G5), es-ES. Every status is an explicit pair of lines that never wraps:
+<!-- Radio screen (G5), pt-PT. Every status is an explicit pair of lines that never wraps:
      each line fits 258 dp at 22 sp (360 dp screens) and 311 dp at 24 sp (measured with the app font). -->
 <resources>
-    <string name="radio_title">RADIO</string>
+    <string name="radio_title">RÁDIO</string>
 
     <!-- Station names on the cards, and how a sentence names them -->
-    <string name="radio_station_rne">RADIO NACIONAL</string>
-    <string name="radio_station_cope">CADENA COPE</string>
-    <string name="radio_station_ser">CADENA SER</string>
-    <string name="radio_station_clasica">RADIO CLÁSICA</string>
-    <string name="radio_phrase_rne">Radio Nacional</string>
-    <string name="radio_phrase_cope">la Cadena COPE</string>
-    <string name="radio_phrase_ser">la Cadena SER</string>
-    <string name="radio_phrase_clasica">Radio Clásica</string>
+    <string name="radio_station_antena1">ANTENA 1</string>
+    <string name="radio_station_renascenca">RENASCENÇA</string>
+    <string name="radio_station_m80">M80</string>
+    <string name="radio_station_antena2">ANTENA 2</string>
+    <string name="radio_phrase_antena1">a Antena 1</string>
+    <string name="radio_phrase_renascenca">a Renascença</string>
+    <string name="radio_phrase_m80">a M80</string>
+    <string name="radio_phrase_antena2">a Antena 2</string>
 
     <!-- Card chip and keys -->
-    <string name="radio_playing_chip">SONANDO</string>
-    <string name="radio_state_playing">sonando</string>
-    <string name="radio_stop">APAGAR LA RADIO</string>
+    <string name="radio_playing_chip">A TOCAR</string>
+    <string name="radio_state_playing">a tocar</string>
+    <string name="radio_stop">DESLIGAR O RÁDIO</string>
 
     <!-- Status line: line 1 / line 2 -->
-    <string name="radio_idle_1">Toca una emisora</string>
-    <string name="radio_idle_2">para escucharla.</string>
-    <string name="radio_tuning_1">Poniendo</string>
+    <string name="radio_idle_1">Toque numa estação</string>
+    <string name="radio_idle_2">para a ouvir.</string>
+    <string name="radio_tuning_1">A sintonizar</string>
     <string name="radio_tuning_2">%1$s…</string>
-    <string name="radio_playing_1">Suena</string>
+    <string name="radio_playing_1">Está a dar</string>
     <string name="radio_playing_2">%1$s.</string>
-    <string name="radio_cut_1">Se ha cortado.</string>
-    <string name="radio_buffering_2">Espera un poco…</string>
-    <string name="radio_reconnecting_2">Vuelvo a intentarlo…</string>
-    <string name="radio_no_internet_1">No hay internet.</string>
-    <string name="radio_no_internet_2">Espera un poco.</string>
-    <string name="radio_weak_wifi_1">El wifi va flojo.</string>
-    <string name="radio_weak_wifi_2">Ponte cerca del aparato.</string>
-    <!-- Tiny mode (D20, about 220 dp of text): the spec line above is 253 dp at 22 sp -->
-    <string name="radio_weak_wifi_2_tiny">Acércate al aparato.</string>
-    <string name="radio_failed_1">No consigo ponerla.</string>
-    <string name="radio_failed_2">Prueba más tarde.</string>
-    <string name="radio_paused_1">La radio espera</string>
-    <string name="radio_paused_call_2">a que cuelgues.</string>
-    <string name="radio_paused_other_2">un momento.</string>
-    <!-- %1$s is «las» or «la» (la una); line 2 is the clock time in words, «seis y media.» -->
-    <string name="radio_auto_off_1">Se apagará sola a %1$s</string>
+    <string name="radio_cut_1">O som parou.</string>
+    <string name="radio_buffering_2">Espere um pouco…</string>
+    <string name="radio_reconnecting_2">Vou tentar outra vez…</string>
+    <string name="radio_no_internet_1">Não há internet.</string>
+    <string name="radio_no_internet_2">Espere um pouco.</string>
+    <string name="radio_weak_wifi_1">O wifi está fraco.</string>
+    <string name="radio_weak_wifi_2">Chegue-se ao aparelho.</string>
+    <!-- Tiny mode (D20, about 220 dp of text) -->
+    <string name="radio_weak_wifi_2_tiny">Chegue-se ao aparelho.</string>
+    <string name="radio_failed_1">Não consigo sintonizar.</string>
+    <string name="radio_failed_2">Tente mais tarde.</string>
+    <string name="radio_paused_1">O rádio espera</string>
+    <string name="radio_paused_call_2">que desligue a chamada.</string>
+    <string name="radio_paused_other_2">um momento.</string>
+    <!-- %1$s is «à», «às» or «ao»; line 2 is the clock time in words, «seis e meia.» -->
+    <string name="radio_auto_off_1">Desliga-se sozinho %1$s</string>
     <string name="radio_auto_off_2">%1$s.</string>
-    <string name="radio_in_call_1">Ahora no.</string>
-    <string name="radio_in_call_2">Estás en una llamada.</string>
-    <!-- Tiny mode: the line above is 228 dp at 22 sp -->
-    <string name="radio_in_call_2_tiny">Hay una llamada.</string>
+    <string name="radio_in_call_1">Agora não.</string>
+    <string name="radio_in_call_2">Está numa chamada.</string>
+    <string name="radio_in_call_2_tiny">Há uma chamada.</string>
 
     <!-- Voice -->
-    <string name="radio_spoken_tuning">Poniendo %1$s.</string>
-    <string name="radio_spoken_stopped">He apagado la radio.</string>
-    <string name="radio_spoken_already_off">La radio ya está apagada.</string>
-    <!-- %1$s station phrase, %2$s «las seis y media de la tarde» -->
-    <string name="radio_spoken_already_playing">Ya suena %1$s. Se apagará sola a %2$s.</string>
-    <string name="radio_spoken_in_call">Ahora no. Estás en una llamada.</string>
-    <string name="radio_spoken_failed">No consigo poner la radio. Prueba más tarde.</string>
-    <string name="radio_spoken_failed_weak_wifi">No consigo poner la radio. El wifi va flojo: ponte cerca del aparato.</string>
+    <string name="radio_spoken_tuning">A sintonizar %1$s.</string>
+    <string name="radio_spoken_stopped">Desliguei o rádio.</string>
+    <string name="radio_spoken_already_off">O rádio já está desligado.</string>
+    <!-- %1$s station phrase, %2$s «são seis e meia da tarde» -->
+    <string name="radio_spoken_already_playing">Já está a dar %1$s. Desliga-se sozinho %2$s.</string>
+    <string name="radio_spoken_in_call">Agora não. Está numa chamada.</string>
+    <string name="radio_spoken_failed">Não consigo sintonizar o rádio. Tente mais tarde.</string>
+    <string name="radio_spoken_failed_weak_wifi">Não consigo sintonizar o rádio. O wifi está fraco: chegue-se ao aparelho.</string>
 </resources>

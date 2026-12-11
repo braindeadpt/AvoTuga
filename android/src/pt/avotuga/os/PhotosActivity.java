@@ -77,7 +77,7 @@ public final class PhotosActivity extends Activity {
     private static final int SLIDESHOW_FIRST_HOUR = 9;
     private static final int SLIDESHOW_END_HOUR = 22;
     private static final String TAG = "AbueloPhotos";
-    private static final Locale SPANISH = new Locale("es", "ES");
+    private static final Locale SPANISH = new Locale("pt", "PT");
 
     /** One album entry: where it is, whether she took it, and a fallback date. */
     static final class Photo {

@@ -17,7 +17,7 @@ import java.util.TimeZone;
 final class NoticeText {
     private NoticeText() {}
 
-    private static final Locale ES = Locale.forLanguageTag("es-ES");
+    private static final Locale ES = Locale.forLanguageTag("pt-PT");
 
     static final String UNKNOWN = "número desconocido";
 

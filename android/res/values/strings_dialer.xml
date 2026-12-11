@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Llamar (the list) and Marcar (the keypad), es-ES. Every name starts with dialer_. -->
+<!-- Ligar (the list) and Marcar (the keypad), pt-PT. Every name starts with dialer_. -->
 <resources>
     <!-- Titles -->
-    <string name="dialer_title_list">LLAMAR</string>
+    <string name="dialer_title_list">LIGAR</string>
     <string name="dialer_title_keypad">MARCAR</string>
 
     <!-- The list -->
-    <string name="dialer_card_call">LLAMAR</string>
-    <string name="dialer_card_description">Llamar a %1$s</string>
-    <string name="dialer_dial_number">MARCAR UN NÚMERO</string>
-    <string name="dialer_no_numbers">TU FAMILIA TODAVÍA NO HA PUESTO NÚMEROS</string>
-    <string name="dialer_no_numbers_spoken">Tu familia todavía no ha puesto números.</string>
-    <string name="dialer_calling_spoken">Llamando a %1$s.</string>
+    <string name="dialer_card_call">LIGAR</string>
+    <string name="dialer_card_description">Ligar a %1$s</string>
+    <string name="dialer_dial_number">MARCAR UM NÚMERO</string>
+    <string name="dialer_no_numbers">A FAMÍLIA AINDA NÃO PÔS NÚMEROS</string>
+    <string name="dialer_no_numbers_spoken">A família ainda não pôs números.</string>
+    <string name="dialer_calling_spoken">A ligar a %1$s.</string>
 
     <!-- The keypad -->
-    <string name="dialer_delete">BORRAR</string>
-    <string name="dialer_call_now">LLAMAR AHORA</string>
-    <string name="dialer_back_to_list">VOLVER A LA LISTA</string>
-    <string name="dialer_display_empty_description">Todavía no has marcado ningún número</string>
-    <string name="dialer_missing_digits_spoken">Faltan números.</string>
-    <string name="dialer_nothing_to_delete_spoken">No hay números.</string>
-    <string name="dialer_foreign_spoken">Es un número de fuera de España.</string>
-    <string name="dialer_readback_spoken">Llamo al %1$s.</string>
-    <string name="dialer_code_refused_spoken">Ese código no lo marco. Si lo necesitas, pídeselo a tu familia.</string>
-    <string name="dialer_in_call_spoken">Ya estás en una llamada.</string>
-    <string name="dialer_call_failed_spoken">No he podido llamar.</string>
+    <string name="dialer_delete">APAGAR</string>
+    <string name="dialer_call_now">LIGAR AGORA</string>
+    <string name="dialer_back_to_list">VOLTAR À LISTA</string>
+    <string name="dialer_display_empty_description">Ainda não marcou nenhum número</string>
+    <string name="dialer_missing_digits_spoken">Faltam números.</string>
+    <string name="dialer_nothing_to_delete_spoken">Não há números.</string>
+    <string name="dialer_foreign_spoken">É um número do estrangeiro.</string>
+    <string name="dialer_readback_spoken">Ligo para o %1$s.</string>
+    <string name="dialer_code_refused_spoken">Esse código não o marco. Se precisar, peça à família.</string>
+    <string name="dialer_in_call_spoken">Já está numa chamada.</string>
+    <string name="dialer_call_failed_spoken">Não consegui ligar.</string>
 
     <!-- Each key as the voice says it -->
     <string-array name="dialer_digit_names">
-        <item>cero</item>
-        <item>uno</item>
-        <item>dos</item>
-        <item>tres</item>
-        <item>cuatro</item>
+        <item>zero</item>
+        <item>um</item>
+        <item>dois</item>
+        <item>três</item>
+        <item>quatro</item>
         <item>cinco</item>
         <item>seis</item>
-        <item>siete</item>
-        <item>ocho</item>
-        <item>nueve</item>
+        <item>sete</item>
+        <item>oito</item>
+        <item>nove</item>
     </string-array>
     <string name="dialer_star_spoken">asterisco</string>
-    <string name="dialer_hash_spoken">almohadilla</string>
-    <string name="dialer_plus_spoken">más</string>
+    <string name="dialer_hash_spoken">cardinal</string>
+    <string name="dialer_plus_spoken">mais</string>
 </resources>

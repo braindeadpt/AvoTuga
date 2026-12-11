@@ -35,7 +35,7 @@ public final class VoiceSpeaker {
                         return;
                     }
                     if (tts != null) {
-                        Locale es = new Locale("es", "ES");
+                        Locale es = new Locale("pt", "PT");
                         tts.setLanguage(es);
                         selectWarmestSpanishVoice(tts);
                         tts.setSpeechRate(0.91f);

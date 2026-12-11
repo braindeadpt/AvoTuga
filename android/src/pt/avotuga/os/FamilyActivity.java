@@ -51,7 +51,7 @@ import java.util.Locale;
  */
 public class FamilyActivity extends Activity {
     private static final String TAG = "AbueloFamilyAdmin";
-    private static final Locale SPANISH = new Locale("es", "ES");
+    private static final Locale SPANISH = new Locale("pt", "PT");
     private static final String STATE_UNLOCKED = "family_unlocked";
     private static final int DIALER_ROLE_REQUEST = 101;
 

@@ -58,7 +58,7 @@ final class RemoteAppsList {
     /** Button text to suggest for an app: the quick pick's own, else its name cleaned and in capitals. */
     static String suggestedLabel(String pkg, String title) {
         for (int i = 0; i < PICK_PACKAGES.length; i++) if (PICK_PACKAGES[i].equals(pkg)) return PICK_LABELS[i];
-        return FamilyLabels.clean(title).toUpperCase(Locale.forLanguageTag("es-ES"));
+        return FamilyLabels.clean(title).toUpperCase(Locale.forLanguageTag("pt-PT"));
     }
 
     static boolean isProtected(String pkg) {
@@ -268,7 +268,7 @@ final class RemoteAppsList {
 
     /** Field for a home button text: capitals, at most 10 characters, no emoji. */
     static EditText labelField(MainActivity a, String suggestion) {
-        String value = FamilyLabels.clean(suggestion).toUpperCase(Locale.forLanguageTag("es-ES"));
+        String value = FamilyLabels.clean(suggestion).toUpperCase(Locale.forLanguageTag("pt-PT"));
         EditText f = Ui.textField(a, "TEXTO DEL BOTÓN", value, InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
         f.setFilters(new InputFilter[]{new InputFilter.LengthFilter(BUTTON_LABEL_MAX), new InputFilter.AllCaps()});

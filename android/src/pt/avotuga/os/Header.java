@@ -23,7 +23,7 @@ import java.util.Locale;
  * panel (HomeActivity refuses during a call). The battery is never spoken from here.
  */
 final class Header {
-    private static final Locale SPANISH = new Locale("es", "ES");
+    private static final Locale SPANISH = new Locale("pt", "PT");
     private static final int PAD_SIDE_DP = 12;
     private static final int PAD_VERT_DP = 4;
     /** 8 dp, not 12: at 360 (and 400) a 12 dp gap cuts «30 de septiembre» / «POR LA MAÑANA». */

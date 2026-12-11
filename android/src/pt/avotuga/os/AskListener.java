@@ -33,7 +33,7 @@ final class AskListener {
         void onUnavailable();
     }
 
-    private static final String LANG = "es-ES";
+    private static final String LANG = "pt-PT";
     /** Older people pause mid-sentence: allow a longer silence before ending (hint; some engines ignore it). */
     private static final long END_SILENCE_MS = 2_000L;
     private static final int ERROR_LANGUAGE_NOT_SUPPORTED = 12;

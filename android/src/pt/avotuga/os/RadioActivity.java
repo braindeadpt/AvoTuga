@@ -123,16 +123,16 @@ public final class RadioActivity extends Activity {
     }
 
     private static final Station[] STATIONS = {
-            new Station("rne", R.string.radio_station_rne, R.string.radio_phrase_rne,
-                    "https://rtvelivestream.rtve.es/rtvesec/rne/rne_r1_main.m3u8", R.drawable.logo_radio_rne, 0L),
-            new Station("ser", R.string.radio_station_ser, R.string.radio_phrase_ser,
-                    "https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3",
-                    R.drawable.logo_radio_ser, 0L),
-            new Station("cope", R.string.radio_station_cope, R.string.radio_phrase_cope,
-                    "https://net1-cope-rrcast.flumotion.com/cope/net1-low.mp3", R.drawable.logo_radio_cope,
+            new Station("antena1", R.string.radio_station_antena1, R.string.radio_phrase_antena1,
+                    "https://streaming-live.rtp.pt/liveradio/antena180a/playlist.m3u8", R.drawable.logo_radio_antena1, 0L),
+            new Station("renascenca", R.string.radio_station_renascenca, R.string.radio_phrase_renascenca,
+                    "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_RENASCENCA.mp3",
+                    R.drawable.logo_radio_renascenca, 0L),
+            new Station("m80", R.string.radio_station_m80, R.string.radio_phrase_m80,
+                    "https://stream-icy.bauermedia.pt/m80.mp3", R.drawable.logo_radio_m80,
                     NO_HEAD_START_WAIT_MS),
-            new Station("clasica", R.string.radio_station_clasica, R.string.radio_phrase_clasica,
-                    "https://rtvelivestream.rtve.es/rtvesec/rne/rne_r2_main.m3u8", R.drawable.logo_radio_clasica, 0L)
+            new Station("antena2", R.string.radio_station_antena2, R.string.radio_phrase_antena2,
+                    "https://streaming-live.rtp.pt/liveradio/antena280a/playlist.m3u8", R.drawable.logo_radio_antena2, 0L)
     };
 
     /** What the status line says. Trouble states give way to the weak Wi-Fi pair when the signal is weak. */
@@ -556,9 +556,11 @@ public final class RadioActivity extends Activity {
             off.setTimeInMillis(autoOffAtMillis);
             String spokenTime = SpokenTime.time(off);
             String[] clock = clockForScreen(spokenTime);
-            showTransient(StatusLine.State.OK, R.drawable.ic_schedule, getString(R.string.radio_auto_off_1, clock[0]),
+            String prep = clock[1].startsWith("meio-dia") ? "ao" : clock[0].equalsIgnoreCase("é") ? "à" : "às";
+            showTransient(StatusLine.State.OK, R.drawable.ic_schedule, getString(R.string.radio_auto_off_1, prep),
                     getString(R.string.radio_auto_off_2, clock[1]));
-            VoiceSpeaker.speak(this, getString(R.string.radio_spoken_already_playing, phrase, spokenTime));
+            String spokenClock = spokenTime.substring(spokenTime.indexOf(' ') + 1); // drops the verb: «são»/«é»
+            VoiceSpeaker.speak(this, getString(R.string.radio_spoken_already_playing, phrase, prep + " " + spokenClock));
             return;
         }
         if (index == tuningIndex) {
@@ -584,11 +586,12 @@ public final class RadioActivity extends Activity {
      */
     static String[] clockForScreen(String spokenTime) {
         String clock = spokenTime;
-        int cut = clock.indexOf(" de la ");
-        if (cut < 0) cut = clock.indexOf(" del ");
+        int cut = clock.indexOf(" da ");
+        if (cut < 0) cut = clock.indexOf(" do ");
+        if (cut < 0) cut = clock.indexOf(" de ");
         if (cut > 0) clock = clock.substring(0, cut);
         int space = clock.indexOf(' ');
-        if (space <= 0) return new String[]{"las", clock};
+        if (space <= 0) return new String[]{"São", clock};
         return new String[]{clock.substring(0, space), clock.substring(space + 1)};
     }
 

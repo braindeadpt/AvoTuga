@@ -185,7 +185,7 @@ final class Ui {
 
     /** Small uppercase grey header above a card, like an iOS section header. */
     static TextView sectionHeader(Context c, String s) {
-        TextView t = text(c, s.toUpperCase(java.util.Locale.forLanguageTag("es-ES")), 13, TEXT_SECONDARY, false);
+        TextView t = text(c, s.toUpperCase(java.util.Locale.forLanguageTag("pt-PT")), 13, TEXT_SECONDARY, false);
         t.setLetterSpacing(0.03f);
         t.setPadding(dp(c, 16), dp(c, 4), dp(c, 16), dp(c, 6));
         return t;
@@ -513,7 +513,7 @@ final class Ui {
             sb.appendCodePoint(part.codePointAt(0));
             if (sb.length() >= 2) break;
         }
-        return sb.length() == 0 ? "?" : sb.toString().toUpperCase(java.util.Locale.forLanguageTag("es-ES"));
+        return sb.length() == 0 ? "?" : sb.toString().toUpperCase(java.util.Locale.forLanguageTag("pt-PT"));
     }
 
     /** Small stat tile: icon, value, caption on a light tint (status hero). Use weight1() in a row. */

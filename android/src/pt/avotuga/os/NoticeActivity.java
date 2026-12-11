@@ -53,7 +53,7 @@ public final class NoticeActivity extends Activity {
     private static final float NUMBER_SP = 36f;
     private static final float NUMBER_COMPACT_SP = 32f;
     private static final float NUMBER_FLOOR_SP = 24f;
-    private static final Locale SPANISH = new Locale("es", "ES");
+    private static final Locale SPANISH = new Locale("pt", "PT");
     /** The notice's own reading waits this long at most for another sentence («Aviso quitado.») to end. */
     private static final long QUIET_WAIT_MAX_MS = 3_000L;
     private static final long QUIET_POLL_MS = 250L;

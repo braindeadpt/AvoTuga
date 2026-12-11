@@ -817,7 +817,7 @@ public class HomeActivity extends Activity {
         if ("whatsapp".equals(tile.key)) return getString(R.string.home_whatsapp_name);
         String l = tile.label(this).trim();
         if (l.isEmpty()) return l;
-        java.util.Locale es = new java.util.Locale("es", "ES");
+        java.util.Locale es = new java.util.Locale("pt", "PT");
         return l.substring(0, 1).toUpperCase(es) + l.substring(1).toLowerCase(es);
     }
 

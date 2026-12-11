@@ -39,7 +39,7 @@ import java.util.function.Consumer;
 final class PhoneScreen {
     private PhoneScreen() {}
 
-    private static final Locale ES = Locale.forLanguageTag("es-ES");
+    private static final Locale ES = Locale.forLanguageTag("pt-PT");
 
     // Preview geometry (dp), iPhone PhonePreview: 236 wide, 1.9 aspect, 6 dp black bezel.
     private static final int PHONE_W = 236;

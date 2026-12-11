@@ -111,7 +111,7 @@ final class AskLocation {
     @SuppressWarnings("deprecation")
     private static Address address(Context c, Spot s) {
         if (!Geocoder.isPresent()) return null;
-        Geocoder g = new Geocoder(c, new Locale("es", "ES"));
+        Geocoder g = new Geocoder(c, new Locale("pt", "PT"));
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 AtomicReference<Address> out = new AtomicReference<>();

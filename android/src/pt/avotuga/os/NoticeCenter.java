@@ -151,7 +151,7 @@ public final class NoticeCenter {
         }
 
         public String timeHm() {
-            return new SimpleDateFormat("HH:mm", new Locale("es", "ES")).format(new Date(timestampMs));
+            return new SimpleDateFormat("HH:mm", new Locale("pt", "PT")).format(new Date(timestampMs));
         }
 
         NoticeItem withSeen(long seenAt) {
@@ -666,7 +666,7 @@ public final class NoticeCenter {
     /** «PACO» or «paco» → «Paco» (people's names are shown in Title case). */
     static String titleCase(String s) {
         if (s == null) return "";
-        Locale es = new Locale("es", "ES");
+        Locale es = new Locale("pt", "PT");
         StringBuilder out = new StringBuilder(s.length());
         boolean start = true;
         for (int i = 0; i < s.length(); i++) {

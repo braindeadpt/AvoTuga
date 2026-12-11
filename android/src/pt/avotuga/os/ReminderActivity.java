@@ -51,7 +51,7 @@ public final class ReminderActivity extends Activity {
     static final String DEMO_ID = "demo";
     static final String DEMO_FASTING_ID = "demo_fasting";
 
-    private static final Locale SPANISH = new Locale("es", "ES");
+    private static final Locale SPANISH = new Locale("pt", "PT");
     /** A second showing of the same reminder within this time makes no sound (post-call hook + resume). */
     private static final long ANNOUNCE_GAP_MS = 30_000L;
     /** The chime plays this long before the voice starts. */
@@ -605,11 +605,17 @@ public final class ReminderActivity extends Activity {
     }
 
     /** «las nueve y cuarto», without the part of the day (the title-bar takeover wording is shorter). */
+    /** «são nove menos um quarto da manhã» → «às nove menos um quarto»: drops the verb and the
+        part of the day, and picks the contraction — «à uma», «às cinco», «ao meio-dia». */
     static String clockWords(Calendar when) {
         String t = SpokenTime.time(when);
-        int cut = t.indexOf(" de la ");
-        if (cut < 0) cut = t.indexOf(" del ");
-        return cut > 0 ? t.substring(0, cut) : t;
+        String verb = t.startsWith("é") || t.startsWith("É") ? "é" : "são";
+        int cut = t.indexOf(" da ");
+        if (cut < 0) cut = t.indexOf(" do ");
+        if (cut > 0) t = t.substring(0, cut);
+        String rest = t.substring(t.indexOf(' ') + 1);
+        String prep = rest.startsWith("meio-dia") ? "ao" : "é".equals(verb) ? "à" : "às";
+        return prep + " " + rest;
     }
 
     /** A photo of the box, decoded no larger than the screen needs. */

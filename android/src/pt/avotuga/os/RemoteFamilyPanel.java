@@ -120,7 +120,7 @@ final class RemoteFamilyPanel {
             col.addView(FamilyPanelViews.paragraph(a, "Todavía ninguna."));
             return;
         }
-        SimpleDateFormat hm = new SimpleDateFormat("dd/MM HH:mm", new Locale("es", "ES"));
+        SimpleDateFormat hm = new SimpleDateFormat("dd/MM HH:mm", new Locale("pt", "PT"));
         for (RemoteStore.RecentOrder o : orders) {
             String line = statusWord(o.status) + " · " + hm.format(new Date(o.atMs)) + " · " + kindName(o.kind)
                     + (o.target.isEmpty() ? "" : " " + o.target) + "\n" + o.result;

@@ -265,7 +265,7 @@ final class HomeV2 {
             if (key == null) continue;
             String label = FamilyStore.str(o, "button_label", "");
             if (label.trim().isEmpty()) label = FamilyStore.str(o, "label", "");
-            out.add(new HomeButton(key, FamilyLabels.forDisplay(label).toUpperCase(java.util.Locale.forLanguageTag("es-ES"))));
+            out.add(new HomeButton(key, FamilyLabels.forDisplay(label).toUpperCase(java.util.Locale.forLanguageTag("pt-PT"))));
         }
         return out;
     }

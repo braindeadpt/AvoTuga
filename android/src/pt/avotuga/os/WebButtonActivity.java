@@ -93,7 +93,7 @@ public class WebButtonActivity extends Activity {
         t = t == null ? "" : t.replaceAll("[^\\p{L}\\p{N} .'-]", " ").replaceAll("\\s+", " ").trim();
         String fallback = getString(R.string.web_default_title);
         if (t.isEmpty()) return fallback;
-        t = t.toUpperCase(new Locale("es", "ES"));
+        t = t.toUpperCase(new Locale("pt", "PT"));
         android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         paint.setTypeface(Ui.font(this, Ui.Type.TITLE.weight));
         paint.setTextSize(Ui.textPx(this, Ui.Type.TITLE.floorSp, false));
@@ -213,9 +213,9 @@ public class WebButtonActivity extends Activity {
 
     /** «ESTA PÁGINA NO CARGA» → «Esta página no carga.» */
     private static String sentence(String upper) {
-        String lower = upper.trim().toLowerCase(new Locale("es", "ES"));
+        String lower = upper.trim().toLowerCase(new Locale("pt", "PT"));
         if (lower.isEmpty()) return lower;
-        return lower.substring(0, 1).toUpperCase(new Locale("es", "ES")) + lower.substring(1) + ".";
+        return lower.substring(0, 1).toUpperCase(new Locale("pt", "PT")) + lower.substring(1) + ".";
     }
 
     private void back() {

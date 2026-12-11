@@ -477,7 +477,7 @@ public final class Sheet {
     private static String sentenceCase(String upper) {
         String t = upper.trim();
         if (t.isEmpty()) return t;
-        java.util.Locale es = new java.util.Locale("es", "ES");
+        java.util.Locale es = new java.util.Locale("pt", "PT");
         String lower = t.toLowerCase(es);
         for (int i = 0; i < lower.length(); i++) {
             if (Character.isLetter(lower.charAt(i))) {

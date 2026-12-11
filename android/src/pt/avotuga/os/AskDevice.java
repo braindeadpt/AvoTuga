@@ -61,7 +61,7 @@ final class AskDevice {
             slowTts = new TextToSpeech(c.getApplicationContext(), status -> {
                 synchronized (AskDevice.class) {
                     if (status != TextToSpeech.SUCCESS || slowTts == null) return;
-                    slowTts.setLanguage(new Locale("es", "ES"));
+                    slowTts.setLanguage(new Locale("pt", "PT"));
                     slowTts.setSpeechRate(SLOW_RATE);
                     slowReady = true;
                     if (slowPending != null) say(slowPending);
