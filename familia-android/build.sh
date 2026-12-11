@@ -12,6 +12,9 @@ fi
 
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$BREW/share/android-commandlinetools}}"
 BT="$SDK/build-tools/35.0.0"
+# Windows (Git Bash/MSYS): d8 and apksigner are .bat, not bare binaries.
+EXT=""
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXT=".bat";; esac
 JAR="$SDK/platforms/android-36/android.jar"
 KS="keystore/familia.jks"
 PASS_FILE="keystore/familia.pass"
@@ -86,10 +89,10 @@ fi
   --min-sdk-version 26 --target-sdk-version 36 -o build/unsigned.apk "${RES_ZIPS[@]}"
 javac -encoding UTF-8 -Xlint:all -Xlint:-options -Xlint:-deprecation --release 11 -classpath "$JAR" \
   -d build/classes $(find src build/gen -name '*.java')
-"$BT/d8" --release --min-api 26 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
+"$BT/d8$EXT" --release --min-api 26 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
 cp build/unsigned.apk build/with-dex.apk
-(cd build/dex && zip -q -j ../with-dex.apk classes.dex)
+python3 -c "import zipfile; zipfile.ZipFile('build/with-dex.apk','a').write('build/dex/classes.dex','classes.dex')"
 "$BT/zipalign" -p -f 4 build/with-dex.apk build/aligned.apk
-"$BT/apksigner" sign --ks "$KS" --ks-key-alias familia --ks-pass env:FAMILIA_KS_PASS \
+"$BT/apksigner$EXT" sign --ks "$KS" --ks-key-alias familia --ks-pass env:FAMILIA_KS_PASS \
   --key-pass env:FAMILIA_KS_PASS --out "$OUT" build/aligned.apk
-"$BT/apksigner" verify "$OUT" && echo "BUILT $(pwd)/$OUT ($(du -h "$OUT" | cut -f1))"
+"$BT/apksigner$EXT" verify "$OUT" && echo "BUILT $(pwd)/$OUT ($(du -h "$OUT" | cut -f1))"

@@ -12,6 +12,9 @@ fi
 
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$BREW/share/android-commandlinetools}}"
 BT="$SDK/build-tools/35.0.0"
+# Windows (Git Bash/MSYS): d8 and apksigner are .bat, not bare binaries.
+EXT=""
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) EXT=".bat";; esac
 JAR="$SDK/platforms/android-36/android.jar"
 ENV_FILE="../.env"
 KS="keystore/avotuga.jks"
@@ -97,13 +100,14 @@ fi
   --min-sdk-version 28 --target-sdk-version 36 -o build/unsigned.apk build/res.zip build/res-gen.zip $DEV_RES
 javac -encoding UTF-8 -Xlint:all -Xlint:-options -Xlint:-deprecation --release 11 -classpath "$JAR" \
   -d build/classes $(find src build/gen -name '*.java')
-"$BT/d8" --release --min-api 28 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
+(cd build/classes && jar cf ../classes.jar .)
+"$BT/d8$EXT" --release --min-api 28 --lib "$JAR" --output build/dex build/classes.jar
 cp build/unsigned.apk build/with-dex.apk
-(cd build/dex && zip -q -j ../with-dex.apk classes.dex)
+python3 -c "import zipfile; zipfile.ZipFile('build/with-dex.apk','a').write('build/dex/classes.dex','classes.dex')"
 "$BT/zipalign" -p -f 4 build/with-dex.apk build/aligned.apk
-"$BT/apksigner" sign --ks "$KS" --ks-key-alias avotuga --ks-pass env:AVOTUGA_KS_PASS \
+"$BT/apksigner$EXT" sign --ks "$KS" --ks-key-alias avotuga --ks-pass env:AVOTUGA_KS_PASS \
   --key-pass env:AVOTUGA_KS_PASS --out avotuga.apk build/aligned.apk
-"$BT/apksigner" verify avotuga.apk && echo "BUILT $(pwd)/avotuga.apk ($(du -h avotuga.apk | cut -f1))"
+"$BT/apksigner$EXT" verify avotuga.apk && echo "BUILT $(pwd)/avotuga.apk ($(du -h avotuga.apk | cut -f1))"
 if [ "${DEV_LOCAL:-0}" = "1" ]; then
   # Never mistaken for a release build: the dev APK gets its own name.
   mv -f avotuga.apk avotuga-dev.apk && rm -f avotuga.apk.idsig
