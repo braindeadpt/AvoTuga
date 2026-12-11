@@ -22,12 +22,12 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: AvôTuga Familia
-        CFBundleDevelopmentRegion: es
+        CFBundleDisplayName: AvôTuga Família
+        CFBundleDevelopmentRegion: pt
         UILaunchScreen: {}
-        NSMicrophoneUsageDescription: "Graba tu voz para que el aviso de la medicina suene como tú."
-        NSPhotoLibraryUsageDescription: "Elige fotos para las caras de los contactos, el marco familiar y las cajas de medicinas."
-        NSCameraUsageDescription: "Haz una foto a la caja de la medicina para que la reconozcan al instante."
+        NSMicrophoneUsageDescription: "Grava a tua voz para o aviso do remédio soar como tu."
+        NSPhotoLibraryUsageDescription: "Escolhe fotos para as caras dos contactos, a moldura familiar e as caixas de remédios."
+        NSCameraUsageDescription: "Tira uma foto à caixa do remédio para a reconhecerem de imediato."
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         # App Store export compliance: only standard HTTPS, so no non-exempt encryption.

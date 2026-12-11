@@ -1,0 +1,52 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python deps (Pillow for make_assets.py)
+        run: pip3 install --user pillow
+
+      - name: Android SDK bits present?
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_HOME/build-tools" || true
+          ls "$ANDROID_HOME/platforms" || true
+
+      - name: Build elder app (avotuga.apk)
+        run: cd android && bash build.sh
+
+      - name: Build family app (familia.apk)
+        run: cd familia-android && bash build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apks
+          path: |
+            android/avotuga.apk
+            familia-android/familia.apk
+          if-no-files-found: warn
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen
+
+      - name: Build (unsigned, compile check)
+        run: |
+          cd ios
+          xcodebuild -project AvoTugaFamilia.xcodeproj -scheme AvoTugaFamilia \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -30

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>es</string>
+	<string>pt</string>
 	<key>CFBundleDisplayName</key>
 	<string>AvôTuga Familia</string>
 	<key>CFBundleExecutable</key>
@@ -28,11 +28,11 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Haz una foto a la caja de la medicina para que la reconozcan al instante.</string>
+	<string>Tira uma foto à caixa do remédio para a reconhecerem de imediato.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Graba tu voz para que el aviso de la medicina suene como tú.</string>
+	<string>Grava a tua voz para o aviso do remédio soar como tu.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Elige fotos para las caras de los contactos, el marco familiar y las cajas de medicinas.</string>
+	<string>Escolhe fotos para as caras dos contactos, a moldura familiar e as caixas de remédios.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>
