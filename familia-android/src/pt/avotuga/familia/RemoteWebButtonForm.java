@@ -28,7 +28,7 @@ final class RemoteWebButtonForm {
             String l = FamilyLabels.clean(label.getText().toString());
             String u = httpsUrl(url.getText().toString());
             if (l.isEmpty()) {
-                Ui.alert(a, "Falta el texto", "Escribe lo que pondrá el botón, por ejemplo RADIO.");
+                Ui.alert(a, "Falta o texto", "Escreve o texto do botão, por exemplo RÁDIO.");
                 return;
             }
             if (u == null) {

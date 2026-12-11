@@ -66,7 +66,7 @@ final class RemoteSection {
                 paired ? "Ligado" : "Por ligar", paired ? Ui.CALL_GREEN : Ui.ORANGE));
         info.addView(pills, Ui.matchWrap());
         String line;
-        if (!a.store().isCloudConfigured()) line = "Conecta la nube para manejar sus apps.";
+        if (!a.store().isCloudConfigured()) line = "Liga a nuvem para gerires as apps dele.";
         else if (sum == null) line = "Comprobando…";
         else if (sum.error != null) line = sum.error;
         else {

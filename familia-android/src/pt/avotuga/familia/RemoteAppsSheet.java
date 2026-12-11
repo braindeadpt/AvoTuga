@@ -384,7 +384,7 @@ final class RemoteAppsSheet {
     }
 
     /**
-     * Same as send; button (may be null) shows «Enviando…» and stays disabled until the cloud
+     * Same as send; button (may be null) shows «A enviar…» and stays disabled until the cloud
      * answered.
      */
     void sendFrom(TextView button, String kind, String target, String label, String args, String okText,
@@ -408,7 +408,7 @@ final class RemoteAppsSheet {
         CharSequence idleText = button == null ? null : button.getText();
         if (button != null) {
             Ui.setEnabled(button, false);
-            button.setText("Enviando…");
+            button.setText("A enviar…");
         }
         RemoteCloud.sendOrder(creds, elderId, code, kind, target, label, args, (id, error) -> {
             sending = false;

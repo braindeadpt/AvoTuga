@@ -61,7 +61,7 @@ final class StatusScreen {
         LinearLayout page = Ui.page(a);
         if (e == null || store.elders().isEmpty()) {
             LinearLayout card = Ui.card(a);
-            card.addView(Ui.emptyState(a, R.drawable.ic_person, "Sin abuelos",
+            card.addView(Ui.emptyState(a, R.drawable.ic_person, "Sem avós",
                     "Quando a nuvem tiver alguém registado, aparece aqui.", null, null));
             page.addView(card);
             return Ui.scroll(a, page);
@@ -177,7 +177,7 @@ final class StatusScreen {
             LinearLayout.LayoutParams lp = Ui.matchWrap();
             lp.topMargin = Ui.dp(a, 14);
             card.addView(tiles, lp);
-            tiles.setContentDescription("Bateria " + pct + " por ciento" + (e.isCharging ? ", cargando" : "")
+            tiles.setContentDescription("Bateria " + pct + " por cento" + (e.isCharging ? ", a carregar" : "")
                     + ". " + (awake ? "Hoje já se levantou" : "Hoje ainda não disse que se levantou")
                     + ". " + (e.inQuietMode ? "O telemóvel está em vibração" : "O telemóvel toca"));
         }
@@ -444,7 +444,7 @@ final class StatusScreen {
     }
 
     // ==========================================================================================
-    // "Nuevo lugar" sheet (no map SDK: coordinates or a Google Maps link, with a tile preview)
+    // "Novo lugar" sheet (no map SDK: coordinates or a Google Maps link, with a tile preview)
 
     private static final class PlaceDraft {
         String kind = "church";
@@ -462,7 +462,7 @@ final class StatusScreen {
         final double hereLat = e.latitude, hereLon = e.longitude;
         final PlaceDraft d = new PlaceDraft();
 
-        Ui.Sheet sheet = new Ui.Sheet(a, "Nuevo lugar", "Guardar");
+        Ui.Sheet sheet = new Ui.Sheet(a, "Novo lugar", "Guardar");
         LinearLayout body = sheet.body();
 
         // Name + kind
@@ -525,7 +525,7 @@ final class StatusScreen {
         Runnable[] refresh = new Runnable[1];
         refresh[0] = () -> {
             kinds.removeAllViews();
-            String[][] options = {{"church", "Iglesia"}, {"clinic", "Médico"}};
+            String[][] options = {{"church", "Igreja"}, {"clinic", "Médico"}};
             for (String[] o : options) {
                 TextView chip = Ui.chip(a, o[1], o[0].equals(d.kind), v -> {
                     d.kind = o[0];

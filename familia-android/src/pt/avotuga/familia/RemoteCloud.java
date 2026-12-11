@@ -280,11 +280,11 @@ final class RemoteCloud {
     /** Friendly Spanish reason for a failed PostgREST call. */
     static String reason(CloudClient.Response r) {
         if (r.error != null) return capitalize(r.error);
-        if (r.status == 401 || r.status == 403) return "Sin permiso en la nube (HTTP " + r.status + ").";
+        if (r.status == 401 || r.status == 403) return "Sem permissão na nuvem (HTTP " + r.status + ").";
         if (r.status == 404 || r.body.contains("PGRST205")) {
-            return "Falta la tabla en la nube: ejecuta las migraciones de backend/supabase/migrations.";
+            return "Falta a tabela na nuvem: aplica as migrações de backend/supabase/migrations.";
         }
-        return "La nube no lo aceptó (HTTP " + r.status + ").";
+        return "A nuvem não o aceitou (HTTP " + r.status + ").";
     }
 
     static String capitalize(String s) {

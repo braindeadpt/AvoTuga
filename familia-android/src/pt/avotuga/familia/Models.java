@@ -192,7 +192,7 @@ final class Models {
                 case "salud": return "Diz que não se sente bem";
                 case "perdido": return "Diz que está perdido";
                 case "estafa": return "Possível tentativa de burla";
-                default: return "Aviso del asistente";
+                default: return "Aviso do assistente";
             }
         }
     }
@@ -371,7 +371,7 @@ final class Models {
         }
 
         String kindLabel() {
-            return isClinic() ? "Médico" : "Iglesia";
+            return isClinic() ? "Médico" : "Igreja";
         }
 
         /** R.drawable icon for the kind. */
@@ -484,14 +484,14 @@ final class Models {
             case HomeOrder.CAMERA: return new HomeTile(key, "CÁMARA", R.drawable.art_tile_camera, R.drawable.ic_smartphone, Ui.CAMERA_SLATE);
             case HomeOrder.LUPA: return new HomeTile(key, "LUPA", R.drawable.art_tile_lupa, R.drawable.ic_search, Ui.CAMERA_SLATE);
             case HomeOrder.RADIO: return new HomeTile(key, "RADIO", R.drawable.art_tile_radio, R.drawable.ic_speaker, Ui.RADIO_WARM);
-            case HomeOrder.BANK: return new HomeTile(key, "MI BANCO", R.drawable.art_tile_bank, R.drawable.ic_church, Ui.BANK_NAVY);
+            case HomeOrder.BANK: return new HomeTile(key, "O MEU BANCO", R.drawable.art_tile_bank, R.drawable.ic_church, Ui.BANK_NAVY);
             // The phone shows WhatsApp's own installed icon; here a bubble in WhatsApp green.
             case HomeOrder.WHATSAPP: return new HomeTile(key, "WHATSAPP", 0, R.drawable.ic_message, Ui.WHATSAPP_GREEN);
-            case HomeOrder.SOS: return new HomeTile(key, "URGENCIA", R.drawable.art_tile_sos, R.drawable.ic_call, Ui.DANGER);
+            case HomeOrder.SOS: return new HomeTile(key, "EMERGÊNCIA", R.drawable.art_tile_sos, R.drawable.ic_call, Ui.DANGER);
             case HomeOrder.MORE: return new HomeTile(key, "MAIS COISAS", 0, R.drawable.ic_add, Ui.PHOTOS_BLUE);
             default:
                 String label = HomeV2.buttonLabel(elderId, key);
-                return new HomeTile(key, label.isEmpty() ? "BOTÓN" : label, 0, R.drawable.ic_smartphone, Ui.PHOTOS_BLUE);
+                return new HomeTile(key, label.isEmpty() ? "BOTÃO" : label, 0, R.drawable.ic_smartphone, Ui.PHOTOS_BLUE);
         }
     }
 
@@ -503,10 +503,10 @@ final class Models {
 
         static List<Elder> elders() {
             List<Elder> list = new ArrayList<>();
-            list.add(elder("carmen", "Carmen", 78, "", 88, false, false, "Em casa", 40.4153, -3.7074));
-            list.add(elder("paco", "Paco", 81, "", 94, true, false, "Em casa", 40.4166, -3.7029));
-            list.add(elder("manolo", "Manolo", 83, "Telemóvel de exemplo", 100, true, false, "Em casa", 40.4161, -3.7046));
-            list.add(elder("pilar", "Pilar", 80, "", 79, false, true, "Na igreja (modo missa)", 40.4180, -3.7061));
+            list.add(elder("carmen", "Maria", 78, "", 88, false, false, "Em casa", 38.7169, -9.1399));
+            list.add(elder("paco", "Francisco", 81, "", 94, true, false, "Em casa", 38.7178, -9.1352));
+            list.add(elder("manolo", "Manuel", 83, "Telemóvel de exemplo", 100, true, false, "Em casa", 38.7173, -9.1370));
+            list.add(elder("pilar", "Rosa", 80, "", 79, false, true, "Na igreja (silêncio)", 38.7194, -9.1385));
             return list;
         }
 
@@ -539,9 +539,9 @@ final class Models {
 
         static List<Contact> contacts() {
             List<Contact> list = new ArrayList<>();
-            list.add(contact("manolo", "Hijos", "Hijos", "+34 600 000 001", true, 0));
-            list.add(contact("manolo", "Nietos", "Nietos", "+34 600 000 002", false, 1));
-            list.add(contact("manolo", "Casa", "Telefone fixo de casa", "+34 600 000 003", false, 2));
+            list.add(contact("manolo", "Filhos", "Filhos", "+351 960 000 001", true, 0));
+            list.add(contact("manolo", "Netos", "Netos", "+351 960 000 002", false, 1));
+            list.add(contact("manolo", "Casa", "Telefone fixo de casa", "+351 960 000 003", false, 2));
             return list;
         }
 
@@ -561,7 +561,7 @@ final class Models {
 
         static List<Reminder> reminders() {
             List<Reminder> list = new ArrayList<>();
-            list.add(reminder("manolo", "08:00", "Pastilla del colesterol", false));
+            list.add(reminder("manolo", "08:00", "Comprimido do colesterol", false));
             list.add(reminder("manolo", "20:00", "Comprimido da tensão", false));
             list.add(reminder("carmen", "09:30", "Consulta no centro de saúde", true));
             return list;
@@ -579,8 +579,8 @@ final class Models {
 
         static List<Geofence> geofences() {
             List<Geofence> list = new ArrayList<>();
-            list.add(geofence("manolo", "Parroquia del barrio", "church", 40.4180, -3.7061, 90));
-            list.add(geofence("manolo", "Centro de saúde", "clinic", 40.4137, -3.7008, 110));
+            list.add(geofence("manolo", "Igreja da freguesia", "church", 38.7194, -9.1385, 90));
+            list.add(geofence("manolo", "Centro de saúde", "clinic", 38.7155, -9.1325, 110));
             return list;
         }
 

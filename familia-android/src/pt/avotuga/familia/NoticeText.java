@@ -7,10 +7,10 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 /**
- * The one line of an expired notice in «Avisos que ya no ve»: who, what and when, never the text
- * of a message (the cloud does not keep it). «Mensaje de Pilar · ontem 10:32»,
- * «Chamada perdida de Manolo (2 veces) · hoy 9:05», «Mensaje de número desconocido · lunes 8 dic, 18:40».
- * Anyone not in her contacts is only «número desconocido», even if an older cloud row still
+ * The one line of an expired notice in «Avisos que já não aparecem»: who, what and when, never the text
+ * of a message (the cloud does not keep it). «Mensagem de Pilar · ontem 10:32»,
+ * «Chamada perdida de Manolo (2 vezes) · hoy 9:05», «Mensagem de número desconhecido · lunes 8 dic, 18:40».
+ * Anyone not in her contacts is only «número desconhecido», even if an older cloud row still
  * carries a number or a sender name (privacy text, 2026-12-09).
  * Plain Java, so tools/HomeV2SelfTest runs it on a JVM.
  */
@@ -19,9 +19,9 @@ final class NoticeText {
 
     private static final Locale ES = Locale.forLanguageTag("pt-PT");
 
-    static final String UNKNOWN = "número desconocido";
+    static final String UNKNOWN = "número desconhecido";
 
-    /** Who sent it: a contact's name as her phone shows it (its number if it has none); else «número desconocido». */
+    /** Who sent it: a contact's name as her phone shows it (its number if it has none); else «número desconhecido». */
     static String who(boolean known, String sender, String phone) {
         if (!known) return UNKNOWN;
         String s = sender == null ? "" : sender.trim();
@@ -43,8 +43,8 @@ final class NoticeText {
 
     static String title(boolean isCall, boolean known, String sender, String phone, int count) {
         String who = who(known, sender, phone);
-        return isCall ? "Chamada perdida de " + who + (count > 1 ? " (" + count + " veces)" : "")
-                : "Mensaje de " + who;
+        return isCall ? "Chamada perdida de " + who + (count > 1 ? " (" + count + " vezes)" : "")
+                : "Mensagem de " + who;
     }
 
     /** «hoy 9:05», «ontem 10:32», «lunes 8 dic, 18:40»; "" when the time is unknown. */
@@ -54,7 +54,7 @@ final class NoticeText {
         hm.setTimeZone(tz);
         String time = hm.format(new Date(atMs));
         long days = dayIndex(nowMs, tz) - dayIndex(atMs, tz);
-        if (days == 0) return "hoy " + time;
+        if (days == 0) return "hoje " + time;
         if (days == 1) return "ontem " + time;
         SimpleDateFormat day = new SimpleDateFormat("EEEE d MMM", ES);
         day.setTimeZone(tz);

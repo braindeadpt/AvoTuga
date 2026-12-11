@@ -52,7 +52,7 @@ final class ContactsScreen {
         LinearLayout page = Ui.page(a);
         if (e == null || store.elders().isEmpty()) {
             LinearLayout card = Ui.card(a);
-            card.addView(Ui.emptyState(a, R.drawable.ic_person, "Sin abuelos",
+            card.addView(Ui.emptyState(a, R.drawable.ic_person, "Sem avós",
                     "Quando a nuvem tiver algum avô, podes mudar-lhe aqui os contactos.", null, null));
             page.addView(card);
             return Ui.scroll(a, page);
@@ -94,7 +94,7 @@ final class ContactsScreen {
 
         LinearLayout listCard = Ui.card(a, 0);
         if (list.isEmpty()) {
-            listCard.addView(Ui.emptyState(a, R.drawable.ic_person, "Sin contactos",
+            listCard.addView(Ui.emptyState(a, R.drawable.ic_person, "Sem contactos",
                     "Adiciona as pessoas a quem liga mais.", "Adicionar contacto",
                     v -> openEditor(a, newContact(e), true)));
         } else {
@@ -211,7 +211,7 @@ final class ContactsScreen {
         r.addView(avatar, alp);
 
         LinearLayout col = Ui.vertical(a);
-        TextView name = Ui.text(a, c.name.isEmpty() ? "Sin nombre" : FamilyLabels.forDisplay(c.name), 16, Ui.TEXT, true);
+        TextView name = Ui.text(a, c.name.isEmpty() ? "Sem nome" : FamilyLabels.forDisplay(c.name), 16, Ui.TEXT, true);
         col.addView(name);
         String sub = joinNonEmpty(c.relation, c.phone);
         if (!sub.isEmpty()) {
@@ -326,7 +326,7 @@ final class ContactsScreen {
     private static void openEditor(MainActivity a, Models.Contact contact, boolean isNew) {
         if (openEditor != null && openEditor.dialog.isShowing()) return;
         FamilyStore store = a.store();
-        Ui.Sheet sheet = new Ui.Sheet(a, isNew ? "Nuevo contacto" : "Editar contacto", "Guardar");
+        Ui.Sheet sheet = new Ui.Sheet(a, isNew ? "Novo contacto" : "Editar contacto", "Guardar");
         openEditor = sheet;
         final FamilyStore.Listener[] storeListener = {null};
         sheet.dialog.setOnDismissListener(d -> {
@@ -365,7 +365,7 @@ final class ContactsScreen {
         nameRule.setPadding(Ui.dp(a, 16), 0, Ui.dp(a, 16), Ui.dp(a, 10));
         fields.addView(nameRule);
         fields.addView(Ui.divider(a, 16));
-        EditText phoneField = Ui.textField(a, "Teléfono", contact.phone, InputType.TYPE_CLASS_PHONE);
+        EditText phoneField = Ui.textField(a, "Telefone", contact.phone, InputType.TYPE_CLASS_PHONE);
         fields.addView(phoneField);
         fields.addView(Ui.divider(a, 16));
         EditText relationField = Ui.textField(a, "Parentesco", contact.relation, 0);

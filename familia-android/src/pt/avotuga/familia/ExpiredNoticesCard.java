@@ -11,10 +11,10 @@ import java.util.List;
 import java.util.TimeZone;
 
 /**
- * Estado card «Avisos que ya no ve» (spec D27): missed calls and messages that left her screens
+ * Estado card «Avisos que já não aparecem» (spec D27): missed calls and messages that left her screens
  * in the last 7 days. Her phone hides a notice after 12-48 h, or 2 h after she opened it; a
  * message from a clinic she does not have in her contacts would otherwise be lost for good.
- * Each row says who and when («Mensaje de Pilar · ontem 10:32»), never the text: the cloud does not
+ * Each row says who and when («Mensagem de Pilar · ontem 10:32»), never the text: the cloud does not
  * keep it. Tap a contact's row to call them from this phone; hold a row to remove it from this list.
  */
 final class ExpiredNoticesCard {
@@ -49,7 +49,7 @@ final class ExpiredNoticesCard {
         List<HomeV2.ExpiredNotice> list = HomeV2.notices(elderId);
         String error = HomeV2.noticesError(elderId);
         card.setVisibility(list == null && error == null ? View.GONE : View.VISIBLE);
-        card.addView(Ui.cardHeader(a, "Avisos que ya no ve",
+        card.addView(Ui.cardHeader(a, "Avisos que já não aparecem",
                 "Chamadas perdidas e mensagens que já saíram do ecrã (últimos 7 dias).",
                 R.drawable.ic_bell, Ui.ORANGE));
         if (error != null) {
@@ -58,7 +58,7 @@ final class ExpiredNoticesCard {
         }
         if (list == null) return;
         if (list.isEmpty()) {
-            line(a, card, "Ninguno en los últimos 7 días.");
+            line(a, card, "Nenhum nos últimos 7 dias.");
             return;
         }
         for (HomeV2.ExpiredNotice n : list) {
@@ -79,7 +79,7 @@ final class ExpiredNoticesCard {
 
         LinearLayout col = Ui.vertical(a);
         col.addView(Ui.text(a, title, 15, Ui.TEXT, true));
-        String meta = (n.known ? "De sus contactos" : "Número que no conoce") + (n.seenAt > 0 ? " · Lo vio" : " · No lo abrió");
+        String meta = (n.known ? "De sus contactos" : "Número desconhecido") + (n.seenAt > 0 ? " · Lo vio" : " · No lo abrió");
         col.addView(Ui.caption(a, meta));
         r.addView(col, Ui.weight1());
 

@@ -610,7 +610,7 @@ final class FamilyStore {
         changed();
         boolean lastOne = contactsFor(elderId).isEmpty();
         deleteRemote(T_CONTACTS, remote,
-                removed.size() == 1 ? "Contacto «" + removed.get(0).name + "» quitado" : "Contactos quitados",
+                removed.size() == 1 ? "Contacto «" + removed.get(0).name + "» retirado" : "Contactos retirados",
                 nameOf(elderId),
                 lastOne ? "O telemóvel conservará os contactos até adicionares outro." : null);
     }
@@ -689,7 +689,7 @@ final class FamilyStore {
         changed();
         boolean lastOne = remindersFor(elderId).isEmpty();
         deleteRemote(T_REMINDERS, remote,
-                removed.size() == 1 ? "Aviso das " + removed.get(0).timeHm + " quitado" : "Avisos quitados",
+                removed.size() == 1 ? "Aviso das " + removed.get(0).timeHm + " retirado" : "Avisos retirados",
                 nameOf(elderId),
                 lastOne ? "Atenção: o telemóvel continuará a avisar até adicionares outro remédio." : null);
     }
@@ -714,7 +714,7 @@ final class FamilyStore {
         changed();
         List<String> remote = new ArrayList<>();
         if (!zone.isSample) remote.add(zone.id);
-        deleteRemote(T_GEOFENCES, remote, "Lugar «" + zone.name + "» quitado", nameOf(zone.elderId), null);
+        deleteRemote(T_GEOFENCES, remote, "Lugar «" + zone.name + "» retirado", nameOf(zone.elderId), null);
     }
 
     // ==========================================================================================
@@ -830,7 +830,7 @@ final class FamilyStore {
         CloudClient.Response r = CloudClient.request(url, key, method, path, body,
                 mustMatch ? "return=representation" : prefer);
         if (r.error != null) return Models.Outcome.failed(r.error);
-        if (r.status == 401 || r.status == 403) return Models.Outcome.failed("sin permiso (HTTP " + r.status + ").");
+        if (r.status == 401 || r.status == 403) return Models.Outcome.failed("sem permissão (HTTP " + r.status + ").");
         if (r.status < 200 || r.status >= 300) return Models.Outcome.failed("HTTP " + r.status + cloudMessage(r) + ".");
         if (mustMatch && r.rows().length() == 0) {
             return Models.Outcome.failed("a nuvem não encontrou esta pessoa (regras de acesso?).");

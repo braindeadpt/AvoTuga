@@ -57,7 +57,7 @@ final class RemindersScreen {
         if (store.elders().isEmpty()) {
             LinearLayout empty = Ui.page(a);
             LinearLayout card = Ui.card(a);
-            card.addView(Ui.emptyState(a, R.drawable.ic_pill, "Sin abuelos",
+            card.addView(Ui.emptyState(a, R.drawable.ic_pill, "Sem avós",
                     "Quando a nuvem tiver algum avô, podes pôr-lhe aqui os remédios.", null, null));
             empty.addView(card);
             return Ui.scroll(a, empty);
@@ -97,7 +97,7 @@ final class RemindersScreen {
         // 2. List
         if (list.isEmpty()) {
             LinearLayout card = Ui.card(a);
-            card.addView(Ui.emptyState(a, R.drawable.ic_pill, "Sin avisos",
+            card.addView(Ui.emptyState(a, R.drawable.ic_pill, "Sem avisos",
                     "O telemóvel avisa-o em ecrã inteiro e em voz alta à hora de cada remédio.", null, null));
             page.addView(card);
         } else {
@@ -139,7 +139,7 @@ final class RemindersScreen {
         row.addView(time, new LinearLayout.LayoutParams(Ui.dp(a, 74), LinearLayout.LayoutParams.WRAP_CONTENT));
 
         LinearLayout col = Ui.vertical(a);
-        TextView title = Ui.text(a, r.title.isEmpty() ? "Sin nombre" : r.title, 16, Ui.TEXT, true);
+        TextView title = Ui.text(a, r.title.isEmpty() ? "Sem nome" : r.title, 16, Ui.TEXT, true);
         col.addView(title);
         LinearLayout pills = Ui.row(a);
         int count = 0;
@@ -269,7 +269,7 @@ final class RemindersScreen {
         // becomes a valid, sortable time.
         r.timeHm = normalizedTime(r.timeHm);
 
-        Ui.Sheet sheet = new Ui.Sheet(a, isNew ? "Nueva medicina" : "Cambiar medicina", "Guardar");
+        Ui.Sheet sheet = new Ui.Sheet(a, isNew ? "Novo remédio" : "Cambiar medicina", "Guardar");
         openSheet = sheet;
         final FamilyStore.Listener[] storeListener = {null};
         sheet.dialog.setOnDismissListener(d -> {
@@ -282,7 +282,7 @@ final class RemindersScreen {
         // Time
         LinearLayout timeCard = Ui.card(a);
         timeCard.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView timeLabel = Ui.caption(a, "Hora del aviso");
+        TextView timeLabel = Ui.caption(a, "Hora do aviso");
         timeLabel.setGravity(Gravity.CENTER);
         timeCard.addView(timeLabel, Ui.matchWrap());
         TextView timeView = Ui.text(a, r.timeHm, 44, Ui.TEXT, true);

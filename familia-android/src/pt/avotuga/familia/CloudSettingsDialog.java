@@ -149,13 +149,13 @@ final class CloudSettingsDialog {
                 tint = Ui.DANGER;
                 break;
             case FamilyStore.CLOUD_UNTESTED:
-                title = "Guardada, sin comprobar";
+                title = "Guardada, por verificar";
                 subtitle = checking || store.isRefreshing() ? "Comprobando…" : null;
                 icon = R.drawable.ic_cloud;
                 tint = Ui.TEXT_SECONDARY;
                 break;
             default:
-                title = "Sin conectar";
+                title = "Por ligar";
                 subtitle = "Tudo o que fizeres fica guardado só nesta app.";
                 icon = R.drawable.ic_cloud_off;
                 tint = Ui.ORANGE;

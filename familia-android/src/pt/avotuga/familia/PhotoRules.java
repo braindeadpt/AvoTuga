@@ -302,14 +302,14 @@ final class PhotoRules {
 
     /** Spanish reason after «No se pudo enviar la foto: …». */
     static String reason(String category) {
-        if (category == null) return "no hay conexión";
+        if (category == null) return "sem ligação";
         switch (category) {
             case "NOT_READY": return "a nuvem ainda não está preparada para fotos";
             case "REFUSED":
             case "FULL": return "o espaço de fotos está cheio";
-            case "TOO_BIG": return "la foto es demasiado grande";
-            case "BAD_KEY": return "la clave de la nube no es válida";
-            default: return "no hay conexión";
+            case "TOO_BIG": return "a foto é grande demais";
+            case "BAD_KEY": return "a chave da nuvem não é válida";
+            default: return "sem ligação";
         }
     }
 

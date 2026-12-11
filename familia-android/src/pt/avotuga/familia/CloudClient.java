@@ -102,12 +102,12 @@ final class CloudClient {
             InputStream is = (code >= 200 && code < 300) ? conn.getInputStream() : conn.getErrorStream();
             return new Response(code, read(is), null);
         } catch (java.net.UnknownHostException e) {
-            return new Response(0, "", "no hay conexión con la nube (no se encuentra el servidor).");
+            return new Response(0, "", "sem ligação à nuvem (não se encontra o servidor).");
         } catch (java.net.SocketTimeoutException e) {
-            return new Response(0, "", "no hay conexión con la nube (no contesta).");
+            return new Response(0, "", "sem ligação à nuvem (não responde).");
         } catch (Exception e) {
             String why = e.getClass().getSimpleName();
-            return new Response(0, "", "no hay conexión con la nube (" + why + ").");
+            return new Response(0, "", "sem ligação à nuvem (" + why + ").");
         } finally {
             if (conn != null) conn.disconnect();
         }

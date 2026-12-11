@@ -49,6 +49,6 @@ final class RemotePairing {
         if (t.length() != RemoteSigning.CODE_LENGTH) {
             return "O código tem 16 letras e números; escreveste " + t.length() + ".";
         }
-        return "Ese código no es válido: no lleva las letras I ni O ni los números 0 ni 1. Revísalo.";
+        return "Esse código não é válido: não leva as letras I nem O nem os números 0 nem 1. Confirma-o.";
     }
 }

@@ -70,7 +70,7 @@ final class AlbumSheet {
                     o.markSenderAsked();
                     pick(a, elderId);
                 })
-                .setNegativeButton("Sin nombre", (d, w) -> {
+                .setNegativeButton("Sem nome", (d, w) -> {
                     o.markSenderAsked();
                     pick(a, elderId);
                 })
@@ -200,7 +200,7 @@ final class AlbumSheet {
                 t.failed = true;
                 t.caption = "Não foi possível enviar. Toca para tentar outra vez.";
             } else {
-                t.caption = offline ? "À espera de ligação" : "Enviando…";
+                t.caption = offline ? "À espera de ligação" : "A enviar…";
             }
             tiles.add(t);
         }

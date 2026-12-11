@@ -11,7 +11,7 @@ final class PhotoCopy {
 
     /** Estado card queue line while photos are being prepared or sent. */
     static String sending(int n) {
-        return n == 1 ? "Enviando 1 foto…" : String.format(Locale.ROOT, "Enviando %d fotos…", n);
+        return n == 1 ? "A enviar 1 foto…" : String.format(Locale.ROOT, "A enviar %d fotos…", n);
     }
 
     /** Estado card queue line when every queued photo waits for the network. */

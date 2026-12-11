@@ -686,7 +686,7 @@ final class Ui {
      * Full-screen editor (the iOS "sheet"): top bar with "Cancelar", title and a confirm action,
      * then a scrolling grey page. Put cards into body(). Example:
      *
-     *   Ui.Sheet s = new Ui.Sheet(activity, "Nuevo contacto", "Guardar");
+     *   Ui.Sheet s = new Ui.Sheet(activity, "Novo contacto", "Guardar");
      *   s.body().addView(Ui.card(activity));
      *   s.setOnConfirm(() -> { store.saveContact(c, null); s.dismiss(); });
      *   s.setConfirmEnabled(false);

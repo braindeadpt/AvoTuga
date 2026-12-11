@@ -306,7 +306,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
             Bitmap b = decodeImage(uri, 1440);
             handler.post(() -> {
                 if (b != null) cb.onImage(b);
-                else onToast("No se pudo abrir esa foto.", FamilyStore.TOAST_WARNING);
+                else onToast("Não foi possível abrir essa foto.", FamilyStore.TOAST_WARNING);
             });
         }, "familia-image").start();
     }
@@ -528,13 +528,13 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         String label;
         switch (store.cloudState()) {
             case FamilyStore.CLOUD_OK:
-                icon = R.drawable.ic_cloud; color = Ui.CALL_GREEN; label = "Nube conectada"; break;
+                icon = R.drawable.ic_cloud; color = Ui.CALL_GREEN; label = "Nuvem ligada"; break;
             case FamilyStore.CLOUD_FAILED:
-                icon = R.drawable.ic_warning; color = Ui.DANGER; label = "Fallo de la nube"; break;
+                icon = R.drawable.ic_warning; color = Ui.DANGER; label = "Falha da nuvem"; break;
             case FamilyStore.CLOUD_UNTESTED:
-                icon = R.drawable.ic_cloud; color = Ui.TEXT_SECONDARY; label = "Nube sin comprobar"; break;
+                icon = R.drawable.ic_cloud; color = Ui.TEXT_SECONDARY; label = "Nuvem por verificar"; break;
             default:
-                icon = R.drawable.ic_cloud_off; color = Ui.ORANGE; label = "Sin nube"; break;
+                icon = R.drawable.ic_cloud_off; color = Ui.ORANGE; label = "Sem nuvem"; break;
         }
         ImageView iv = Ui.icon(this, icon, color, 18);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 18), Ui.dp(this, 18));
@@ -603,7 +603,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         col.addView(name);
         LinearLayout info = Ui.row(this);
         if (noData) {
-            info.addView(Ui.text(this, "Sin datos", 12, Ui.TEXT_SECONDARY, false));
+            info.addView(Ui.text(this, "Sem dados", 12, Ui.TEXT_SECONDARY, false));
         } else {
             int bt = Ui.batteryTint(e.batteryPercent, e.isCharging);
             info.addView(Ui.icon(this, R.drawable.ic_battery, bt, 13));
@@ -618,8 +618,8 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
         col.addView(info);
         chip.addView(col);
 
-        String desc = e.name + (noData ? ", sin datos" : ", batería " + e.batteryPercent + " por ciento"
-                + (e.inQuietMode ? ", en silencio" : "")) + (selected ? ", seleccionado" : "");
+        String desc = e.name + (noData ? ", sem dados" : ", bateria " + e.batteryPercent + " por cento"
+                + (e.inQuietMode ? ", em silêncio" : "")) + (selected ? ", selecionado" : "");
         chip.setContentDescription(desc);
         chip.setClickable(true);
         chip.setFocusable(true);
@@ -649,7 +649,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
             item.setBackground(Ui.pressable(Color.TRANSPARENT, Ui.dp(this, 12)));
             item.setClickable(true);
             item.setFocusable(true);
-            item.setContentDescription(TAB_TITLES[i] + (sel ? ", seleccionado" : ""));
+            item.setContentDescription(TAB_TITLES[i] + (sel ? ", selecionado" : ""));
             item.setOnClickListener(v -> selectTab(index));
             tabBar.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         }
@@ -715,7 +715,7 @@ public final class MainActivity extends Activity implements FamilyStore.Listener
     private View errorScreen(RuntimeException ex) {
         LinearLayout page = Ui.page(this);
         LinearLayout card = Ui.card(this);
-        card.addView(Ui.cardHeader(this, "Algo ha fallado al dibujar esta pantalla",
+        card.addView(Ui.cardHeader(this, "Algo falhou ao mostrar este ecrã",
                 "Experimenta outro separador ou volta a abrir a app. (" + ex.getClass().getSimpleName() + ")",
                 R.drawable.ic_warning, Ui.DANGER));
         page.addView(card);

@@ -65,7 +65,7 @@ final class HomeButtonsCard {
                 on -> setFlag(a, elderId, "show_whatsapp_tile", on, redraw));
         if (v2) {
             tiles.addView(Ui.divider(a, 58));
-            addSwitch(a, tiles, HomeOrder.SOS, "Urgencia", HomeV2.sosOn(e),
+            addSwitch(a, tiles, HomeOrder.SOS, "Emergência", HomeV2.sosOn(e),
                     on -> setFlag(a, elderId, HomeV2.COL_SOS, on, redraw));
             if (HomeV2.sosOn(e)) {
                 tiles.addView(Ui.divider(a, 58));
@@ -168,7 +168,7 @@ final class HomeButtonsCard {
     private static void pickUrgent(MainActivity a, String elderId, Runnable redraw) {
         List<Models.Contact> choices = callable(a.store(), elderId);
         if (choices.isEmpty()) {
-            Ui.alert(a, "Sin contactos", "Adiciona primeiro os contactos no separador Contactos.");
+            Ui.alert(a, "Sem contactos", "Adiciona primeiro os contactos no separador Contactos.");
             return;
         }
         String[] names = new String[choices.size() + 1];

@@ -62,7 +62,7 @@ final class PhoneScreen {
 
         if (store.elders().isEmpty()) {
             LinearLayout card = Ui.card(a);
-            card.addView(Ui.emptyState(a, R.drawable.ic_smartphone, "Sin abuelos",
+            card.addView(Ui.emptyState(a, R.drawable.ic_smartphone, "Sem avós",
                     "Quando a nuvem tiver algum avô, vês aqui o ecrã e os ajustes.", null, null));
             page.addView(card);
             return Ui.scroll(a, page);
@@ -119,14 +119,14 @@ final class PhoneScreen {
 
         // 4. Against scams -------------------------------------------------------------------
         LinearLayout scam = Ui.card(a, 0);
-        EditText word = Ui.textField(a, "Palabra secreta", e.secretFamilyWord, InputType.TYPE_CLASS_TEXT
+        EditText word = Ui.textField(a, "Palavra secreta", e.secretFamilyWord, InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         word.addTextChangedListener(watcher(text -> {
             Models.Elder now = a.store().elder(elderId);
             if (now != null && !text.equals(now.secretFamilyWord)) a.store().setElderField(elderId, "secret_family_word", text);
         }));
         scam.addView(word);
-        section(a, page, "Contra estafas", scam, "Se lhe ligar um número que não está nos contactos, o telemóvel"
+        section(a, page, "Contra burlas", scam, "Se lhe ligar um número que não está nos contactos, o telemóvel"
                 + " lembra-o de pedir esta palavra. Quem não a souber, não é da família.");
 
         // Apps of the phone -------------------------------------------------------------------
